@@ -56,6 +56,7 @@ Each business use case runs on the workers as a versioned **model module** (weig
 - [[03 Training and Evaluation]]: baseline ladder, training, evaluation, thresholds
 - [[04 Deployment and Monitoring]]: shadow, pilot, rollout, drift, feedback loop
 - [[05 Change Management]]: modify, update, rollback, retire
+- [[Instance Segmentation]]: masks instead of boxes, when the rule needs exact shape or area
 - [[Model Card Template]]: module card template
 - [[Sources]]: sources
 

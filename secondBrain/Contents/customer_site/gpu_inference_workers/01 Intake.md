@@ -72,5 +72,6 @@ The client signs the acceptance criteria and the out-of-scope list. Changes afte
 
 ## Related
 
+- [[Instance Segmentation]]: when a box is not enough (masks, area, exact overlap)
 - [[Model Lifecycle]]
 - [[02 Data and Labeling]]

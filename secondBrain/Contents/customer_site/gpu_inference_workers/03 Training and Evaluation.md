@@ -71,6 +71,7 @@ Process, not tools:
 
 ## Related
 
+- [[Instance Segmentation]]: when a box is not enough (masks, area, exact overlap)
 - [[02 Data and Labeling]]
 - [[04 Deployment and Monitoring]]
 - [[Model Lifecycle]]

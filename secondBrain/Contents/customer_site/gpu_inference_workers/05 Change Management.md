@@ -67,6 +67,7 @@ Retire a module when the client no longer needs it, a newer module replaces it, 
 
 ## Related
 
+- [[Instance Segmentation]]: when a box is not enough (masks, area, exact overlap)
 - [[Model Lifecycle]]
 - [[04 Deployment and Monitoring]]
 - [[Model Card Template]]

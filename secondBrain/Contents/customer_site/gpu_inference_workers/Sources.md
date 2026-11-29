@@ -36,6 +36,20 @@ Process takeaways:
 - The confidence threshold trades false detections against missed objects; it should be chosen from data, not left at a default
 - FPS and object counts are measured live; speed must be checked on the target hardware
 
+### How to Train YOLO Segmentation Models with Ultralytics Platform, by Edje Electronics
+
+https://www.youtube.com/watch?v=FNnI-GwlHKo
+
+Process takeaways (see [[Instance Segmentation]]):
+
+- Segmentation models return the outline (mask) of each object, not just a box; useful when shape, area or measurement matters
+- 50–100 images is enough for a proof of concept, captured with the same camera, perspective and lighting as the real application, with objects in varied positions and combinations; capture every lighting condition the model will meet
+- Mask labelling is slow; AI-assisted annotation (a promptable segmentation model proposing a mask from one click) and pre-labels from an earlier model version speed it up, but every proposal is checked and corrected
+- Masks must hug the visible object; occluding objects are left out of the outline
+- Pick the largest model that still meets the speed requirement; resolution trades speed against accuracy
+- Watch loss (should fall) and mAP (should rise) during training, then test on new images before deploying
+- Keep model versions named and tracked; value comes from logic built on the masks (the video's example turns masks into size and weight estimates)
+
 ## Written sources
 
 - Google, *Rules of Machine Learning: Best Practices for ML Engineering*: launch without ML if possible, keep the first model simple, get the pipeline and metrics right first. https://developers.google.com/machine-learning/guides/rules-of-ml
@@ -53,6 +67,16 @@ Process takeaways:
   - https://docs.ultralytics.com/guides/data-collection-and-annotation/
   - https://docs.ultralytics.com/guides/model-evaluation-insights/
   - https://docs.ultralytics.com/guides/model-monitoring-and-maintenance/
+
+## Instance segmentation sources
+
+- He et al., *Mask R-CNN* (2017): detector with a parallel mask head. https://arxiv.org/abs/1703.06870
+- Bolya et al., *YOLACT: Real-time Instance Segmentation* (2019): prototype masks for real-time speed. https://arxiv.org/abs/1904.02689
+- Kirillov et al., *Panoptic Segmentation* (2018): how semantic, instance and panoptic tasks relate. https://arxiv.org/abs/1801.00868
+- Lin et al., *Microsoft COCO: Common Objects in Context* (2014), and the COCO evaluation metrics (box and mask AP). https://arxiv.org/abs/1405.0312 and https://cocodataset.org/#detection-eval
+- Kirillov et al., *Segment Anything* (2023): promptable segmentation, used for model-assisted mask labelling. https://arxiv.org/abs/2304.02643
+- Ravi et al., *SAM 2: Segment Anything in Images and Videos* (2024). https://arxiv.org/abs/2408.00714
+- Ultralytics, *Instance Segmentation* task docs. https://docs.ultralytics.com/tasks/segment/
 
 ## Related
 
