@@ -1,6 +1,6 @@
 ---
 Creation_date: 2026-11-29 23:56
-Modification_date: Sunday 29th November 2026 23:56:00
+Modification_date: Sunday 29th November 2026 23:59:00
 Indexes:
   - "[[home]]"
 ---
@@ -9,7 +9,7 @@ Indexes:
 
 Map of content for the on-site stack: cameras on an isolated VLAN, the core engine on the edge box, and the edge agent that is the only outbound path.
 
-The same core engine ships two ways: a single on-prem Docker Compose stack per site first, and later as edge boxes talking to a multi-tenant control plane. These notes cover the customer site only.
+The same core engine ships two ways: a single on-prem Docker Compose stack per site first, and later as edge boxes talking to a multi-tenant control plane. These notes cover the customer site only. Module details live in the matching content notes under `Contents/customer_site`.
 
 ```mermaid
 flowchart LR
@@ -41,7 +41,6 @@ flowchart LR
 - [[clip_store]] — pre/post-event clips in MinIO
 - [[local_config]] — scene templates and per-camera zones
 - [[edge_agent]] — outbound-only mTLS, sync, OTA, heartbeat
-
 
 ```dataview
 table Creation_date, Modification_date
