@@ -51,6 +51,13 @@ Stay with detection when a box is enough for the rule (counting, presence, dwell
 | Masks can feed measurement and privacy blurring | More storage and bandwidth if masks are stored with events |
 | | Annotation guide needs extra rules (occlusion, holes, boundaries), and agreement between annotators is harder |
 
+## Labels, metrics and cost (Ultralytics reference)
+
+- **Label format**: one row per object: class id + polygon points (x, y) normalised to 0–1, at least 3 points; every object needs a polygon. Existing COCO-style polygon datasets can be converted
+- **Metrics**: box mAP and **mask mAP** (mAP50 and mAP50-95 computed on mask overlap). Mask mAP is typically several points below box mAP for the same model
+- **Cost**: same size ladder as detection; at the same size and input, segmentation runs slower than detection and has more parameters, so fewer streams per GPU
+- Pretrained segmentation models cover general classes only; prompt-based (open-vocabulary) segmentation can cover new classes without retraining as a baseline
+
 ## How it fits our process
 
 ### [[01 Intake]]
@@ -94,6 +101,8 @@ Stay with detection when a box is enough for the rule (counting, presence, dwell
 
 ## Related
 
+- [[Choosing a Task]]
+- [[Semantic Segmentation]]
 - [[Model Lifecycle]]
 - [[GPU Workers Overview]]
 - [[Rules Engine]]

@@ -78,6 +78,24 @@ Process takeaways (see [[Instance Segmentation]]):
 - Ravi et al., *SAM 2: Segment Anything in Images and Videos* (2024). https://arxiv.org/abs/2408.00714
 - Ultralytics, *Instance Segmentation* task docs. https://docs.ultralytics.com/tasks/segment/
 
+## Vision task sources (Ultralytics docs)
+
+Used for task outputs, label formats, metrics and the size / speed ordering in [[Choosing a Task]] and the task notes.
+
+- Tasks overview: https://docs.ultralytics.com/tasks/
+- Object detection: https://docs.ultralytics.com/tasks/detect/ ; dataset format: https://docs.ultralytics.com/datasets/detect/
+- Instance segmentation: https://docs.ultralytics.com/tasks/segment/ ; dataset format: https://docs.ultralytics.com/datasets/segment/
+- Semantic segmentation: https://docs.ultralytics.com/tasks/semantic/ ; dataset format: https://docs.ultralytics.com/datasets/semantic/
+- Image classification: https://docs.ultralytics.com/tasks/classify/ ; dataset format: https://docs.ultralytics.com/datasets/classify/
+- Pose estimation: https://docs.ultralytics.com/tasks/pose/ ; dataset format: https://docs.ultralytics.com/datasets/pose/
+- Oriented bounding boxes: https://docs.ultralytics.com/tasks/obb/ ; dataset format: https://docs.ultralytics.com/datasets/obb/
+- Depth estimation: https://docs.ultralytics.com/tasks/depth/ ; dataset format: https://docs.ultralytics.com/datasets/depth/
+- Multi-object tracking mode: https://docs.ultralytics.com/modes/track/
+- Train, validation and benchmark modes: https://docs.ultralytics.com/modes/train/ , https://docs.ultralytics.com/modes/val/ , https://docs.ultralytics.com/modes/benchmark/
+- Datasets overview: https://docs.ultralytics.com/datasets/
+- Performance metrics (mAP, IoU, precision, recall, F1, interpretation cases): https://docs.ultralytics.com/guides/yolo-performance-metrics/
+
 ## Related
 
+- [[Choosing a Task]]
 - [[Model Lifecycle]]
