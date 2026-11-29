@@ -1,6 +1,6 @@
 ---
 Creation_date: 2026-11-30 00:30
-Modification_date: Monday 30th November 2026 00:30:00
+Modification_date: Monday 30th November 2026 00:46:00
 Indexes:
   - "[[gpu_inference_workers]]"
 ---
@@ -71,6 +71,6 @@ Process, not tools:
 
 ## Related
 
-- [[module_data_and_annotation_content]]
-- [[module_deployment_and_monitoring_content]]
-- [[model_module_lifecycle_content]]
+- [[Data Collection and Annotation]]
+- [[Deployment and Monitoring]]
+- [[Model Module Lifecycle]]

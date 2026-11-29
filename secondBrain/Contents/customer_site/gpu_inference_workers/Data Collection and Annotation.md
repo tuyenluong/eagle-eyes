@@ -1,6 +1,6 @@
 ---
 Creation_date: 2026-11-30 00:30
-Modification_date: Monday 30th November 2026 00:30:00
+Modification_date: Monday 30th November 2026 00:46:00
 Indexes:
   - "[[gpu_inference_workers]]"
 ---
@@ -80,6 +80,6 @@ For each class:
 
 ## Related
 
-- [[module_intake_content]]
-- [[module_training_and_evaluation_content]]
-- [[model_module_lifecycle_content]]
+- [[Intake and Requirements]]
+- [[Training and Evaluation]]
+- [[Model Module Lifecycle]]

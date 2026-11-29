@@ -1,6 +1,6 @@
 ---
 Creation_date: 2026-11-30 00:30
-Modification_date: Monday 30th November 2026 00:30:00
+Modification_date: Monday 30th November 2026 00:46:00
 Indexes:
   - "[[gpu_inference_workers]]"
 ---
@@ -22,7 +22,7 @@ Process takeaways (tools aside):
 - Choose the smallest model that meets the speed requirement while staying accurate enough; a mid-small model is a sensible first try
 - Use mAP, precision and recall on the validation set after each epoch; mAP should rise then flatten
 - If accuracy is poor: first check the dataset for label errors, then train longer or use a larger model
-- The video uses a random 90 / 10 train / validation split; for fixed CCTV cameras, split by camera and time instead (see [[module_data_and_annotation_content]])
+- The video uses a random 90 / 10 train / validation split; for fixed CCTV cameras, split by camera and time instead (see [[Data Collection and Annotation]])
 - A trained model that only draws boxes is not useful yet; value comes from the application logic around it (here, that is the rules engine)
 
 ### Build an AI Object Detection System with Python | YOLO-World & OpenCV, by Code with Hassan
@@ -31,7 +31,7 @@ https://www.youtube.com/watch?v=eA-Ss5OXzTM
 
 Process takeaways:
 
-- An open-vocabulary detector accepts class names as text, so new object types can be tried without training; this makes it a good first rung of the baseline ladder (see [[module_training_and_evaluation_content]])
+- An open-vocabulary detector accepts class names as text, so new object types can be tried without training; this makes it a good first rung of the baseline ladder (see [[Training and Evaluation]])
 - Similar prompts ("glass" vs "drinking glass") can produce overlapping detections; class names must be chosen and tested like an annotation guide
 - The confidence threshold trades false detections against missed objects; it should be chosen from data, not left at a default
 - FPS and object counts are measured live; speed must be checked on the target hardware
@@ -56,4 +56,4 @@ Process takeaways:
 
 ## Related
 
-- [[model_module_lifecycle_content]]
+- [[Model Module Lifecycle]]
