@@ -70,7 +70,7 @@ A gate is a short review with a yes / no outcome. "No" means go back to the earl
 - **Annotation guide**: class definitions with positive / negative / edge-case examples
 - **Dataset manifest**: which clips and frames, from which cameras and dates, which split, which label version
 - **Model weights** + training config + seed + base model id
-- **Thresholds and rule defaults**: per class and per scene template, overridable per camera in [[local_config_content]]
+- **Thresholds and rule defaults**: per class and per scene template, overridable per camera in [[Local Config]]
 - **Test pack**: fixed clips with expected outcomes, used as a regression test on every version
 - **Evaluation report**: metrics overall, per camera, per scene condition (day / night / crowd)
 - **Release record**: version, date, sites, who approved, rollback target
@@ -102,5 +102,5 @@ If the answer to "can we train or load our own models" is no, the SDK only cover
 ## Related
 
 - [[GPU Workers Overview]]
-- [[rules_engine_content]]
+- [[Rules Engine]]
 - [[Sources]]

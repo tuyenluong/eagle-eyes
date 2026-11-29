@@ -13,15 +13,15 @@ Run object detection (and later tracking or description) on ingested frames, beh
 
 ## Responsibilities
 
-- Accept frames from [[ingest_content]]
+- Accept frames from [[Frame Ingest]]
 - Batch and schedule work across GPUs
 - Return detections (class, score, box) plus a model / version id
 - Swap the backing model without changing the rest of the engine
 
 ## Inputs / outputs
 
-- In: frames from [[ingest_content]]
-- Out: detection records to [[rules_engine_content]]
+- In: frames from [[Frame Ingest]]
+- Out: detection records to [[Rules Engine]]
 
 ## Interfaces / tech choices
 
@@ -61,5 +61,5 @@ Each business use case runs on the workers as a versioned **model module** (weig
 
 ## Links
 
-- Upstream: [[ingest_content]]
-- Downstream: [[rules_engine_content]]
+- Upstream: [[Frame Ingest]]
+- Downstream: [[Rules Engine]]

@@ -23,7 +23,7 @@ Ask the client, and write the answers into the module card ([[Model Card Templat
 
 ### Split model vs rules
 
-Keep the model generic and the business logic in the rules engine ([[rules_engine_content]]):
+Keep the model generic and the business logic in the rules engine ([[Rules Engine]]):
 
 | Belongs to the model | Belongs to rules / config |
 |---|---|

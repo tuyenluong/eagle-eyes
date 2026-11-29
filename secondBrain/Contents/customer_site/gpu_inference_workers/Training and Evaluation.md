@@ -52,7 +52,7 @@ Process, not tools:
 ### Thresholds
 
 - Pick confidence thresholds from the precision–recall curve on validation data against the false-alarm budget, not a default value
-- Thresholds may differ per class and per scene template; per-camera overrides live in [[local_config_content]] and are a PATCH-level change
+- Thresholds may differ per class and per scene template; per-camera overrides live in [[Local Config]] and are a PATCH-level change
 - Higher threshold = fewer false alarms but more misses; temporal smoothing in the rules engine (dwell, N of M frames) often reduces false alarms more cheaply than raising the threshold
 
 ### Gate G5

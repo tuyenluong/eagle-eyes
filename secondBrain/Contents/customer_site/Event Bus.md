@@ -1,6 +1,6 @@
 ---
 Creation_date: 2026-11-29 23:59
-Modification_date: Monday 30th November 2026 00:18:02
+Modification_date: 2026-11-30
 Indexes:
   - "[[local_event_bus]]"
 ---
@@ -20,8 +20,8 @@ Local pub/sub for events on the edge box, so rules, connectors, clips, and the e
 
 ## Inputs / outputs
 
-- In: events from [[rules_engine_content]]
-- Out: [[connectors_content]], [[clip_store_content]], [[edge_agent_content]]
+- In: events from [[Rules Engine]]
+- Out: [[Connectors]], [[Clip Store]], [[Edge Agent]]
 
 ## Interfaces / tech choices
 
@@ -43,5 +43,5 @@ Local pub/sub for events on the edge box, so rules, connectors, clips, and the e
 
 ## Links
 
-- Upstream: [[rules_engine_content]]
-- Downstream: [[connectors_content]], [[clip_store_content]], [[edge_agent_content]]
+- Upstream: [[Rules Engine]]
+- Downstream: [[Connectors]], [[Clip Store]], [[Edge Agent]]

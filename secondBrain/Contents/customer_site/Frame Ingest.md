@@ -1,6 +1,6 @@
 ---
 Creation_date: 2026-11-29 23:59
-Modification_date: Monday 30th November 2026 00:46:00
+Modification_date: 2026-11-30
 Indexes:
   - "[[ingest]]"
 ---
@@ -21,7 +21,7 @@ Pull frames from cameras and feed inference with the latest picture only, not a 
 
 ## Inputs / outputs
 
-- In: RTSP / ONVIF from [[cctv_cameras_content]]
+- In: RTSP / ONVIF from [[CCTV Cameras]]
 - Out: current frames (or frame pointers) to [[GPU Workers Overview]]
 
 ## Interfaces / tech choices
@@ -33,17 +33,17 @@ Pull frames from cameras and feed inference with the latest picture only, not a 
 ## Key design decisions
 
 - Keep only the latest frame — latency matters more than completeness for live rules
-- Do not buffer a long inference backlog; event clips are cut later from a short rolling buffer in [[clip_store_content]]
+- Do not buffer a long inference backlog; event clips are cut later from a short rolling buffer in [[Clip Store]]
 - Per-camera FPS budget is first-class config, not an afterthought
 
 ## Open questions
 
-- How long a rolling buffer is kept for pre-event clips (owned with [[clip_store_content]])
+- How long a rolling buffer is kept for pre-event clips (owned with [[Clip Store]])
 - Hardware decode vs software decode on the edge box
 - Whether a vendor SDK can ingest RTSP itself or only raw frames
 
 ## Links
 
-- Upstream: [[cctv_cameras_content]]
+- Upstream: [[CCTV Cameras]]
 - Downstream: [[GPU Workers Overview]]
-- Related: [[clip_store_content]], [[local_config_content]]
+- Related: [[Clip Store]], [[Local Config]]

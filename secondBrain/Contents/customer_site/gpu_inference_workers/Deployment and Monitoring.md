@@ -73,6 +73,6 @@ Retraining is a normal, repeated step, not an emergency: plan labelling capacity
 
 - [[Training and Evaluation]]
 - [[Change Management]]
-- [[ingest_content]]
-- [[edge_agent_content]]
+- [[Frame Ingest]]
+- [[Edge Agent]]
 - [[Model Lifecycle]]
