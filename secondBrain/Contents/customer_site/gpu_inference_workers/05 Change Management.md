@@ -7,7 +7,7 @@ Indexes:
 
 ----
 
-# Change Management
+# 05 Change Management
 
 Every change to a live module starts with a **change request**, is classified, and goes back through the gates that the change can affect. The classification decides the version bump (see the scheme in [[Model Lifecycle]]).
 
@@ -68,5 +68,5 @@ Retire a module when the client no longer needs it, a newer module replaces it, 
 ## Related
 
 - [[Model Lifecycle]]
-- [[Deployment and Monitoring]]
+- [[04 Deployment and Monitoring]]
 - [[Model Card Template]]

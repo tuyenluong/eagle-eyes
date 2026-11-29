@@ -7,7 +7,7 @@ Indexes:
 
 ----
 
-# Data and Labeling
+# 02 Data and Labeling
 
 Data-centric rule of thumb: once a reasonable model architecture is chosen, improving the data (coverage, label consistency) usually helps more than changing the model.
 
@@ -80,6 +80,6 @@ For each class:
 
 ## Related
 
-- [[Intake]]
-- [[Training and Evaluation]]
+- [[01 Intake]]
+- [[03 Training and Evaluation]]
 - [[Model Lifecycle]]

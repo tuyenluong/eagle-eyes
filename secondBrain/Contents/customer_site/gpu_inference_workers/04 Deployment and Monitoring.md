@@ -7,7 +7,7 @@ Indexes:
 
 ----
 
-# Deployment and Monitoring
+# 04 Deployment and Monitoring
 
 A model that passed offline evaluation has only proved itself on past data. Deployment is staged so that live problems are found before operators rely on alerts.
 
@@ -71,8 +71,8 @@ Retraining is a normal, repeated step, not an emergency: plan labelling capacity
 
 ## Related
 
-- [[Training and Evaluation]]
-- [[Change Management]]
+- [[03 Training and Evaluation]]
+- [[05 Change Management]]
 - [[Frame Ingest]]
 - [[Edge Agent]]
 - [[Model Lifecycle]]

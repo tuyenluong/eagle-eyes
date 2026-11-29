@@ -51,11 +51,11 @@ If any answer is no, the open-source path (YOLO / DeepStream / Frigate) is the d
 Each business use case runs on the workers as a versioned **model module** (weights + thresholds + rule defaults + test pack + module card). Every detection carries `module_id@version`. The repeatable process for adding, changing and retiring modules:
 
 - [[Model Lifecycle]]: end-to-end flow, gates, roles, artifacts, versioning
-- [[Intake]]: framing and acceptance criteria
-- [[Data and Labeling]]: data collection, privacy, annotation, dataset versions
-- [[Training and Evaluation]]: baseline ladder, training, evaluation, thresholds
-- [[Deployment and Monitoring]]: shadow, pilot, rollout, drift, feedback loop
-- [[Change Management]]: modify, update, rollback, retire
+- [[01 Intake]]: framing and acceptance criteria
+- [[02 Data and Labeling]]: data collection, privacy, annotation, dataset versions
+- [[03 Training and Evaluation]]: baseline ladder, training, evaluation, thresholds
+- [[04 Deployment and Monitoring]]: shadow, pilot, rollout, drift, feedback loop
+- [[05 Change Management]]: modify, update, rollback, retire
 - [[Model Card Template]]: module card template
 - [[Sources]]: sources
 
