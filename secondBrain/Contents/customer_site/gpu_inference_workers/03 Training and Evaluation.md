@@ -7,7 +7,7 @@ Indexes:
 
 ----
 
-# Training and Evaluation
+# 03 Training and Evaluation
 
 ## Stage 2: try existing models first (baseline ladder)
 
@@ -71,6 +71,6 @@ Process, not tools:
 
 ## Related
 
-- [[Data and Labeling]]
-- [[Deployment and Monitoring]]
+- [[02 Data and Labeling]]
+- [[04 Deployment and Monitoring]]
 - [[Model Lifecycle]]

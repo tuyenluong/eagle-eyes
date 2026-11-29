@@ -7,7 +7,7 @@ Indexes:
 
 ----
 
-# Intake
+# 01 Intake
 
 Goal: turn a vague client wish ("we want AI to catch bags left in the lobby") into a measurable, testable module definition before anyone labels a single frame. Most failed CV projects fail here, not in training.
 
@@ -63,7 +63,7 @@ Write targets that can be measured on the client's own footage:
 
 ### Gate G1
 
-The client signs the acceptance criteria and the out-of-scope list. Changes after this point go through change management ([[Change Management]]).
+The client signs the acceptance criteria and the out-of-scope list. Changes after this point go through change management ([[05 Change Management]]).
 
 ## Vendor SDK checkpoints at intake
 
@@ -73,4 +73,4 @@ The client signs the acceptance criteria and the out-of-scope list. Changes afte
 ## Related
 
 - [[Model Lifecycle]]
-- [[Data and Labeling]]
+- [[02 Data and Labeling]]

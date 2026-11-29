@@ -81,5 +81,5 @@ One card per model module, kept up to date through the whole lifecycle ([[Model 
 
 ## Related
 
-- [[Intake]]
-- [[Change Management]]
+- [[01 Intake]]
+- [[05 Change Management]]

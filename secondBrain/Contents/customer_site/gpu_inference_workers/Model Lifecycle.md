@@ -40,17 +40,17 @@ flowchart TD
 
 | # | Stage | Main artifact | Gate / exit criteria | Detail |
 |---|---|---|---|---|
-| 0 | Intake & framing | Module request + problem statement | The event is visible in video, can be expressed as objects + zone + time, and has a clear action owner | [[Intake]] |
-| 1 | Requirements | Module card draft, acceptance criteria, test pack plan | Client signs measurable targets (precision, recall, latency, false alarms per camera per day) | [[Intake]] |
-| 2 | Feasibility | Baseline report on client footage | Decide: reuse existing model, prompt an open-vocabulary model, fine-tune, or train new | [[Training and Evaluation]] |
-| 3 | Data collection | Raw clip inventory, privacy record | Covers every camera / scene / lighting / season in scope; consent and retention agreed | [[Data and Labeling]] |
-| 4 | Annotation | Annotation guide, labelled dataset vN, QA report | Agreement between annotators above target; guide covers edge cases | [[Data and Labeling]] |
-| 5 | Train & evaluate | Model vN, evaluation report per camera | Meets acceptance criteria on a held-out test set from the client's own cameras | [[Training and Evaluation]] |
-| 6 | Shadow | Shadow log, live metrics | Runs on live streams without alerting anyone; live metrics close to offline metrics | [[Deployment and Monitoring]] |
-| 7 | Pilot | Pilot report, client sign-off | Client operators accept alert quality over an agreed period | [[Deployment and Monitoring]] |
-| 8 | Production | Release record, dashboards | Monitoring and feedback loop are live; rollback tested | [[Deployment and Monitoring]] |
-| 9 | Change | Change request, new version | Change type classified (patch / minor / major) and re-gated | [[Change Management]] |
-| 10 | Retire | Deprecation notice, archive | Dependants migrated, data retention honoured, module archived | [[Change Management]] |
+| 0 | Intake & framing | Module request + problem statement | The event is visible in video, can be expressed as objects + zone + time, and has a clear action owner | [[01 Intake]] |
+| 1 | Requirements | Module card draft, acceptance criteria, test pack plan | Client signs measurable targets (precision, recall, latency, false alarms per camera per day) | [[01 Intake]] |
+| 2 | Feasibility | Baseline report on client footage | Decide: reuse existing model, prompt an open-vocabulary model, fine-tune, or train new | [[03 Training and Evaluation]] |
+| 3 | Data collection | Raw clip inventory, privacy record | Covers every camera / scene / lighting / season in scope; consent and retention agreed | [[02 Data and Labeling]] |
+| 4 | Annotation | Annotation guide, labelled dataset vN, QA report | Agreement between annotators above target; guide covers edge cases | [[02 Data and Labeling]] |
+| 5 | Train & evaluate | Model vN, evaluation report per camera | Meets acceptance criteria on a held-out test set from the client's own cameras | [[03 Training and Evaluation]] |
+| 6 | Shadow | Shadow log, live metrics | Runs on live streams without alerting anyone; live metrics close to offline metrics | [[04 Deployment and Monitoring]] |
+| 7 | Pilot | Pilot report, client sign-off | Client operators accept alert quality over an agreed period | [[04 Deployment and Monitoring]] |
+| 8 | Production | Release record, dashboards | Monitoring and feedback loop are live; rollback tested | [[04 Deployment and Monitoring]] |
+| 9 | Change | Change request, new version | Change type classified (patch / minor / major) and re-gated | [[05 Change Management]] |
+| 10 | Retire | Deprecation notice, archive | Dependants migrated, data retention honoured, module archived | [[05 Change Management]] |
 
 A gate is a short review with a yes / no outcome. "No" means go back to the earlier stage named in the flow, not "ship anyway".
 
