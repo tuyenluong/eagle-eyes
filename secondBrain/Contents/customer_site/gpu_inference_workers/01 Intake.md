@@ -21,6 +21,10 @@ Ask the client, and write the answers into the module card ([[Model Card Templat
 4. **How often does it happen?** Rare events (a fall, a fight) need a different data strategy than frequent ones (people in a queue).
 5. **Is ML even needed?** Some requests are solved by a rule on existing classes (e.g. person count in a zone) or a non-ML sensor. Launching without new ML is a valid outcome.
 
+### Choose the vision task
+
+Decide which output the rule needs (box, mask, keypoints, rotated box, scene label, track id) and pick the cheapest task that gives it. Default: detection + tracking. See [[Choosing a Task]].
+
 ### Split model vs rules
 
 Keep the model generic and the business logic in the rules engine ([[Rules Engine]]):
@@ -72,6 +76,7 @@ The client signs the acceptance criteria and the out-of-scope list. Changes afte
 
 ## Related
 
+- [[Choosing a Task]]: which vision task fits the rule
 - [[Instance Segmentation]]: when a box is not enough (masks, area, exact overlap)
 - [[Model Lifecycle]]
 - [[02 Data and Labeling]]

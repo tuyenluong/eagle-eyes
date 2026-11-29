@@ -11,7 +11,7 @@ Indexes:
 
 ## Stage 2: try existing models first (baseline ladder)
 
-Climb the ladder only as far as needed. Each step is cheaper than the next.
+Climb the ladder only as far as needed. Each step is cheaper than the next. Confirm the task type first ([[Choosing a Task]]); the metric depends on it (box mAP, mask mAP, pose mAP, mIoU, accuracy, ID switches).
 
 1. **Rules on existing classes**: the current model already detects `person` / `car`; the module is just zones + dwell + count in the rules engine
 2. **Pretrained model with a matching class** (e.g. a standard detector already knows "backpack", "handbag", "suitcase")
@@ -71,6 +71,7 @@ Process, not tools:
 
 ## Related
 
+- [[Choosing a Task]]: task types, metrics and costs
 - [[Instance Segmentation]]: when a box is not enough (masks, area, exact overlap)
 - [[02 Data and Labeling]]
 - [[04 Deployment and Monitoring]]
