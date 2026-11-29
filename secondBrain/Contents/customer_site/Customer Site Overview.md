@@ -39,7 +39,7 @@ flowchart LR
 - [[GPU Workers Overview]] — swappable model: YOLO or vendor SDK
 - [[Rules Engine]] — zone + class + time + dwell + action
 - [[Event Bus]] — MQTT / NATS
-- [[Connectors]] — BMS, alarms, webhooks
+- [[System Connectors]] — BMS, alarms, webhooks
 - [[Clip Store]] — pre/post-event clips in MinIO
 - [[Local Config]] — scene templates and per-camera zones
 - [[Edge Agent]] — outbound-only mTLS, sync, OTA, heartbeat
