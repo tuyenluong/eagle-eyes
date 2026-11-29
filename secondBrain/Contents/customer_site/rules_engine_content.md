@@ -1,13 +1,11 @@
 ---
 Creation_date: 2026-11-29 23:59
-Modification_date: Sunday 29th November 2026 23:59:00
+Modification_date: Monday 30th November 2026 00:18:02
 Indexes:
   - "[[rules_engine]]"
 ---
 
 ----
-
-Index: [[rules_engine]]
 
 ## Purpose
 
@@ -15,15 +13,15 @@ Turn detections into events by applying versioned rules: zone + class + time + d
 
 ## Responsibilities
 
-- Load scene / niche templates and per-camera overrides from [[local_config]]
+- Load scene / niche templates and per-camera overrides from [[local_config_content]]
 - Evaluate detections against zones or lines, class, time window, and dwell
 - Emit events (and clip requests) when a rule fires
 - Keep rule and template versions explicit so a change is auditable
 
 ## Inputs / outputs
 
-- In: detections from [[gpu_inference_workers]]; templates, geometry, and overrides from [[local_config]]
-- Out: events to [[local_event_bus]]
+- In: detections from [[gpu_inference_workers_content]]; templates, geometry, and overrides from [[local_config_content]]
+- Out: events to [[local_event_bus_content]]
 
 ## Interfaces / tech choices
 
@@ -46,6 +44,5 @@ Turn detections into events by applying versioned rules: zone + class + time + d
 
 ## Links
 
-- Index: [[rules_engine]]
-- Upstream: [[gpu_inference_workers]], [[local_config]]
-- Downstream: [[local_event_bus]]
+- Upstream: [[gpu_inference_workers_content]], [[local_config_content]]
+- Downstream: [[local_event_bus_content]]

@@ -1,13 +1,11 @@
 ---
 Creation_date: 2026-11-29 23:59
-Modification_date: Sunday 29th November 2026 23:59:00
+Modification_date: Monday 30th November 2026 00:18:02
 Indexes:
   - "[[edge_agent]]"
 ---
 
 ----
-
-Index: [[edge_agent]]
 
 ## Purpose
 
@@ -23,7 +21,7 @@ The only process that leaves the site network. It talks outbound to the control 
 
 ## Inputs / outputs
 
-- In: events and clip references from [[local_event_bus]]; local health; config versions from [[local_config]]
+- In: events and clip references from [[local_event_bus_content]]; local health; config versions from [[local_config_content]]
 - Out: mTLS session to the control plane (later phase). Nothing inbound.
 
 ## Interfaces / tech choices
@@ -46,6 +44,5 @@ The only process that leaves the site network. It talks outbound to the control 
 
 ## Links
 
-- Index: [[edge_agent]]
-- Upstream: [[local_event_bus]]
-- Related: [[local_config]], [[clip_store]]
+- Upstream: [[local_event_bus_content]]
+- Related: [[local_config_content]], [[clip_store_content]]

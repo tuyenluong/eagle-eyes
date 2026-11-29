@@ -1,13 +1,11 @@
 ---
 Creation_date: 2026-11-29 23:59
-Modification_date: Sunday 29th November 2026 23:59:00
+Modification_date: Monday 30th November 2026 00:18:02
 Indexes:
   - "[[connectors]]"
 ---
 
 ----
-
-Index: [[connectors]]
 
 ## Purpose
 
@@ -22,7 +20,7 @@ Deliver events to site systems: BMS, alarms, and webhooks.
 
 ## Inputs / outputs
 
-- In: events from [[local_event_bus]]
+- In: events from [[local_event_bus_content]]
 - Out: BMS points, alarm contacts, HTTP webhooks
 
 ## Interfaces / tech choices
@@ -45,5 +43,4 @@ Deliver events to site systems: BMS, alarms, and webhooks.
 
 ## Links
 
-- Index: [[connectors]]
-- Upstream: [[local_event_bus]]
+- Upstream: [[local_event_bus_content]]
