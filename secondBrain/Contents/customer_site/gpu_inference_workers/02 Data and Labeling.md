@@ -80,6 +80,7 @@ For each class:
 
 ## Related
 
+- [[Instance Segmentation]]: when a box is not enough (masks, area, exact overlap)
 - [[01 Intake]]
 - [[03 Training and Evaluation]]
 - [[Model Lifecycle]]

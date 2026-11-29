@@ -71,6 +71,7 @@ Retraining is a normal, repeated step, not an emergency: plan labelling capacity
 
 ## Related
 
+- [[Instance Segmentation]]: when a box is not enough (masks, area, exact overlap)
 - [[03 Training and Evaluation]]
 - [[05 Change Management]]
 - [[Frame Ingest]]
