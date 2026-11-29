@@ -1,6 +1,6 @@
 ---
 Creation_date: 2026-11-29 23:59
-Modification_date: Monday 30th November 2026 00:18:02
+Modification_date: Monday 30th November 2026 00:46:00
 Indexes:
   - "[[ingest]]"
 ---
@@ -22,7 +22,7 @@ Pull frames from cameras and feed inference with the latest picture only, not a 
 ## Inputs / outputs
 
 - In: RTSP / ONVIF from [[cctv_cameras_content]]
-- Out: current frames (or frame pointers) to [[gpu_inference_workers_content]]
+- Out: current frames (or frame pointers) to [[GPU Inference Workers Overview]]
 
 ## Interfaces / tech choices
 
@@ -45,5 +45,5 @@ Pull frames from cameras and feed inference with the latest picture only, not a 
 ## Links
 
 - Upstream: [[cctv_cameras_content]]
-- Downstream: [[gpu_inference_workers_content]]
+- Downstream: [[GPU Inference Workers Overview]]
 - Related: [[clip_store_content]], [[local_config_content]]

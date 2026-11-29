@@ -1,6 +1,6 @@
 ---
 Creation_date: 2026-11-30 00:30
-Modification_date: Monday 30th November 2026 00:30:00
+Modification_date: Monday 30th November 2026 00:46:00
 Indexes:
   - "[[gpu_inference_workers]]"
 ---
@@ -71,8 +71,8 @@ Retraining is a normal, repeated step, not an emergency: plan labelling capacity
 
 ## Related
 
-- [[module_training_and_evaluation_content]]
-- [[module_change_management_content]]
+- [[Training and Evaluation]]
+- [[Changing and Retiring a Module]]
 - [[ingest_content]]
 - [[edge_agent_content]]
-- [[model_module_lifecycle_content]]
+- [[Model Module Lifecycle]]

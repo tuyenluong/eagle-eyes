@@ -1,6 +1,6 @@
 ---
 Creation_date: 2026-11-29 23:59
-Modification_date: Monday 30th November 2026 00:18:02
+Modification_date: Monday 30th November 2026 00:46:00
 Indexes:
   - "[[rules_engine]]"
 ---
@@ -20,7 +20,7 @@ Turn detections into events by applying versioned rules: zone + class + time + d
 
 ## Inputs / outputs
 
-- In: detections from [[gpu_inference_workers_content]]; templates, geometry, and overrides from [[local_config_content]]
+- In: detections from [[GPU Inference Workers Overview]]; templates, geometry, and overrides from [[local_config_content]]
 - Out: events to [[local_event_bus_content]]
 
 ## Interfaces / tech choices
@@ -44,5 +44,5 @@ Turn detections into events by applying versioned rules: zone + class + time + d
 
 ## Links
 
-- Upstream: [[gpu_inference_workers_content]], [[local_config_content]]
+- Upstream: [[GPU Inference Workers Overview]], [[local_config_content]]
 - Downstream: [[local_event_bus_content]]

@@ -1,6 +1,6 @@
 ---
 Creation_date: 2026-11-30 00:30
-Modification_date: Monday 30th November 2026 00:30:00
+Modification_date: Monday 30th November 2026 00:46:00
 Indexes:
   - "[[gpu_inference_workers]]"
 ---
@@ -9,7 +9,7 @@ Indexes:
 
 # Module card template
 
-One card per model module, kept up to date through the whole lifecycle ([[model_module_lifecycle_content]]). It combines a requirement spec and a model card. Copy the block below for each new module.
+One card per model module, kept up to date through the whole lifecycle ([[Model Module Lifecycle]]). It combines a requirement spec and a model card. Copy the block below for each new module.
 
 ```markdown
 # Module: <module_id>
@@ -81,5 +81,5 @@ One card per model module, kept up to date through the whole lifecycle ([[model_
 
 ## Related
 
-- [[module_intake_content]]
-- [[module_change_management_content]]
+- [[Intake and Requirements]]
+- [[Changing and Retiring a Module]]

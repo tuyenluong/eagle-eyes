@@ -1,6 +1,6 @@
 ---
 Creation_date: 2026-11-30 00:30
-Modification_date: Monday 30th November 2026 00:30:00
+Modification_date: Monday 30th November 2026 00:46:00
 Indexes:
   - "[[gpu_inference_workers]]"
 ---
@@ -9,7 +9,7 @@ Indexes:
 
 # Module change management: modify, update, delete (stages 9–10)
 
-Every change to a live module starts with a **change request**, is classified, and goes back through the gates that the change can affect. The classification decides the version bump (see the scheme in [[model_module_lifecycle_content]]).
+Every change to a live module starts with a **change request**, is classified, and goes back through the gates that the change can affect. The classification decides the version bump (see the scheme in [[Model Module Lifecycle]]).
 
 ## Classify the change
 
@@ -67,6 +67,6 @@ Retire a module when the client no longer needs it, a newer module replaces it, 
 
 ## Related
 
-- [[model_module_lifecycle_content]]
-- [[module_deployment_and_monitoring_content]]
-- [[module_card_template_content]]
+- [[Model Module Lifecycle]]
+- [[Deployment and Monitoring]]
+- [[Module Card Template]]

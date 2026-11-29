@@ -1,6 +1,6 @@
 ---
 Creation_date: 2026-11-30 00:03
-Modification_date: Monday 30th November 2026 00:18:02
+Modification_date: Monday 30th November 2026 00:46:00
 Indexes:
   - "[[customer_site]]"
 ---
@@ -36,7 +36,7 @@ flowchart LR
 
 - [[cctv_cameras_content]] — RTSP / ONVIF sources on an isolated VLAN
 - [[ingest_content]] — decode and keep only the latest frame
-- [[gpu_inference_workers_content]] — swappable model: YOLO or vendor SDK
+- [[GPU Inference Workers Overview]] — swappable model: YOLO or vendor SDK
 - [[rules_engine_content]] — zone + class + time + dwell + action
 - [[local_event_bus_content]] — MQTT / NATS
 - [[connectors_content]] — BMS, alarms, webhooks

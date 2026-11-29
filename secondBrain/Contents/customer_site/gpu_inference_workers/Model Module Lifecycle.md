@@ -1,6 +1,6 @@
 ---
 Creation_date: 2026-11-30 00:30
-Modification_date: Monday 30th November 2026 00:30:00
+Modification_date: Monday 30th November 2026 00:46:00
 Indexes:
   - "[[gpu_inference_workers]]"
 ---
@@ -40,17 +40,17 @@ flowchart TD
 
 | # | Stage | Main artifact | Gate / exit criteria | Detail |
 |---|---|---|---|---|
-| 0 | Intake & framing | Module request + problem statement | The event is visible in video, can be expressed as objects + zone + time, and has a clear action owner | [[module_intake_content]] |
-| 1 | Requirements | Module card draft, acceptance criteria, test pack plan | Client signs measurable targets (precision, recall, latency, false alarms per camera per day) | [[module_intake_content]] |
-| 2 | Feasibility | Baseline report on client footage | Decide: reuse existing model, prompt an open-vocabulary model, fine-tune, or train new | [[module_training_and_evaluation_content]] |
-| 3 | Data collection | Raw clip inventory, privacy record | Covers every camera / scene / lighting / season in scope; consent and retention agreed | [[module_data_and_annotation_content]] |
-| 4 | Annotation | Annotation guide, labelled dataset vN, QA report | Agreement between annotators above target; guide covers edge cases | [[module_data_and_annotation_content]] |
-| 5 | Train & evaluate | Model vN, evaluation report per camera | Meets acceptance criteria on a held-out test set from the client's own cameras | [[module_training_and_evaluation_content]] |
-| 6 | Shadow | Shadow log, live metrics | Runs on live streams without alerting anyone; live metrics close to offline metrics | [[module_deployment_and_monitoring_content]] |
-| 7 | Pilot | Pilot report, client sign-off | Client operators accept alert quality over an agreed period | [[module_deployment_and_monitoring_content]] |
-| 8 | Production | Release record, dashboards | Monitoring and feedback loop are live; rollback tested | [[module_deployment_and_monitoring_content]] |
-| 9 | Change | Change request, new version | Change type classified (patch / minor / major) and re-gated | [[module_change_management_content]] |
-| 10 | Retire | Deprecation notice, archive | Dependants migrated, data retention honoured, module archived | [[module_change_management_content]] |
+| 0 | Intake & framing | Module request + problem statement | The event is visible in video, can be expressed as objects + zone + time, and has a clear action owner | [[Intake and Requirements]] |
+| 1 | Requirements | Module card draft, acceptance criteria, test pack plan | Client signs measurable targets (precision, recall, latency, false alarms per camera per day) | [[Intake and Requirements]] |
+| 2 | Feasibility | Baseline report on client footage | Decide: reuse existing model, prompt an open-vocabulary model, fine-tune, or train new | [[Training and Evaluation]] |
+| 3 | Data collection | Raw clip inventory, privacy record | Covers every camera / scene / lighting / season in scope; consent and retention agreed | [[Data Collection and Annotation]] |
+| 4 | Annotation | Annotation guide, labelled dataset vN, QA report | Agreement between annotators above target; guide covers edge cases | [[Data Collection and Annotation]] |
+| 5 | Train & evaluate | Model vN, evaluation report per camera | Meets acceptance criteria on a held-out test set from the client's own cameras | [[Training and Evaluation]] |
+| 6 | Shadow | Shadow log, live metrics | Runs on live streams without alerting anyone; live metrics close to offline metrics | [[Deployment and Monitoring]] |
+| 7 | Pilot | Pilot report, client sign-off | Client operators accept alert quality over an agreed period | [[Deployment and Monitoring]] |
+| 8 | Production | Release record, dashboards | Monitoring and feedback loop are live; rollback tested | [[Deployment and Monitoring]] |
+| 9 | Change | Change request, new version | Change type classified (patch / minor / major) and re-gated | [[Changing and Retiring a Module]] |
+| 10 | Retire | Deprecation notice, archive | Dependants migrated, data retention honoured, module archived | [[Changing and Retiring a Module]] |
 
 A gate is a short review with a yes / no outcome. "No" means go back to the earlier stage named in the flow, not "ship anyway".
 
@@ -66,7 +66,7 @@ A gate is a short review with a yes / no outcome. "No" means go back to the earl
 
 ## Artifacts per module (what is versioned)
 
-- **Module card** (spec + model card): see [[module_card_template_content]]
+- **Module card** (spec + model card): see [[Module Card Template]]
 - **Annotation guide**: class definitions with positive / negative / edge-case examples
 - **Dataset manifest**: which clips and frames, from which cameras and dates, which split, which label version
 - **Model weights** + training config + seed + base model id
@@ -77,7 +77,7 @@ A gate is a short review with a yes / no outcome. "No" means go back to the earl
 
 ## Versioning scheme
 
-Use `module_id@MAJOR.MINOR.PATCH`, for example `unattended_bag@2.1.0`, and pin it on every detection the workers emit (see [[gpu_inference_workers_content]]).
+Use `module_id@MAJOR.MINOR.PATCH`, for example `unattended_bag@2.1.0`, and pin it on every detection the workers emit (see [[GPU Inference Workers Overview]]).
 
 | Bump | When | Gate to re-run |
 |---|---|---|
@@ -101,6 +101,6 @@ If the answer to "can we train or load our own models" is no, the SDK only cover
 
 ## Related
 
-- [[gpu_inference_workers_content]]
+- [[GPU Inference Workers Overview]]
 - [[rules_engine_content]]
-- [[model_module_sources_content]]
+- [[Sources and Video Notes]]
