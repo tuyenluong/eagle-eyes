@@ -1,6 +1,6 @@
 ---
 Creation_date: 2026-11-30 00:30
-Modification_date: Monday 30th November 2026 00:46:00
+Modification_date: Monday 30th November 2026 00:48:00
 Indexes:
   - "[[gpu_inference_workers]]"
 ---
@@ -49,8 +49,8 @@ flowchart TD
 | 6 | Shadow | Shadow log, live metrics | Runs on live streams without alerting anyone; live metrics close to offline metrics | [[Deployment and Monitoring]] |
 | 7 | Pilot | Pilot report, client sign-off | Client operators accept alert quality over an agreed period | [[Deployment and Monitoring]] |
 | 8 | Production | Release record, dashboards | Monitoring and feedback loop are live; rollback tested | [[Deployment and Monitoring]] |
-| 9 | Change | Change request, new version | Change type classified (patch / minor / major) and re-gated | [[Changing and Retiring a Module]] |
-| 10 | Retire | Deprecation notice, archive | Dependants migrated, data retention honoured, module archived | [[Changing and Retiring a Module]] |
+| 9 | Change | Change request, new version | Change type classified (patch / minor / major) and re-gated | [[Change Management]] |
+| 10 | Retire | Deprecation notice, archive | Dependants migrated, data retention honoured, module archived | [[Change Management]] |
 
 A gate is a short review with a yes / no outcome. "No" means go back to the earlier stage named in the flow, not "ship anyway".
 
@@ -66,7 +66,7 @@ A gate is a short review with a yes / no outcome. "No" means go back to the earl
 
 ## Artifacts per module (what is versioned)
 
-- **Module card** (spec + model card): see [[Module Card Template]]
+- **Module card** (spec + model card): see [[Model Card Template]]
 - **Annotation guide**: class definitions with positive / negative / edge-case examples
 - **Dataset manifest**: which clips and frames, from which cameras and dates, which split, which label version
 - **Model weights** + training config + seed + base model id
