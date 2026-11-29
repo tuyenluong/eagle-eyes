@@ -20,7 +20,7 @@ Turn detections into events by applying versioned rules: zone + class + time + d
 
 ## Inputs / outputs
 
-- In: detections from [[GPU Inference Workers Overview]]; templates, geometry, and overrides from [[local_config_content]]
+- In: detections from [[GPU Workers Overview]]; templates, geometry, and overrides from [[local_config_content]]
 - Out: events to [[local_event_bus_content]]
 
 ## Interfaces / tech choices
@@ -44,5 +44,5 @@ Turn detections into events by applying versioned rules: zone + class + time + d
 
 ## Links
 
-- Upstream: [[GPU Inference Workers Overview]], [[local_config_content]]
+- Upstream: [[GPU Workers Overview]], [[local_config_content]]
 - Downstream: [[local_event_bus_content]]

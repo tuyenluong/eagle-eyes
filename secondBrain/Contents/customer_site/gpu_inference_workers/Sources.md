@@ -1,13 +1,13 @@
 ---
 Creation_date: 2026-11-30 00:30
-Modification_date: Monday 30th November 2026 00:48:00
+Modification_date: 2026-11-30
 Indexes:
   - "[[gpu_inference_workers]]"
 ---
 
 ----
 
-# Model module process: sources & takeaways
+# Sources
 
 ## Videos
 
@@ -22,7 +22,7 @@ Process takeaways (tools aside):
 - Choose the smallest model that meets the speed requirement while staying accurate enough; a mid-small model is a sensible first try
 - Use mAP, precision and recall on the validation set after each epoch; mAP should rise then flatten
 - If accuracy is poor: first check the dataset for label errors, then train longer or use a larger model
-- The video uses a random 90 / 10 train / validation split; for fixed CCTV cameras, split by camera and time instead (see [[Data Collection and Annotation]])
+- The video uses a random 90 / 10 train / validation split; for fixed CCTV cameras, split by camera and time instead (see [[Data and Labeling]])
 - A trained model that only draws boxes is not useful yet; value comes from the application logic around it (here, that is the rules engine)
 
 ### Build an AI Object Detection System with Python | YOLO-World & OpenCV, by Code with Hassan

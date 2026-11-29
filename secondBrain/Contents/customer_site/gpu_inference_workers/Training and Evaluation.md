@@ -1,13 +1,13 @@
 ---
 Creation_date: 2026-11-30 00:30
-Modification_date: Monday 30th November 2026 00:48:00
+Modification_date: 2026-11-30
 Indexes:
   - "[[gpu_inference_workers]]"
 ---
 
 ----
 
-# Module training & evaluation (stages 2 and 5)
+# Training and Evaluation
 
 ## Stage 2: try existing models first (baseline ladder)
 
@@ -71,6 +71,6 @@ Process, not tools:
 
 ## Related
 
-- [[Data Collection and Annotation]]
+- [[Data and Labeling]]
 - [[Deployment and Monitoring]]
 - [[Model Lifecycle]]

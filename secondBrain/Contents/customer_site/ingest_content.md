@@ -22,7 +22,7 @@ Pull frames from cameras and feed inference with the latest picture only, not a 
 ## Inputs / outputs
 
 - In: RTSP / ONVIF from [[cctv_cameras_content]]
-- Out: current frames (or frame pointers) to [[GPU Inference Workers Overview]]
+- Out: current frames (or frame pointers) to [[GPU Workers Overview]]
 
 ## Interfaces / tech choices
 
@@ -45,5 +45,5 @@ Pull frames from cameras and feed inference with the latest picture only, not a 
 ## Links
 
 - Upstream: [[cctv_cameras_content]]
-- Downstream: [[GPU Inference Workers Overview]]
+- Downstream: [[GPU Workers Overview]]
 - Related: [[clip_store_content]], [[local_config_content]]

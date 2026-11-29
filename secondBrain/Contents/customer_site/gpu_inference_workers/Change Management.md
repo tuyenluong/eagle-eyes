@@ -1,13 +1,13 @@
 ---
 Creation_date: 2026-11-30 00:30
-Modification_date: Monday 30th November 2026 00:48:00
+Modification_date: 2026-11-30
 Indexes:
   - "[[gpu_inference_workers]]"
 ---
 
 ----
 
-# Module change management: modify, update, delete (stages 9–10)
+# Change Management
 
 Every change to a live module starts with a **change request**, is classified, and goes back through the gates that the change can affect. The classification decides the version bump (see the scheme in [[Model Lifecycle]]).
 

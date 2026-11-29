@@ -1,13 +1,13 @@
 ---
 Creation_date: 2026-11-30 00:30
-Modification_date: Monday 30th November 2026 00:48:00
+Modification_date: 2026-11-30
 Indexes:
   - "[[gpu_inference_workers]]"
 ---
 
 ----
 
-# Module deployment, monitoring & feedback (stages 6–8)
+# Deployment and Monitoring
 
 A model that passed offline evaluation has only proved itself on past data. Deployment is staged so that live problems are found before operators rely on alerts.
 
