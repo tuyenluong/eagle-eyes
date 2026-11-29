@@ -1,6 +1,6 @@
 ---
 Creation_date: 2026-11-30 00:30
-Modification_date: Monday 30th November 2026 00:46:00
+Modification_date: Monday 30th November 2026 00:48:00
 Indexes:
   - "[[gpu_inference_workers]]"
 ---
@@ -13,7 +13,7 @@ Goal: turn a vague client wish ("we want AI to catch bags left in the lobby") in
 
 ## Stage 0: intake & framing
 
-Ask the client, and write the answers into the module card ([[Module Card Template]]):
+Ask the client, and write the answers into the module card ([[Model Card Template]]):
 
 1. **What decision or action follows an alert?** Who receives it, how fast must they react, what does a false alarm cost them, what does a miss cost them?
 2. **What exactly must be seen?** Reduce it to *objects* (what the model detects) + *conditions* (what the rules engine checks). Example: "unattended bag" = model detects `bag` and `person`; rules engine checks "bag in zone, no person within 2 m, for more than 60 s".
@@ -63,7 +63,7 @@ Write targets that can be measured on the client's own footage:
 
 ### Gate G1
 
-The client signs the acceptance criteria and the out-of-scope list. Changes after this point go through change management ([[Changing and Retiring a Module]]).
+The client signs the acceptance criteria and the out-of-scope list. Changes after this point go through change management ([[Change Management]]).
 
 ## Vendor SDK checkpoints at intake
 
@@ -72,5 +72,5 @@ The client signs the acceptance criteria and the out-of-scope list. Changes afte
 
 ## Related
 
-- [[Model Module Lifecycle]]
+- [[Model Lifecycle]]
 - [[Data Collection and Annotation]]

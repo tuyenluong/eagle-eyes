@@ -1,6 +1,6 @@
 ---
 Creation_date: 2026-11-29 23:59
-Modification_date: Monday 30th November 2026 00:46:00
+Modification_date: Monday 30th November 2026 00:48:00
 Indexes:
   - "[[gpu_inference_workers]]"
 ---
@@ -50,13 +50,13 @@ If any answer is no, the open-source path (YOLO / DeepStream / Frigate) is the d
 
 Each business use case runs on the workers as a versioned **model module** (weights + thresholds + rule defaults + test pack + module card). Every detection carries `module_id@version`. The repeatable process for adding, changing and retiring modules:
 
-- [[Model Module Lifecycle]]: end-to-end flow, gates, roles, artifacts, versioning
+- [[Model Lifecycle]]: end-to-end flow, gates, roles, artifacts, versioning
 - [[Intake and Requirements]]: framing and acceptance criteria
 - [[Data Collection and Annotation]]: data collection, privacy, annotation, dataset versions
 - [[Training and Evaluation]]: baseline ladder, training, evaluation, thresholds
 - [[Deployment and Monitoring]]: shadow, pilot, rollout, drift, feedback loop
-- [[Changing and Retiring a Module]]: modify, update, rollback, retire
-- [[Module Card Template]]: module card template
+- [[Change Management]]: modify, update, rollback, retire
+- [[Model Card Template]]: module card template
 - [[Sources and Video Notes]]: sources
 
 ## Links
