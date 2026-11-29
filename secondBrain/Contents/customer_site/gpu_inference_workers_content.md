@@ -1,13 +1,11 @@
 ---
 Creation_date: 2026-11-29 23:59
-Modification_date: Sunday 29th November 2026 23:59:00
+Modification_date: Monday 30th November 2026 00:18:02
 Indexes:
   - "[[gpu_inference_workers]]"
 ---
 
 ----
-
-Index: [[gpu_inference_workers]]
 
 ## Purpose
 
@@ -15,15 +13,15 @@ Run object detection (and later tracking or description) on ingested frames, beh
 
 ## Responsibilities
 
-- Accept frames from [[ingest]]
+- Accept frames from [[ingest_content]]
 - Batch and schedule work across GPUs
 - Return detections (class, score, box) plus a model / version id
 - Swap the backing model without changing the rest of the engine
 
 ## Inputs / outputs
 
-- In: frames from [[ingest]]
-- Out: detection records to [[rules_engine]]
+- In: frames from [[ingest_content]]
+- Out: detection records to [[rules_engine_content]]
 
 ## Interfaces / tech choices
 
@@ -50,6 +48,5 @@ If any answer is no, the open-source path (YOLO / DeepStream / Frigate) is the d
 
 ## Links
 
-- Index: [[gpu_inference_workers]]
-- Upstream: [[ingest]]
-- Downstream: [[rules_engine]]
+- Upstream: [[ingest_content]]
+- Downstream: [[rules_engine_content]]

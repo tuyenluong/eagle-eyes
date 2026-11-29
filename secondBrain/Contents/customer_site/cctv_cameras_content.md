@@ -1,13 +1,11 @@
 ---
 Creation_date: 2026-11-29 23:59
-Modification_date: Sunday 29th November 2026 23:59:00
+Modification_date: Monday 30th November 2026 00:18:02
 Indexes:
   - "[[cctv_cameras]]"
 ---
 
 ----
-
-Index: [[cctv_cameras]]
 
 ## Purpose
 
@@ -22,7 +20,7 @@ Provide live video to the edge box. Cameras are sources only; they do not run th
 ## Inputs / outputs
 
 - In: power and network on the camera VLAN; config from the installer or `configManager.cgi`
-- Out: RTSP (and ONVIF) streams to [[ingest]]; optional snapshots via `snapshot.cgi`; optional built-in analytics events (not the primary path)
+- Out: RTSP (and ONVIF) streams to [[ingest_content]]; optional snapshots via `snapshot.cgi`; optional built-in analytics events (not the primary path)
 
 ## Interfaces / tech choices
 
@@ -50,5 +48,4 @@ Provide live video to the edge box. Cameras are sources only; they do not run th
 
 ## Links
 
-- Index: [[cctv_cameras]]
-- Downstream: [[ingest]]
+- Downstream: [[ingest_content]]

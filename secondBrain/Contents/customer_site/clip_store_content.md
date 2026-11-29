@@ -1,13 +1,11 @@
 ---
 Creation_date: 2026-11-29 23:59
-Modification_date: Sunday 29th November 2026 23:59:00
+Modification_date: Monday 30th November 2026 00:18:02
 Indexes:
   - "[[clip_store]]"
 ---
 
 ----
-
-Index: [[clip_store]]
 
 ## Purpose
 
@@ -22,7 +20,7 @@ Keep short pre- and post-event video clips for review and for later sync.
 
 ## Inputs / outputs
 
-- In: clip requests and event ids from [[local_event_bus]]; raw frames or GOP buffers from the ingest path
+- In: clip requests and event ids from [[local_event_bus_content]]; raw frames or GOP buffers from the ingest path
 - Out: objects in MinIO; clip metadata on the event
 
 ## Interfaces / tech choices
@@ -35,7 +33,7 @@ Keep short pre- and post-event video clips for review and for later sync.
 
 - Inference drops stale frames, but a separate rolling buffer is kept for clips
 - This module stores event clips, not continuous recording (continuous recording can stay on the NVR / main stream)
-- Retention is local first; [[edge_agent]] may upload later
+- Retention is local first; [[edge_agent_content]] may upload later
 
 ## Open questions
 
@@ -45,6 +43,5 @@ Keep short pre- and post-event video clips for review and for later sync.
 
 ## Links
 
-- Index: [[clip_store]]
-- Upstream: [[local_event_bus]], [[ingest]]
-- Related: [[edge_agent]]
+- Upstream: [[local_event_bus_content]], [[ingest_content]]
+- Related: [[edge_agent_content]]
