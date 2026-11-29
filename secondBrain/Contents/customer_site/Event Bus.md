@@ -21,7 +21,7 @@ Local pub/sub for events on the edge box, so rules, connectors, clips, and the e
 ## Inputs / outputs
 
 - In: events from [[Rules Engine]]
-- Out: [[Connectors]], [[Clip Store]], [[Edge Agent]]
+- Out: [[System Connectors]], [[Clip Store]], [[Edge Agent]]
 
 ## Interfaces / tech choices
 
@@ -44,4 +44,4 @@ Local pub/sub for events on the edge box, so rules, connectors, clips, and the e
 ## Links
 
 - Upstream: [[Rules Engine]]
-- Downstream: [[Connectors]], [[Clip Store]], [[Edge Agent]]
+- Downstream: [[System Connectors]], [[Clip Store]], [[Edge Agent]]
