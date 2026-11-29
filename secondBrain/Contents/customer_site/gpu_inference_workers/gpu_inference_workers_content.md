@@ -1,6 +1,6 @@
 ---
 Creation_date: 2026-11-29 23:59
-Modification_date: Monday 30th November 2026 00:18:02
+Modification_date: Monday 30th November 2026 00:30:00
 Indexes:
   - "[[gpu_inference_workers]]"
 ---
@@ -45,6 +45,19 @@ Confirm on the vendor SDK:
 - Does it accept RTSP, raw frames, or both?
 
 If any answer is no, the open-source path (YOLO / DeepStream / Frigate) is the default.
+
+## Model modules
+
+Each business use case runs on the workers as a versioned **model module** (weights + thresholds + rule defaults + test pack + module card). Every detection carries `module_id@version`. The repeatable process for adding, changing and retiring modules:
+
+- [[model_module_lifecycle_content]]: end-to-end flow, gates, roles, artifacts, versioning
+- [[module_intake_content]]: framing and acceptance criteria
+- [[module_data_and_annotation_content]]: data collection, privacy, annotation, dataset versions
+- [[module_training_and_evaluation_content]]: baseline ladder, training, evaluation, thresholds
+- [[module_deployment_and_monitoring_content]]: shadow, pilot, rollout, drift, feedback loop
+- [[module_change_management_content]]: modify, update, rollback, retire
+- [[module_card_template_content]]: module card template
+- [[model_module_sources_content]]: sources
 
 ## Links
 
