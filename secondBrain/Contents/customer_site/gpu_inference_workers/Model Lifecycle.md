@@ -1,13 +1,13 @@
 ---
 Creation_date: 2026-11-30 00:30
-Modification_date: Monday 30th November 2026 00:48:00
+Modification_date: 2026-11-30
 Indexes:
   - "[[gpu_inference_workers]]"
 ---
 
 ----
 
-# Model module lifecycle
+# Model Lifecycle
 
 A **model module** is one business use case packaged for the inference workers, for example "unattended bag in lobby", "people count in queue" or "helmet check at gate". A module is more than a model file: it is a bundle of problem definition, data, labels, model weights, thresholds, rule defaults, a test pack and a module card. This note is the end-to-end process; each stage has its own note.
 
@@ -40,11 +40,11 @@ flowchart TD
 
 | # | Stage | Main artifact | Gate / exit criteria | Detail |
 |---|---|---|---|---|
-| 0 | Intake & framing | Module request + problem statement | The event is visible in video, can be expressed as objects + zone + time, and has a clear action owner | [[Intake and Requirements]] |
-| 1 | Requirements | Module card draft, acceptance criteria, test pack plan | Client signs measurable targets (precision, recall, latency, false alarms per camera per day) | [[Intake and Requirements]] |
+| 0 | Intake & framing | Module request + problem statement | The event is visible in video, can be expressed as objects + zone + time, and has a clear action owner | [[Intake]] |
+| 1 | Requirements | Module card draft, acceptance criteria, test pack plan | Client signs measurable targets (precision, recall, latency, false alarms per camera per day) | [[Intake]] |
 | 2 | Feasibility | Baseline report on client footage | Decide: reuse existing model, prompt an open-vocabulary model, fine-tune, or train new | [[Training and Evaluation]] |
-| 3 | Data collection | Raw clip inventory, privacy record | Covers every camera / scene / lighting / season in scope; consent and retention agreed | [[Data Collection and Annotation]] |
-| 4 | Annotation | Annotation guide, labelled dataset vN, QA report | Agreement between annotators above target; guide covers edge cases | [[Data Collection and Annotation]] |
+| 3 | Data collection | Raw clip inventory, privacy record | Covers every camera / scene / lighting / season in scope; consent and retention agreed | [[Data and Labeling]] |
+| 4 | Annotation | Annotation guide, labelled dataset vN, QA report | Agreement between annotators above target; guide covers edge cases | [[Data and Labeling]] |
 | 5 | Train & evaluate | Model vN, evaluation report per camera | Meets acceptance criteria on a held-out test set from the client's own cameras | [[Training and Evaluation]] |
 | 6 | Shadow | Shadow log, live metrics | Runs on live streams without alerting anyone; live metrics close to offline metrics | [[Deployment and Monitoring]] |
 | 7 | Pilot | Pilot report, client sign-off | Client operators accept alert quality over an agreed period | [[Deployment and Monitoring]] |
@@ -77,7 +77,7 @@ A gate is a short review with a yes / no outcome. "No" means go back to the earl
 
 ## Versioning scheme
 
-Use `module_id@MAJOR.MINOR.PATCH`, for example `unattended_bag@2.1.0`, and pin it on every detection the workers emit (see [[GPU Inference Workers Overview]]).
+Use `module_id@MAJOR.MINOR.PATCH`, for example `unattended_bag@2.1.0`, and pin it on every detection the workers emit (see [[GPU Workers Overview]]).
 
 | Bump | When | Gate to re-run |
 |---|---|---|
@@ -101,6 +101,6 @@ If the answer to "can we train or load our own models" is no, the SDK only cover
 
 ## Related
 
-- [[GPU Inference Workers Overview]]
+- [[GPU Workers Overview]]
 - [[rules_engine_content]]
-- [[Sources and Video Notes]]
+- [[Sources]]

@@ -36,7 +36,7 @@ flowchart LR
 
 - [[cctv_cameras_content]] — RTSP / ONVIF sources on an isolated VLAN
 - [[ingest_content]] — decode and keep only the latest frame
-- [[GPU Inference Workers Overview]] — swappable model: YOLO or vendor SDK
+- [[GPU Workers Overview]] — swappable model: YOLO or vendor SDK
 - [[rules_engine_content]] — zone + class + time + dwell + action
 - [[local_event_bus_content]] — MQTT / NATS
 - [[connectors_content]] — BMS, alarms, webhooks

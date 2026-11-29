@@ -1,13 +1,13 @@
 ---
 Creation_date: 2026-11-30 00:30
-Modification_date: Monday 30th November 2026 00:48:00
+Modification_date: 2026-11-30
 Indexes:
   - "[[gpu_inference_workers]]"
 ---
 
 ----
 
-# Module data, privacy & annotation (stages 3–4)
+# Data and Labeling
 
 Data-centric rule of thumb: once a reasonable model architecture is chosen, improving the data (coverage, label consistency) usually helps more than changing the model.
 
@@ -80,6 +80,6 @@ For each class:
 
 ## Related
 
-- [[Intake and Requirements]]
+- [[Intake]]
 - [[Training and Evaluation]]
 - [[Model Lifecycle]]

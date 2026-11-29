@@ -1,13 +1,13 @@
 ---
 Creation_date: 2026-11-30 00:30
-Modification_date: Monday 30th November 2026 00:48:00
+Modification_date: 2026-11-30
 Indexes:
   - "[[gpu_inference_workers]]"
 ---
 
 ----
 
-# Module intake & requirements (stages 0–1)
+# Intake
 
 Goal: turn a vague client wish ("we want AI to catch bags left in the lobby") into a measurable, testable module definition before anyone labels a single frame. Most failed CV projects fail here, not in training.
 
@@ -73,4 +73,4 @@ The client signs the acceptance criteria and the out-of-scope list. Changes afte
 ## Related
 
 - [[Model Lifecycle]]
-- [[Data Collection and Annotation]]
+- [[Data and Labeling]]
