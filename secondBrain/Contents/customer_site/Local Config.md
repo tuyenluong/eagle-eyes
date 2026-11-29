@@ -1,6 +1,6 @@
 ---
 Creation_date: 2026-11-29 23:59
-Modification_date: Monday 30th November 2026 00:18:02
+Modification_date: 2026-11-30
 Indexes:
   - "[[local_config]]"
 ---
@@ -20,8 +20,8 @@ Hold versioned scene templates and per-camera geometry, and feed them to the rul
 
 ## Inputs / outputs
 
-- In: installer or operator edits; later, config pulled by [[edge_agent_content]]
-- Out: effective config to [[rules_engine_content]] (and stream / FPS settings used by [[ingest_content]])
+- In: installer or operator edits; later, config pulled by [[Edge Agent]]
+- Out: effective config to [[Rules Engine]] (and stream / FPS settings used by [[Frame Ingest]])
 
 ## Interfaces / tech choices
 
@@ -43,5 +43,5 @@ Hold versioned scene templates and per-camera geometry, and feed them to the rul
 
 ## Links
 
-- Downstream: [[rules_engine_content]]
-- Related: [[ingest_content]], [[edge_agent_content]], [[cctv_cameras_content]]
+- Downstream: [[Rules Engine]]
+- Related: [[Frame Ingest]], [[Edge Agent]], [[CCTV Cameras]]

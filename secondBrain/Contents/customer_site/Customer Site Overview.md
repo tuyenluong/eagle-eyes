@@ -1,6 +1,6 @@
 ---
 Creation_date: 2026-11-30 00:03
-Modification_date: Monday 30th November 2026 00:46:00
+Modification_date: 2026-11-30
 Indexes:
   - "[[customer_site]]"
 ---
@@ -34,12 +34,12 @@ flowchart LR
 
 ## Modules
 
-- [[cctv_cameras_content]] — RTSP / ONVIF sources on an isolated VLAN
-- [[ingest_content]] — decode and keep only the latest frame
+- [[CCTV Cameras]] — RTSP / ONVIF sources on an isolated VLAN
+- [[Frame Ingest]] — decode and keep only the latest frame
 - [[GPU Workers Overview]] — swappable model: YOLO or vendor SDK
-- [[rules_engine_content]] — zone + class + time + dwell + action
-- [[local_event_bus_content]] — MQTT / NATS
-- [[connectors_content]] — BMS, alarms, webhooks
-- [[clip_store_content]] — pre/post-event clips in MinIO
-- [[local_config_content]] — scene templates and per-camera zones
-- [[edge_agent_content]] — outbound-only mTLS, sync, OTA, heartbeat
+- [[Rules Engine]] — zone + class + time + dwell + action
+- [[Event Bus]] — MQTT / NATS
+- [[Connectors]] — BMS, alarms, webhooks
+- [[Clip Store]] — pre/post-event clips in MinIO
+- [[Local Config]] — scene templates and per-camera zones
+- [[Edge Agent]] — outbound-only mTLS, sync, OTA, heartbeat
