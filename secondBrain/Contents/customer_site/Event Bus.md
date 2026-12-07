@@ -1,6 +1,6 @@
 ---
 Creation_date: 2026-11-29 23:59
-Modification_date: 2026-11-30
+Modification_date: 2026-12-07
 Indexes:
   - "[[local_event_bus]]"
 ---
@@ -9,39 +9,52 @@ Indexes:
 
 ## Purpose
 
-Local pub/sub for events on the edge box, so rules, connectors, clips, and the edge agent stay decoupled.
+Carry rule-fired events on the local site network, so the VMS, notifications, and site systems stay decoupled from the rule engine.
 
 ## Responsibilities
 
-- Carry rule-fired events and related site messages
+- Carry rule-fired events from [[Rules Engine]] to every consumer
 - Deliver at least once
-- Keep consumers idempotent so duplicate events are safe
+- Keep consumers idempotent on `event_id` so duplicate events are safe
 - Use a topic layout that scales from one site to many cameras
+- Authenticate every client with TLS and a separate account per service
 
 ## Inputs / outputs
 
 - In: events from [[Rules Engine]]
-- Out: [[System Connectors]], [[Clip Store]], [[Edge Agent]]
+- Out, by subscription:
+  - [[VMS Service]]: stores the event and links it to the recording and clip
+  - [[Notification Service]]: sends Zalo OA, FCM and SMTP messages
+  - BMS / site systems: through [[System Connectors]]
 
 ## Interfaces / tech choices
 
-- MQTT or NATS (choose one for the on-prem stack)
-- Stable event schema: camera id, rule id, class, zone, timestamp, confidence, clip id, event id
-- Event ids for deduplication
+- MQTT with Mosquitto, TLS on, one account per service
+- Event schema, fixed as the contract:
+
+  `event_id, camera_id, rule_id, module_id@version, class, zone_id, ts_utc, pts, confidence, bbox, clip_ref`
+
+  - `event_id` is the deduplication key
+  - `ts_utc` and `pts` let the client draw the AI overlay by frame time, not arrival time (see NTP in [[Security and Network]])
+  - `clip_ref` points to the event clip in the object store (MinIO)
+- An HTTPS webhook is available as a fallback only, not as the primary path
+- NATS was considered and not chosen
 
 ## Key design decisions
 
-- The bus is local and on-site; cameras do not speak MQTT
-- At-least-once delivery plus idempotent consumers, not exactly-once
-- Consumers subscribe by topic; the rules engine does not call connectors directly
+- MQTT is the event bus. The bus sits between the rule engine and every consumer
+- The notification service is a consumer of the bus, never a router. It must not sit between the rule engine and [[VMS Service]]
+- At-least-once delivery plus idempotent consumers keyed on `event_id`, not exactly-once
+- Consumers subscribe by topic; the rules engine does not call consumers directly
+- Cameras do not speak MQTT. Only the rule engine, VMS Service, notification service and connectors use the bus
 
 ## Open questions
 
-- MQTT vs NATS for the first on-prem stack
-- Topic naming and retention (QoS, replay window)
-- Event schema versioning and compatibility
+- Topic naming and retention (QoS level, replay window after a consumer is offline)
+- Event schema evolution: how a new field is added without breaking existing consumers, given `module_id@version` is already in the event
 
 ## Links
 
 - Upstream: [[Rules Engine]]
-- Downstream: [[System Connectors]], [[Clip Store]], [[Edge Agent]]
+- Downstream: [[VMS Service]], [[Notification Service]], [[System Connectors]]
+- Later phase, out of v1 scope: [[Edge Agent]]

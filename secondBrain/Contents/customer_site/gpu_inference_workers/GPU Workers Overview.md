@@ -1,6 +1,6 @@
 ---
 Creation_date: 2026-11-29 23:59
-Modification_date: 2026-11-30
+Modification_date: 2026-12-07
 Indexes:
   - "[[gpu_inference_workers]]"
 ---
@@ -9,29 +9,37 @@ Indexes:
 
 ## Purpose
 
-Run object detection (and later tracking or description) on ingested frames, behind one swappable model interface.
+Run object detection (and later tracking or description) on frames from the VMS PC, behind one swappable model interface. The workers run on the AI Edge Server, a separate machine.
 
 ## Responsibilities
 
-- Accept frames from [[Frame Ingest]]
+- Read frames from [[Frame Ingest]], which pulls them from MediaMTX on the VMS PC
 - Batch and schedule work across GPUs
-- Return detections (class, score, box) plus a model / version id
+- Return detections (class, score, box, PTS) plus `module_id@version`
+- Stamp every detection with `module_id@version` so the event schema can carry it
+- Report the `config_version` in use in the heartbeat, after `POST /config` from [[VMS Service]]
 - Swap the backing model without changing the rest of the engine
 
 ## Inputs / outputs
 
-- In: frames from [[Frame Ingest]]
-- Out: detection records to [[Rules Engine]]
+- In: frames from [[Frame Ingest]] (RTSP from [[Media Server]], third stream or sub stream fallback); versioned config from [[VMS Service]]
+- Out: detection records to [[Rules Engine]], each with `module_id@version`. Events leave the engine on the MQTT bus with the fixed schema `event_id, camera_id, rule_id, module_id@version, class, zone_id, ts_utc, pts, confidence, bbox, clip_ref`.
+- Metrics (GPU VRAM and temperature, queue depth) to [[Observability]]
 
 ## Interfaces / tech choices
 
+- Deployment: a separate Ubuntu machine (the AI Edge Server) with NVIDIA driver and Docker Compose. It is not the same box as the VMS PC, which runs Windows.
+- Input transport: RTSP from MediaMTX on the VMS PC. The workers do not pull from cameras.
 - One model interface: input frame(s) → list of detections
 - Open-source path: YOLO, NVIDIA DeepStream, Frigate
 - Vendor path: Taiwan SDK / vendor SDK, if it can sit behind the same interface
-- GPU workers, batching, model version pinned on the output
+- GPU workers, batching, model version pinned on the output (`module_id@version`)
 
 ## Key design decisions
 
+- The workers run on their own Ubuntu + NVIDIA + Docker Compose machine. The VMS PC and the AI Edge Server are two machines, not one edge box.
+- Frames come from MediaMTX over RTSP, so each camera stream is pulled once and fanned out on the VMS PC.
+- Every detection carries `module_id@version`. Results can be traced to the exact model module that produced them.
 - The SDK or YOLO replaces only this module (at most this plus ingest), not the rules engine or connectors
 - Prefer a local, offline model. A remote model call is a different product, with different failure modes and network needs
 - Open-vocabulary and vision-language models reduce retraining, but they do not remove per-camera setup (zones, calibration)
@@ -64,5 +72,7 @@ Each business use case runs on the workers as a versioned **model module** (weig
 
 ## Links
 
-- Upstream: [[Frame Ingest]]
+- Upstream: [[Frame Ingest]], fed by [[Media Server]] (MediaMTX on the VMS PC)
+- Config source: [[VMS Service]] (`POST /config`, versioned)
 - Downstream: [[Rules Engine]]
+- Metrics: [[Observability]]
