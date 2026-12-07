@@ -9,6 +9,7 @@ kanban-plugin: board
 - [ ] [[VMS Service stack decision]]
 - [ ] [[VMS Client stack decision]]
 - [ ] [[VMS database model]]
+- [ ] [[Choose the AI provider]]
 
 ## Ready
 

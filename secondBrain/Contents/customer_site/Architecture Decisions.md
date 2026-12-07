@@ -37,6 +37,8 @@ note wins for the current product, and the reference note stays as it is.
 | D14 | Cameras have no internet; MQTT uses TLS with an account per service; only the notification service reaches the WAN | A compromised connector must not be able to publish as the rules engine | [[Security and Network]] |
 | D15 | Prometheus and Grafana collect from VMS Service, MediaMTX and the AI workers | A 24/7 system without measurement finds out it is broken when a customer phones | [[Observability]] |
 | D16 | NTP across cameras, VMS PC and AI server; the overlay draws by frame timestamp / PTS | Without common time the overlay drifts and playback lands on the wrong moment | [[VMS Client]] |
+| D17 | The AI server software is bought from a provider, not built. We build the VMS and own the boundary only | Detection and tracking are a commodity; the VMS, the recording and the operator experience are the product | [[Integration Contract]] |
+| D18 | A thin adapter sits at the AI boundary and translates the provider's output into our event schema | Without it the provider's field names reach the database, the gRPC contract and the client, and the provider stops being replaceable | [[Integration Contract]] |
 
 ## Superseded
 
@@ -50,6 +52,12 @@ Earlier notes in this vault described a different shape. These statements are no
 - "MQTT or NATS, choose one." Superseded by D6.
 - Local Config as a standalone module with its own file or database store. Superseded by D7.
 - The open question on coordinate space. Closed by D8.
+- Building the AI edge server ourselves. Superseded by D17 on 2026-12-08. [[Frame Ingest]],
+  [[Rules Engine]] and the whole of `gpu_inference_workers/` stay in the vault as reference
+  knowledge — they describe how this kind of system works, and they are what the provider is
+  judged against — but they are no longer a build plan. Where a rule or a threshold in those notes
+  cannot be expressed in the provider's product, that gap is a procurement question, not a backlog
+  item.
 
 ## Open questions
 
@@ -57,6 +65,9 @@ Earlier notes in this vault described a different shape. These statements are no
 - Event schema versioning: how a consumer handles a field it does not know
 - Segment length on the recording volume, traded against how precisely a clip can be cut
 - How many cameras one VMS PC can carry, measured rather than estimated
+- Which AI provider, and whether their rule engine is strong enough to keep rules on their side. If
+  it is not, the rule engine moves to us and they deliver raw detections — a different product shape
+  ([[Integration Contract]])
 - Whether the vendor SDK can sit behind the same model interface as YOLO, which is still unanswered
 - Whether built-in camera analytics events are worth ingesting alongside the core engine
 - Retention defaults and disk sizing for the first hardware SKU
