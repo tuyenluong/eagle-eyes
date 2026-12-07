@@ -1,10 +1,14 @@
 ---
 
-kanban-plugin: basic
+kanban-plugin: board
 
 ---
 
 ## To do
+
+
+
+## Ready
 
 
 
@@ -27,14 +31,10 @@ kanban-plugin: basic
 
 
 
-## Archive
-
-
-
 
 
 %% kanban:settings
 ```
-{"kanban-plugin":"basic"}
+{"kanban-plugin":"board","list-collapse":[false,null]}
 ```
 %%
