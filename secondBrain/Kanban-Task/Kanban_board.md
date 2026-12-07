@@ -6,7 +6,9 @@ kanban-plugin: board
 
 ## To do
 
-
+- [ ] [[VMS Service stack decision]]
+- [ ] [[VMS Client stack decision]]
+- [ ] [[VMS database model]]
 
 ## Ready
 
