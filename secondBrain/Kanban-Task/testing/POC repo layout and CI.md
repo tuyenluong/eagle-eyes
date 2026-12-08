@@ -65,6 +65,8 @@ Format: `- YYYY-MM-DD HH:MM · STATUS · what happened · evidence`
 - 2026-12-08 14:41 · CHECK · Windows CI on `a89b2fe` failed in `dotnet test`. Build succeeded. macOS succeeded. The one failure is `EventConsumerTests.A_valid_payload_from_the_publisher_stores_with_every_field_mapped`: stored `TsUtc` `2026-12-08T07:38:29.6023550+00:00`, expected `...6023557+00:00`. Seven MediaMTX tests skipped because the runner looked for the Mac binary. · run 48012235953, job 147292688033
 - 2026-12-08 14:16 · DONE · The five projects moved out of `src/`. The WPF app is `client/EagleEyes.Client`. Service, Data, Core and Contracts are `backend/`. The client still references Core and Contracts, so there is one schema. On this Mac, `dotnet test EagleEyes.NonWindows.slnf` was 161 passed, 0 failed, and `dotnet build EagleEyes.sln` was 0 warnings, 0 errors, including the client. The Windows test job was not re-run. · client/, backend/
 
+- 2026-12-08 20:00 · DONE · Fixed a CI defect this card owns: `Prereq.MediaMtxBinary` looked for the `darwin_arm64` binary by name, so the seven MediaMTX tests skipped themselves on the Windows job, and a skip reads as green on the one platform the product ships on. The helper now derives the platform folder and the file name from the running OS, and both CI jobs download the pinned, checksum-verified release before the test step. Local suite after the change: 170 passed, 0 failed, 0 SKIPPED. One of the seven, the single-puller test, also needs ffmpeg and a sample file and will still skip on CI until those are provided. Not pushed, so CI has not run it. · commit bffff2b
+
 ## Results
 
 Passing on macOS (Apple Silicon, SDK 11.0.100), from the repo root with no arguments:
