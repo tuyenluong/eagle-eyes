@@ -2,9 +2,8 @@
 Creation_date: 2026-12-08 08:35
 Modification_date: 2026-12-08
 Indexes:
-  - "[[ready]]"
+  - "[[inProgress]]"
   - "[[vms_service_stack]]"
-Priority: 1
 ---
 
 ----
@@ -77,7 +76,15 @@ Opus. This is the product. A silent gap here is the worst defect this system can
 
 ## Session log
 
--
+- 2026-12-08 23:20 · DONE · Pulled from Ready by the 23:16 night tick (priority 1); no Testing card could be proven on the Mac.
+- 2026-12-08 23:21 · DONE · First slice, the two pure pieces everything else leans on, in `backend/EagleEyes.Service/Recording/`. `RestartBackoff`: 1 s doubling to a 60 s cap, reset after a 2-minute healthy run, overflow-safe. `RecordingTimeline.FindGaps`: gaps of a window from wall-clock segment starts and lengths, sorted, overlap-safe, with a jitter tolerance that must stay under the 2 s keyframe interval so a lost GOP is still reported. 14 new tests; `dotnet test --solution EagleEyes.NonWindows.slnf` 191 passed, 0 failed, 0 skipped. Commit `42af3b9` on dev, not pushed. No acceptance criterion is ticked by this slice.
+
+## Next slices
+
+1. **Index schema.** `RecordingSegment` has no frame count, no record of which clock gave the start, and there is no gap row. Add them with a migration. How the service applies a migration is the open To do card [[Decide how the service meets its database schema]], so this slice can add the migration but cannot settle that.
+2. **FFmpeg supervisor**: one child per camera, stderr read, restart through `RestartBackoff`, the dead interval written as a gap, no orphan on service stop or restart (a pid file per camera, checked on start).
+3. **Segment close detection** and the row written on close, not on open; startup scan for a half-written last file.
+4. **The 24-hour soak** with 8 streams from `tools/Bench/stream-rig`. Runs on this Mac for the logic, but the card's last criterion is the target machine.
 
 ## Blocked by
 
