@@ -28,12 +28,12 @@ kanban-plugin: board
 
 ## In progress
 
-- [ ] [[Investigate the Windows CI timestamp failure]]
 
 
 
 ## Testing
 
+- [ ] [[Investigate the Windows CI timestamp failure]]
 - [ ] [[MQTT consumer and AI adapter]]
 - [ ] [[Fake AI publisher]]
 - [ ] [[MediaMTX deployment and path control]]
