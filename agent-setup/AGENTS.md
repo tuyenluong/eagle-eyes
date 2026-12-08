@@ -133,8 +133,8 @@ Log one line for the result, even when nothing had drifted.
 
 ## Security and data rules
 
-Names, partners, customers, site addresses, secrets, who may commit, and which comments stay are
-in `RULES.md`. Do not restate a weaker copy here.
+Names, partners, customers, site addresses, secrets, who may commit, which comments stay, and the
+code repo's commit message format are in `RULES.md`. Do not restate a weaker copy here.
 
 - On a login page, a verification screen, a credential prompt, or a genuinely ambiguous requirement:
   **type nothing**, write a `BLOCKED` line, move to another card. Never improvise around a security

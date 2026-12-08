@@ -41,6 +41,25 @@ Both repos are public. A file that is committed is published.
 - **An unattended shift pushes the vault only when a card asks for it.** A session the owner is
   driving pushes the vault when he asked for the change.
 
+## Commit messages
+
+The code repo uses [Conventional Commits](https://www.conventionalcommits.org/). Commits already on
+the branch stay as written. This does not ask for a history rewrite.
+
+- **Subject:** `type(scope): subject`
+- **`type`** is one of `feat`, `fix`, `docs`, `test`, `refactor`, `build`, `ci`, `chore`.
+- **`scope`** is the area when the change sits in one: `client`, `service`, `data`, `core`,
+  `contracts`, `events`, `ci`, `docs`. Leave the scope out when the change spans several.
+- **`subject`** is imperative, lowercase, with no trailing period.
+- A body is a blank line later, and it says why. Skip it when the subject is the whole story.
+- The name, secret, and path laws above apply to the subject and the body.
+
+```
+fix(events): compare stored timestamps at microsecond precision
+
+The Windows job kept six digits and the assertion compared seven.
+```
+
 ## Hands and tools
 
 - **Hand every agent the real path to a note, and check the path exists first.** The event contract
