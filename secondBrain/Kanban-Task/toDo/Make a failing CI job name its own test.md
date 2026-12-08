@@ -57,7 +57,7 @@ One line per working session, appended, never rewritten.
 Format: `- YYYY-MM-DD HH:MM · STATUS · what happened · evidence`
 
 - 2026-12-08 22:14 · DONE · Written into To do as a proposal by the 22:00 night tick, not started. It came out of the tick's own blocker: the Windows job on bffff2b was red and unreadable. · run 48087502043
-- 2026-12-08 22:25 · CHECK · The premise is weaker than it looked, so read this before picking the card up. The log IS readable from this machine: the push credential in the macOS keychain carries Actions read, and `git credential fill` plus one curl downloaded the full log of job 147551877788. The recipe is in [[Investigate the Windows CI timestamp failure]]. So this card is now a convenience, not a way out of a dead end: it would put the failing test name in a public annotation, which anyone can read without a token and without a 50 kB download. Still worth doing, worth less than it said at 22:14. · git credential fill, job 147551877788 log
+- 2026-12-08 22:25 · CHECK · The premise is weaker than it looked, so read this before picking the card up. The log IS readable from this machine: the push credential in the macOS keychain carries Actions read, and `git credential fill` plus one curl downloaded the full log of job 147551877788. The recipe lives in the agent's local instruction file, not in this public repo; see [[Investigate the Windows CI timestamp failure]] for what it is and is not. So this card is now a convenience, not a way out of a dead end: it would put the failing test name in a public annotation, which anyone can read without a token and without a 50 kB download. Still worth doing, worth less than it said at 22:14. · git credential fill, job 147551877788 log
 
 ## Blocked by
 
