@@ -19,8 +19,12 @@ unblocks the most.
       validator if invalid
 - [x] Configurable: cameras, classes, rate, and a burst mode
 - [x] Can replay the same `event_id` deliberately, to prove the consumer is idempotent
-- [ ] Can publish malformed and out-of-order events on purpose, to prove the consumer does not crash
-- [ ] Runs against the real Mosquitto with TLS and its own account, not a plaintext local broker
+- [x] Can publish malformed and out-of-order events on purpose, to prove the consumer does not crash
+- [x] Runs against the real Mosquitto with TLS and its own account, not a plaintext local broker
+
+Criteria 4 and 5 were demonstrated at 22:45 by the live run on
+[[MQTT consumer and AI adapter]], not by a test on this card. See
+`## Criteria 4 and 5, demonstrated live` below before moving this card.
 
 ## As delivered
 
@@ -171,10 +175,33 @@ Haiku for the tool, Sonnet for the nasty-case scenarios.
 - 22:33 · `--rate` measured · TESTING · The night tick took the one unproven item this machine can settle, and the measurement found a real defect rather than a missing test: sleeping `1/rate` after each publish accumulates the publish time and the timer overshoot, so a requested 100/s delivered 90.9/s and a requested 20/s with 20 ms of work per message delivered 14.1/s. Pacing is now by absolute deadline: 99.96/s and 19.8/s on the same loop. 7 new tests, suite 170 to 177 passing, 0 failed, 0 skipped, build 0 errors. Card stays in Testing: criterion 4 still needs a live consumer run, criterion 5 still has no automated test, and these timing tolerances have never run on the Windows runner · commit `19f46e8`, `dotnet test EagleEyes.NonWindows.slnf` total 177 failed 0
 - 12:44 · CHECK · My own error, recorded because it cost the card a criterion: I gave the agent the wrong path for the Integration Contract. It lives at `secondBrain/Contents/techstack/Integration Contract.md`, and I sent it to `Contents/customer_site/`. The agent said plainly that it could not read the contract and that the payload encoding was therefore its own guess, which is the right thing to have done. Reading the real contract afterwards showed the guess collides with nothing, because the topic layout and QoS are listed there as still open, but that was luck and not design.
 
+## Criteria 4 and 5, demonstrated live
+
+Written by the 22:40 night tick, which worked [[MQTT consumer and AI adapter]], not this card. The
+evidence table is on that card under `## Live end-to-end run, 22:45`. What it settles here:
+
+- **Criterion 4.** The `malformed` scenario sent 9 messages into the running consumer: 6 came back
+  `rejected_invalid`, 1 `unparseable`, 2 stored, and the service process was alive afterwards and
+  kept taking the next scenario. The `out-of-order` scenario then sent 6 and all 6 stored, with the
+  oldest six hours below the newest in `ts_utc`.
+- **Criterion 5.** Every one of the five publisher runs went through `run-local-tls.sh`, so through
+  mosquitto on 8883 under the `fake-ai-publisher` account, and the broker log says
+  `Client fake-ai-publisher negotiated TLSv1.2 cipher ECDHE-RSA-AES256-GCM-SHA384`. Still no
+  automated test: the proof is a hand-run script, so it is demonstrated and not guarded.
+
+**The `--seed` trap, which belongs to this tool.** Event ids are `fake-<seed>-<counter>` and the
+counter restarts with the process, so two runs on one seed against one database replay the first
+run's ids with new frame times and every event of the second run reads as `duplicate_conflict`. The
+first attempt at the live run did exactly that and read as a producer fault for a minute. A repeat
+run or a load test needs a distinct `--seed`, or a fresh database, and the tool's usage text does
+not say so.
+
 ## Waiting to be tested
 
-Nothing blocks it. What is left needs the consumer card, a timing test, and a decision on the topic
-layout, all listed above.
+Nothing blocks it, and nothing is waiting for a machine any more. What is left before `Done` is a
+judgement rather than a measurement: criterion 5 is demonstrated by hand and not by a test, and the
+two timing tests from 22:33 have never run on the Windows runner, which needs the push of
+`19f46e8`. The topic layout decision sits on [[Integration Contract]].
 
 ## Links
 

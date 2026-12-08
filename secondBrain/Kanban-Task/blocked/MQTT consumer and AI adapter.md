@@ -2,7 +2,7 @@
 Creation_date: 2026-12-08 08:35
 Modification_date: 2026-12-08
 Indexes:
-  - "[[testing]]"
+  - "[[blocked]]"
   - "[[integration_contract]]"
 ---
 
@@ -147,18 +147,63 @@ certificate validation, which is a confusing first experience of the tool.
 Criterion 1 and `GET /health/events` were both unproven when the card arrived here; the live run
 above closed both. What remains unproven on this card:
 
-1. **A stored row from a live broker run.** The counters prove the event arrived over TLS and reached
+1. ~~**A stored row from a live broker run.** The counters prove the event arrived over TLS and reached
    the store; no event has ever been written to a table by the live path, because of the migration
-   defect above. The dedupe behaviour itself IS proven, in tests, against the real unique index
-   (`Same_event_id_five_times_produces_one_row`, and the 8-way concurrent version). What is missing
-   is one end-to-end run that ends in a row.
+   defect above.~~ Closed at 22:46 by the live run in `## Live end-to-end run, 22:45` below: 30 rows
+   written by the live path, every counter path exercised, nothing left in `store_failed`.
 2. ~~**`--rate` on the publisher is still unmeasured**, carried over from [[Fake AI publisher]].~~
    Closed at 22:33 on that card, and it was a defect and not just a gap: the old pacing delivered
    90.9/s for a requested 100/s and 14.1/s for 20/s under load, so any load figure measured against
    this consumer before commit `19f46e8` was taken at a lower rate than it claimed.
 
-Item 1 is runnable on this Mac in under an hour, once the migration question above is answered. The
-card stays in `Testing` until a live run stores a row.
+Nothing on this card is now waiting for a machine. Both items are closed, and what is left is two
+decisions only `<OWNER>` makes, which is why the card sits in `Blocked` and not in `Done`.
+
+## Live end-to-end run, 22:45, the one that stores rows
+
+Run by the night tick of 22:40. The migration question was **worked around, not answered**: the
+database was migrated out of band first, with the path the data README already documents
+(`dotnet tool restore`, then `dotnet ef database update --project backend/EagleEyes.Data
+--connection "Data Source=<db>"`), and one site plus the camera `cam-1` were inserted by hand
+because the service seeds neither. Then: real Mosquitto on 8883 with the two one-direction accounts
+from `run-local-tls.sh`, the service with `EventBus__Enabled=true`, and five publisher runs, each
+with its **own `--seed`**.
+
+Both configured endpoints bound this time, `5080` and `5081`, and `GET /health/events` answered
+after every phase. Counters read from that endpoint, not from the service's own log:
+
+| Phase | Scenario | Published | Rows after | What the counters said |
+| --- | --- | --- | --- | --- |
+| start | none | 0 | 0 | all zero |
+| 1 | `valid-steady` | 20 | 20 | `received 20, stored 20` |
+| 2 | `replay-same-id` | 4 | 21 | `duplicate_ignored 3` |
+| 3 | `duplicate-id-different-content` | 2 | 22 | `duplicate_conflict 1` |
+| 4 | `malformed` | 9 | 24 | `rejected_invalid 6, unparseable 1` |
+| 5 | `out-of-order` | 6 | 30 | `stored 30`, nothing dropped |
+
+Final: 30 rows, 30 distinct `event_id`, `store_failed 0`, `store_refused 0`, and the service process
+still alive after every scenario. Broker log: `Client eagleeyes-vms-consumer negotiated TLSv1.2
+cipher ECDHE-RSA-AES256-GCM-SHA384`, and the publisher the same under its own account.
+
+**What this adds over the 13:06 run.** Three paths had never run live: the harmless replay
+(`duplicate_ignored`), the conflicting duplicate, and storage itself. The replay path matters most,
+because every test of it is an in-process test, and it is the one behaviour the whole at-least-once
+design rests on. The out-of-order phase stored its three six-hours-old events, with
+`MIN(ts_utc)` six hours below `MAX(ts_utc)`, which is the design answer above made visible: arrival
+order is not used.
+
+**One thing an operator needs to know, found by getting it wrong first.** The first attempt reused
+the default `--seed` for every publisher run against one database, and every event of the second run
+came back as `duplicate_conflict` with `duplicate_ignored 0`. The id is `fake-<seed>-<counter>` and
+the counter restarts with the process, so two runs on one seed replay the first run's ids with new
+frame times. That is the consumer behaving correctly, but it reads as a producer fault in the log.
+A repeat run or a load test needs a distinct `--seed`, or a fresh database. Nothing in the tool says
+so yet.
+
+The harness also ran the service with the wrong content root at first, so Kestrel ignored
+`appsettings.json` and bound only port 5000 while the consumer worked normally. Worth knowing before
+somebody reads the same symptom as a product fault: the service has to be started from the directory
+that holds its `appsettings.json`.
 
 ## Four things that contradict the card, the contract or the schema
 
@@ -198,13 +243,26 @@ window yet. That matches [[Fake AI publisher]] exactly and matches the proposal 
 - 13:02 · card moved to Testing · TESTING · criteria 2, 3, 4, 5 demonstrated; criterion 1 TLS half never run and `/health/events` never hit, both runnable on this Mac · see `## Waiting to be tested`
 - 13:06 · live TLS round trip · DONE · added a `vms-consumer` read-only account to `run-local-tls.sh`, ran broker + service + publisher; broker log shows TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 as `vms-consumer`, service received 5 of 5 · criterion 1 and `/health/events` both demonstrated
 - 13:06 · migration defect found · TESTING · `stored: 0` with `received: 5`: the consumer opens the database but never applies migrations, so a fresh path loses every event as `store_failed` · `SQLite Error 1: 'no such table: events'` in the service log; no unit test catches it
+- 22:46 · live end-to-end run · DONE · 30 rows written by the live path over TLS, every counter path exercised including the harmless replay, `store_failed 0`, service alive after malformed and garbage payloads. The database was migrated out of band first, so the migration defect is worked around and not fixed · `## Live end-to-end run, 22:45`, `/health/events` after each phase
+- 22:47 · card moved Testing to Blocked · BLOCKED · all five acceptance criteria are now demonstrated live and nothing is waiting for a machine, so `Testing` is the wrong column; what is left is two decisions only `<OWNER>` makes · `## Blocked by`
 
 ## Blocked by
 
-Nothing. [[POC database and migrations]] is Done, with `ux_events_event_id` already in the schema and
-the busy timeout already set on every connection. [[Fake AI publisher]] sits in Testing, and its
-three unproven items, the unmeasured `--rate`, the missing automated TLS test and "does not crash the
-consumer", none of which this card needs; in fact this card is what closes the third one.
+Two decisions, both `<OWNER>`'s, and no code work left on this card:
+
+1. **How the service meets its database schema**, the card already waiting in `To do`. Until it is
+   answered, the live path works only when somebody migrates the database first by hand. A service
+   pointed at a fresh path still subscribes, still receives, and still loses every event as
+   `store_failed`. The 22:45 run proves the rest of the path is sound, which makes this the only
+   real data-loss hole left in it.
+2. **Topic layout, QoS and the replay window, recorded in [[Integration Contract]]**, the one plan
+   item still open. What is built is `eagleeyes/events/+` at QoS 1, clean session, no retention, and
+   it is a proposal until the contract says it is a decision. Also waiting there: whether a camera
+   id the database does not hold is auto-created or refused, and which camera ids the POC ships,
+   since the publisher defaults to `cam-1` while `appsettings.json` ships `cam01`.
+
+When either is answered the card goes back to `Ready`. [[POC database and migrations]] is Done and
+is not in the way; `ux_events_event_id` and the busy timeout are both already in the schema.
 
 ## Links
 

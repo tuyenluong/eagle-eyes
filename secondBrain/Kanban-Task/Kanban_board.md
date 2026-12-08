@@ -34,7 +34,6 @@ kanban-plugin: board
 
 ## Testing
 
-- [ ] [[MQTT consumer and AI adapter]]
 - [ ] [[Fake AI publisher]]
 - [ ] [[MediaMTX deployment and path control]]
 - [ ] [[WPF client shell]]
@@ -42,6 +41,8 @@ kanban-plugin: board
 
 
 ## Blocked
+
+- [ ] [[MQTT consumer and AI adapter]]
 
 
 ## Done
