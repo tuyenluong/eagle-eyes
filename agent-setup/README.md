@@ -42,6 +42,9 @@ Give a fresh agent this, and nothing else:
 | `AGENT-PROFILE.md` | The role the agent plays, and the model policy for delegation | Always |
 | `MACHINE.md` | Template of the per-developer facts the instructions depend on | Before the first run |
 
+The code repo has its own short `AGENTS.md`. It points at `RULES.md` in this folder.
+Where the two disagree, `RULES.md` wins. Do not copy this folder into the code repo.
+
 ## Rules that are not negotiable
 
 The laws are in `RULES.md`. Read that file before the first commit. It overrides every other file
