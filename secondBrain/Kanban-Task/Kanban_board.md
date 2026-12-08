@@ -14,6 +14,7 @@ kanban-plugin: board
 
 ## Ready
 
+- [ ] [[Spike clip cut accuracy]]
 - [ ] [[Contracts and core seams]]
 - [ ] [[POC database and migrations]]
 - [ ] [[MediaMTX deployment and path control]]
@@ -35,12 +36,13 @@ kanban-plugin: board
 
 **Complete**
 
-- [ ] [[Spike clip cut accuracy]]
-- [ ] [[Spike camera wall decode]]
-- [ ] [[POC repo layout and CI]]
 
 
 ## Blocked
+
+- [ ] [[Spike camera wall decode]]
+
+- [ ] [[POC repo layout and CI]]
 
 
 
