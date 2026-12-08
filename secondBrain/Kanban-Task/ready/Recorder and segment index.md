@@ -24,6 +24,34 @@ the service restarting, the disk filling. Plus an index that makes a gap visible
 - [ ] A segment left half-written by a crash is detected on startup and either repaired or marked
 - [ ] 8 cameras for 24 hours with the index showing no unexplained gap
 
+## Settings that came out of the clip-cut spike
+
+[[Spike clip cut accuracy]] is Done and these are its outputs. They are measured, not assumed.
+Do not re-litigate them here; if one has to change, change it in the spike card too.
+
+- **Keyframe interval 2 s** (`-g 30` at 15 fps, `-force_key_frames expr:gte(t,n_forced*2)`). It bounds
+  the worst-case clip start error at 1.99 s, it keeps segment files exactly on length, and it costs
+  only 2.5 % more storage than an 8 s interval on synthetic high-motion content. An 8 s interval
+  quadrupled the error and made a 60 s target produce 64/56/64/56 s files, because the segmenter can
+  only cut at a keyframe.
+- **Segment length 60 s.** It had no effect on cut accuracy at all, so it is chosen for index size and
+  for how much is lost in a crash. **Keep it a whole multiple of the keyframe interval.**
+- **No pre-event buffer is needed.** Cutting backwards out of segments already on disk was never late
+  in 44 measured cuts.
+
+**Condition on D5, and this is the one that bites.** The recorder must **NOT** read event times out of
+the `segment` muxer's `segment_list` file. Measured: that list is written on the output pts timeline,
+not on seconds since the first recorded frame, with a constant two-frame bias on every segment after
+the first (`[0.0, 0.1333 x9]`, identical in both measured configurations). It exits 0 and looks right.
+**Stamp each segment with its own wall-clock open time and its frame count**, and index that. This is
+the same requirement as the acceptance criterion about "its real start time", now with a reason and a
+measurement behind it.
+
+Two more traps from the same spike, for whoever writes the clip extraction next door: `-ss` before a
+`-f concat` input with `-c copy` silently ignores the seek, and concat `inpoint`/`outpoint` are
+absolute file timestamps, not offsets from the file's `start_time`. Both exit 0 and produce a playable
+file with the wrong content.
+
 ## Scope
 
 **In:** process supervision, segment naming, the index, gap detection, startup reconciliation.
@@ -52,8 +80,10 @@ Opus. This is the product. A silent gap here is the worst defect this system can
 
 ## Blocked by
 
-Depends on [[MediaMTX deployment and path control]], [[POC database and migrations]] and the verdict
-from [[Spike clip cut accuracy]], which sets the segment length and keyframe interval.
+Depends on [[MediaMTX deployment and path control]] and [[POC database and migrations]].
+
+The verdict from [[Spike clip cut accuracy]] has ARRIVED and is written into this card above, so that
+dependency is cleared.
 
 ## Links
 

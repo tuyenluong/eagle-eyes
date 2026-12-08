@@ -2,7 +2,7 @@
 Creation_date: 2026-12-08 08:35
 Modification_date: 2026-12-08
 Indexes:
-  - "[[ready]]"
+  - "[[inProgress]]"
   - "[[integration_contract]]"
 ---
 

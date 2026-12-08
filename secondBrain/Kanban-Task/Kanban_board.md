@@ -16,7 +16,6 @@ kanban-plugin: board
 
 - [ ] [[Recorder and segment index]]
 - [ ] [[Retention by age and size]]
-- [ ] [[Fake AI publisher]]
 - [ ] [[MQTT consumer and AI adapter]]
 - [ ] [[Event clip and snapshot extraction]]
 - [ ] [[gRPC API and playback endpoint]]
@@ -29,16 +28,14 @@ kanban-plugin: board
 
 ## In progress
 
-**Complete**
+- [ ] [[Fake AI publisher]]
 
-- [ ] [[Spike clip cut accuracy]]
-- [ ] [[MediaMTX deployment and path control]]
-- [ ] [[POC database and migrations]]
 
 
 
 ## Testing
 
+- [ ] [[MediaMTX deployment and path control]]
 - [ ] [[WPF client shell]]
 - [ ] [[Spike camera wall decode]]
 - [ ] [[POC repo layout and CI]]
@@ -53,6 +50,10 @@ kanban-plugin: board
 ## Done
 
 **Complete**
+
+- [x] [[POC database and migrations]]
+
+- [x] [[Spike clip cut accuracy]]
 
 - [x] [[Contracts and core seams]]
 
