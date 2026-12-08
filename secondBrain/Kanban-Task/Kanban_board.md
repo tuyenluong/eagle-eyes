@@ -27,13 +27,13 @@ kanban-plugin: board
 
 ## In progress
 
-- [ ] [[MQTT consumer and AI adapter]]
 
 
 
 
 ## Testing
 
+- [ ] [[MQTT consumer and AI adapter]]
 - [ ] [[Fake AI publisher]]
 - [ ] [[MediaMTX deployment and path control]]
 - [ ] [[WPF client shell]]

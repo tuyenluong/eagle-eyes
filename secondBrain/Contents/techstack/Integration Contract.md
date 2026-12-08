@@ -153,6 +153,16 @@ translation, and filling or rejecting events with missing fields.
   air-gapped site.
 - Whether we accept a provider that cannot supply `pts`, since the overlay placement in [[VMS Client]]
   depends on it.
+- **What happens to an event for a camera we do not hold.** Found while building
+  [[MQTT consumer and AI adapter]] on 2026-12-08: `events.camera_id` is a restricted foreign key to
+  `cameras`, so the database refuses such an event outright. The provider sending an id we have not
+  registered means permanent loss, not a retry. Three answers are possible and none is chosen yet:
+  auto-create the camera, park the event in a dead-letter table, or make camera registration a
+  precondition the provider must honour. The consumer currently counts it as `store_refused` and
+  logs the id.
+- **Which camera ids are canonical.** `FakeAiPublisher` defaults to `cam-1`; `appsettings.json`
+  ships `cam01` / `cam02` / `cam03`. With the point above, those two conventions cannot both be
+  right.
 
 ## Links
 
