@@ -2,7 +2,7 @@
 Creation_date: 2026-12-08 08:35
 Modification_date: 2026-12-08
 Indexes:
-  - "[[blocked]]"
+  - "[[testing]]"
   - "[[vms_client_stack]]"
 ---
 
@@ -58,7 +58,12 @@ Rig only. No decode result yet.
 
 **No decode performance number was taken.** This machine is a Mac (Apple M4 Pro). Its GPU, hardware decoder (VideoToolbox) and UI framework (no WPF) all differ from the Windows target, so any CPU, GPU or fps figure from it would be misleading and none is recorded. The rig was only checked for correctness.
 
-## Blocked by
+## Waiting to be tested
+
+**Unproven criterion:** the CPU and GPU cost of 9 tiles, with hardware decode on and then off.
+**Test that would prove it:** the 30 minute measurement described below.
+**What that test needs:** a Windows PC with the target GPU. A number measured on this Mac would be
+meaningless for the target machine, so none is offered.
 
 The rig is done. The measurement itself needs:
 

@@ -14,7 +14,6 @@ kanban-plugin: board
 
 ## Ready
 
-- [ ] [[Spike clip cut accuracy]]
 - [ ] [[Contracts and core seams]]
 - [ ] [[POC database and migrations]]
 - [ ] [[MediaMTX deployment and path control]]
@@ -24,7 +23,6 @@ kanban-plugin: board
 - [ ] [[MQTT consumer and AI adapter]]
 - [ ] [[Event clip and snapshot extraction]]
 - [ ] [[gRPC API and playback endpoint]]
-- [ ] [[WPF client shell]]
 - [ ] [[Camera wall]]
 - [ ] [[Playback, overlay and alarm list]]
 - [ ] [[POC ops and run scripts]]
@@ -36,13 +34,20 @@ kanban-plugin: board
 
 **Complete**
 
+- [ ] [[Spike clip cut accuracy]]
+
+
+
+## Testing
+
+- [ ] [[WPF client shell]]
+- [ ] [[Spike camera wall decode]]
+- [ ] [[POC repo layout and CI]]
 
 
 ## Blocked
 
-- [ ] [[Spike camera wall decode]]
 
-- [ ] [[POC repo layout and CI]]
 
 
 

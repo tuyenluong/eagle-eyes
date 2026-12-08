@@ -2,7 +2,7 @@
 Creation_date: 2026-12-08 08:35
 Modification_date: 2026-12-08
 Indexes:
-  - "[[blocked]]"
+  - "[[testing]]"
   - "[[vms_service_stack]]"
 ---
 
@@ -89,7 +89,12 @@ error NETSDK1100: To build a project targeting Windows on this operating system,
 Fixed by `<EnableWindowsTargeting>true</EnableWindowsTargeting>` in `EagleEyes.Client.csproj`. The client now compiles on macOS but cannot be run there.
 The Windows CI job has not run on GitHub yet, so the Windows build is unverified.
 
-## Blocked by
+## Waiting to be tested
+
+**Unproven criterion:** "CI builds and tests on push and reports red or green".
+**Test that would prove it:** push to a remote, watch both CI jobs, read what the `windows` job says.
+**What that test needs:** a GitHub remote for this repo, which is the owner's decision to make. Nothing
+on this Mac can substitute for it.
 
 the owner, for one decision: whether this code repo gets a GitHub remote.
 
