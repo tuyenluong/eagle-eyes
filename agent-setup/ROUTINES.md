@@ -1,25 +1,33 @@
 # Routines — the two working shifts
 
-Eagle-Eyes runs on **two scheduled sessions a day, on separate schedules**. Changing one never
-changes the other's hours. Both are optional: the laws in `RULES.md` and the procedure in
-`AGENTS.md` work the same in a session driven by hand.
+Eagle-Eyes runs **two shifts a day on separate schedules**. Changing one never changes the other's
+hours. Both are optional: the laws in `RULES.md` and the procedure in `AGENTS.md` work the same in a
+session driven by hand.
 
-Create them in your own scheduler with the settings below and the instruction text verbatim, with
-`<PLACEHOLDER>` replaced from your `MACHINE.md`.
+The two shifts have **different shapes**, and the reason matters:
+
+- The **midday shift is one short session**. 85 minutes is short enough that losing it costs little.
+- The **night shift is a series of short ticks**, not one long session. A single session that stalls
+  takes the whole night with it, which is what happened on 2026-12-08: the session delegated a fix,
+  the agent it delegated to died mid-edit, and nothing else on the board moved for hours. A tick
+  that dies costs one tick.
+
+Create the midday shift in your own scheduler with the settings below and its instruction text
+verbatim, with `<PLACEHOLDER>` replaced from your `MACHINE.md`.
 
 ## Settings
 
 | Setting | Midday shift | Night shift |
 | --- | --- | --- |
-| Name | Eagle-Eyes midday shift | Eagle-Eyes night shift |
-| Schedule | daily at `12:00` | daily at `19:30` |
-| Hard stop | `13:25` same day | `09:00` next day |
-| Length | about 85 minutes | about 13.5 hours |
+| Shape | one scheduled session | a tick, every 30 minutes |
+| Schedule | daily at `12:00` | cron `0,30 19-23,0-8 * * *` |
+| Window | 12:00 to a hard stop at 13:25 | 19:30 to a hard stop at 09:00 |
+| One run lasts | about 85 minutes | a 25-minute time box |
+| Work per run | one card, or finish a test | at most one card |
 | Timezone | `<TIMEZONE>` | `<TIMEZONE>` |
-| On usage limit | wait; schedules **no** resume | wait; up to 2 one-off resumes, never after 09:00 |
+| On usage limit | wait; schedules no resume | stop; the next tick is already on the clock |
 | On a missed run | skip | skip |
-| Runs in | chat | chat |
-| Log files written | one | two, because it crosses midnight |
+| Log files written | one | one per calendar date the ticks fall in |
 
 ```mermaid
 gantt
@@ -27,13 +35,38 @@ gantt
     dateFormat HH:mm
     axisFormat %H:%M
     section Midday
-    short session, 85 min   :12:00, 85m
+    one session, 85 min      :12:00, 85m
     section Night
-    long session, to 09:00  :19:30, 270m
+    tick                     :19:30, 25m
+    tick                     :20:00, 25m
+    tick                     :20:30, 25m
+    tick, and on to 09:00    :21:00, 25m
 ```
 
-The night shift continues past the end of that bar through midnight to 09:00; Gantt bars cannot
-cross midnight in a single day axis.
+The night ticks continue past the end of that bar through midnight to 09:00; Gantt bars cannot cross
+midnight in a single day axis.
+
+## The night shift as a tick workflow
+
+Each tick is one slice: read the newest log, run the consistency check, do **at most one card**,
+log, end. Three guards make the ticks safe to run unattended:
+
+1. **A lock file**, outside both repos so it is never committed. A tick that finds the lock younger
+   than 55 minutes stops without touching anything. A tick that takes it deletes it on every exit
+   path, failure included. Without this, two ticks edit the same card.
+2. **A 25-minute time box**, so a slow tick is never still running when the next one fires.
+3. **A window check from the clock**, not from feel. The 19:00 tick exists only because cron hours
+   are whole; it reads `date`, sees it is before 19:30, and stops.
+
+`## Carry over` and `## Suggestions` are written by the last tick of the night, the first one after
+08:00, and by any tick that stops early because nothing on the board is actionable. Writing them 28
+times a night is noise, not a handover.
+
+The owner is notified only when a tick reports something a human has to act on, or when `Ready` is
+empty. Everything else is in the log and is read in the morning.
+
+The long single-session instruction below is kept as the fallback, paused rather than deleted. It
+must stay paused while the tick workflow runs, or two sessions fight over the same card.
 
 ---
 
@@ -179,7 +212,11 @@ cross midnight in a single day axis.
 
 ---
 
-## Night shift — instruction text
+## Night shift — instruction text (the paused single-session fallback)
+
+This is the old one-session night shift. It is kept because it is a complete, self-contained
+procedure, and because a tick workflow is not available in every scheduler. Run it **or** the tick
+workflow, never both.
 
 > Start a working session on Eagle-Eyes. There are TWO repos on this machine and they are not the
 > same place:
