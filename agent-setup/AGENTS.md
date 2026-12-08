@@ -7,9 +7,10 @@ Copy this file into your agent's workspace as its instruction file and replace e
 
 - **Vault / docs**: `<VAULT_REPO>`, remote `<VAULT_REMOTE>`. The board, the notes and the logs all
   live here. Documentation and task tracking only.
-- **Code**: `<CODE_REPO>`. One shared repo for the backend, the client, the contracts and the tools,
-  laid out as in the card `POC repo layout and CI`. **No remote during the POC**: never push it, and
-  never create a remote without `<OWNER>`.
+- **Code**: `<CODE_REPO>`, remote `<CODE_REMOTE>`. One shared repo for the backend, the client,
+  the contracts and the tools, laid out as in the card `POC repo layout and CI`. Work, commit and
+  push on `<CODE_BRANCH>` only. Remote `main` does not share history with that branch, so never
+  merge or rebase onto `main`, and never push `main`.
 
 When a card says "the code repo", it means the code repo. When it says the vault, it means this one.
 Each card names its repo under `## Where the work happens`. A build card works in the code repo and
@@ -114,8 +115,9 @@ Log one line for the result, even when nothing had drifted.
   `TESTING`, `BLOCKED` or `STOPPED`.
 - `CHECK` records reading the system of record before an action that leaves this machine (push, PR,
   publish, deploy, send). Read the source of truth, never trust the log for that: for a push, run
-  `git ls-remote origin main` and compare with `git rev-parse HEAD`; for a GitHub object, use `gh` to
-  list what exists. If it is already there, fix the log instead of doing it again.
+  `git ls-remote origin main` and compare with `git rev-parse HEAD`; for a code push, do the same
+  against `<CODE_BRANCH>`. For a GitHub object, use `gh` to list what exists. If it is already
+  there, fix the log instead of doing it again.
 - Write every line for a reader with zero context.
 - First thing in a new session: read today's log file if it exists; if there is none, read
   yesterday's, and the day before, until a log is found.
@@ -139,6 +141,11 @@ Log one line for the result, even when nothing had drifted.
 
 ## Security and data rules
 
+- **Both repos are public.** A committed file is published. Never write a person's name, a partner
+  company's name, a customer name, or a site address into a note, a card, a log line, a comment, or
+  a commit message. Say "the owner", "the customer", "the partner's VMS". Camera makers stay,
+  because they are product facts. Never commit a private key, a certificate, a password, or a token,
+  including a self-signed test key.
 - **Credentials never land in a tracked file.** Camera and broker logins come from environment
   variables or `dotnet user-secrets`. No credential-shaped placeholder in a committed file, and never
   an invented real-looking one.

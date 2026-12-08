@@ -41,8 +41,9 @@ Give a fresh agent this, and nothing else:
 
 ## Two rules that are not negotiable
 
-- **The code repo has no remote during the POC.** Never push it and never create a remote for it
-  without asking the product owner.
+- **Both repos are public, and the code repo is pushed on `<CODE_BRANCH>` only.** Never push
+  another branch, never merge onto `main`, and never put a person's name, a partner name, or a
+  secret into either repo.
 - **Credentials never land in a committed file.** Camera and broker logins come from environment
   variables or `dotnet user-secrets`. No credential-shaped placeholder in a tracked file, and never
   a real-looking invented one.

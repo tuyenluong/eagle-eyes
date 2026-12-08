@@ -49,8 +49,12 @@ cross midnight in a single day axis.
 > - The VAULT: `<VAULT_REPO>`. The board, the notes and the logs live here. Documentation and task
 >   tracking only. Work directly on `main`; no feature branch, no PR.
 > - The CODE: `<CODE_REPO>`. One shared repo for the backend, the WPF client, the contracts and the
->   tools. Work directly on `main` here too during the POC. It has NO git remote, so never push it
->   and never create a remote; commit locally only.
+>   tools. Remote is `<CODE_REMOTE>`. Work, commit and push on `<CODE_BRANCH>` only. Remote `main`
+>   does not share history with that branch, so never merge or rebase onto it and never push it.
+>
+> BOTH REPOS ARE PUBLIC. Never write a person's name or a partner company's name into a note, a card,
+> a log line, a comment or a commit message. Say "the owner", "the customer", "the partner's VMS".
+> Camera makers stay. Never commit a private key, a certificate, a password or a token.
 >
 > Each card names its repo under `## Where the work happens`. A build card works in the code repo and
 > records its results back into the card, which lives in the vault.
@@ -140,10 +144,11 @@ cross midnight in a single day axis.
 >
 > **STEP 6 — Check the system of record before anything that leaves this machine.**
 > Before `git push`, before creating a PR or an issue, before publishing, deploying or sending
-> anything, read the real state first and log a CHECK line: for a push run `git ls-remote origin main`
-> and compare with `git rev-parse HEAD`; for a GitHub object use `gh` to list what exists. If it is
-> already there, fix the log instead of doing it again. Local work — editing, building, running tests
-> — needs no such check.
+> anything, read the real state first and log a CHECK line: for a vault push run
+> `git ls-remote origin main`, for a code push run `git ls-remote` on `<CODE_BRANCH>`, and compare
+> with `git rev-parse HEAD`. For a GitHub object use `gh` to list what exists. If it is already
+> there, fix the log instead of doing it again. Local work — editing, building, running tests —
+> needs no such check.
 >
 > **STEP 7 — When stuck.**
 > On a login page, a verification screen, a credential prompt, or a genuinely ambiguous requirement:
@@ -158,8 +163,8 @@ cross midnight in a single day axis.
 > **STEP 9 — Stop.**
 > Check the clock with `date`, never by feel, and check it again before starting anything new. HARD
 > STOP AT 13:25 local time: stop cleanly even mid-task, write the log, end the session. Before
-> ending, commit the changes in BOTH repos on `main` with a clear message. Push the vault only if a
-> card explicitly asks for it. Never push the code repo; it has no remote.
+> ending, commit the vault on `main` and the code on `<CODE_BRANCH>`, with a clear message. Push the
+> code repo's `<CODE_BRANCH>`. Push the vault only if a card explicitly asks for it.
 >
 > **STEP 10 — Handoff, every session without exception.**
 > Append to today's log a `## Carry over` section listing everything unfinished, including
@@ -183,9 +188,13 @@ cross midnight in a single day axis.
 > - The VAULT: `<VAULT_REPO>`. The board, the notes and the logs live here. Documentation and task
 >   tracking only. Work directly on `main`; no feature branch, no PR.
 > - The CODE: `<CODE_REPO>`. One shared repo for the backend, the WPF client, the contracts and the
->   tools, laid out as the card `POC repo layout and CI` describes. Work directly on `main` here too
->   during the POC. It has NO git remote, so never push it and never create a remote; commit locally
->   only.
+>   tools, laid out as the card `POC repo layout and CI` describes. Remote is `<CODE_REMOTE>`. Work,
+>   commit and push on `<CODE_BRANCH>` only. Remote `main` does not share history with that branch,
+>   so never merge or rebase onto it and never push it.
+>
+> BOTH REPOS ARE PUBLIC. Never write a person's name or a partner company's name into a note, a card,
+> a log line, a comment or a commit message. Say "the owner", "the customer", "the partner's VMS".
+> Camera makers stay. Never commit a private key, a certificate, a password or a token.
 >
 > Each card names its repo under `## Where the work happens`. A build card works in the code repo and
 > records its results back into the card, which lives in the vault.
@@ -284,9 +293,10 @@ cross midnight in a single day axis.
 >
 > **STEP 7 — Check the system of record before anything that leaves this machine.**
 > Before `git push`, before creating a PR or an issue, before publishing, deploying or sending
-> anything, read the real state first and log a CHECK line: for a push run `git ls-remote origin main`
-> and compare with `git rev-parse HEAD`; for a GitHub object use `gh` to list what already exists. If
-> it is already there, fix the log instead of doing it again. Local work — editing files, building,
+> anything, read the real state first and log a CHECK line: for a vault push run
+> `git ls-remote origin main`, for a code push run `git ls-remote` on `<CODE_BRANCH>`, and compare
+> with `git rev-parse HEAD`. For a GitHub object use `gh` to list what already exists. If it is
+> already there, fix the log instead of doing it again. Local work — editing files, building,
 > running tests — does not need this check.
 >
 > **STEP 8 — When stuck.**
@@ -304,9 +314,9 @@ cross midnight in a single day axis.
 > **STEP 10 — Stop.**
 > Check the clock with `date`, never by feel. HARD STOP AT 09:00 local time: stop cleanly even
 > mid-task, write the log, end the session. Stop earlier when nothing on the board is actionable —
-> idling is not work. Before ending, commit the changes in BOTH repos on `main` in meaningful chunks
-> with a clear message. Push the vault only if a card explicitly asks for it. Never push the code
-> repo; it has no remote.
+> idling is not work. Before ending, commit the vault on `main` and the code on `<CODE_BRANCH>`, in
+> meaningful chunks, with a clear message. Push the code repo's `<CODE_BRANCH>`. Push the vault only
+> if a card explicitly asks for it.
 >
 > **STEP 11 — Suggestions, every session without exception.**
 > End the current day's log with a `## Suggestions` section: what is worth doing next, WHY that and

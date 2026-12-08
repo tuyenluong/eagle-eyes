@@ -61,6 +61,7 @@ Format: `- YYYY-MM-DD HH:MM · STATUS · what happened · evidence`
 
 - 2026-12-08 08:46 · DONE · Built the solution skeleton, central package management, editorconfig, NonWindows solution filter, CI workflow and README · `dotnet build EagleEyes.NonWindows.slnf` 0 warnings 0 errors; `dotnet test EagleEyes.NonWindows.slnf` 4 passed; `dotnet build EagleEyes.sln` fails on macOS with NETSDK1100 (expected, WPF); CI workflow not yet run on GitHub
 - 2026-12-08 08:48 · DONE · Set EnableWindowsTargeting on the WPF project so a bare `dotnet build` and `dotnet test` work on macOS; README and Results updated · clean `dotnet build` 0 warnings 0 errors incl. EagleEyes.Client, `dotnet test` 4 passed, slnf build still passes
+- 2026-12-08 13:40 · CHECK · The code remote exists and `dev` is already the default branch. `dev` is at `b0e6211`, the same commit as `origin/dev`. CI run 48003498184: the macos job succeeded; the windows job built the full solution, then `dotnet test` exited 1. The public annotation does not name the failing test, and the job log needs a signed-in admin to download. Card stays in Testing.
 
 ## Results
 
@@ -87,24 +88,20 @@ error NETSDK1100: To build a project targeting Windows on this operating system,
 ```
 
 Fixed by `<EnableWindowsTargeting>true</EnableWindowsTargeting>` in `EagleEyes.Client.csproj`. The client now compiles on macOS but cannot be run there.
-The Windows CI job has not run on GitHub yet, so the Windows build is unverified.
+The Windows CI job has now run. The full solution built. `dotnet test` on that job exited 1, so the Windows gate is red.
 
 ## Waiting to be tested
 
-**Unproven criterion:** "CI builds and tests on push and reports red or green".
-**Test that would prove it:** push to a remote, watch both CI jobs, read what the `windows` job says.
-**What that test needs:** a GitHub remote for this repo, which is the owner's decision to make. Nothing
-on this Mac can substitute for it.
+**Unproven criterion:** the windows CI job is the real gate, and its `dotnet test` exited 1. The
+build of the full solution on windows succeeded, and the macos job succeeded.
+**Test that would prove it:** read the windows job log, fix the failing test, push `dev`, and see
+both jobs green.
+**What that test needs:** the windows job log. The public API only reports exit code 1, and
+downloading the log answered that admin rights are required.
 
-The owner, for one decision: whether this code repo gets a GitHub remote.
-
-Everything else in this card is finished and verified on this Mac. The acceptance criterion "CI builds
-and tests on push and reports red or green" cannot be met without a remote, because the workflow has
-never run and the `windows` job, which is the real gate since the product target is Windows, is
-entirely unverified. The WPF client compiles on macOS but has never been launched anywhere.
-
-Once a remote exists: push, watch both CI jobs, and fix whatever the Windows job finds. Until then this
-card cannot be called done, and calling it done would hide an unverified Windows build.
+The remote decision is made: `dev` is the default branch and it has been pushed. This card stays in
+Testing until the windows test job is green. Calling it Done would hide a red Windows gate. The WPF
+client compiles on macOS but has never been launched anywhere.
 
 ## Links
 

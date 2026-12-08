@@ -8,9 +8,11 @@ write your filled version into your own agent workspace, not back over this one.
 
 | Placeholder | Meaning | Example shape |
 | --- | --- | --- |
-| `<VAULT_REPO>` | Absolute path to this repo (board, notes, logs) | `/path/to/eagle-eyes-docs` |
-| `<VAULT_REMOTE>` | Git remote of this repo | `github.com/<org>/<repo>` |
+| `<VAULT_REPO>` | Absolute path to this repo (board, notes, logs) | `/path/to/eagle-eyes-doc` |
+| `<VAULT_REMOTE>` | Git remote of this repo | `github.com/<org>/eagle-eyes-doc` |
 | `<CODE_REPO>` | Absolute path to the code repo (backend, client, contracts, tools) | `/path/to/eagleEyes` |
+| `<CODE_REMOTE>` | Git remote of the code repo | `github.com/<org>/eagle-eyes-core` |
+| `<CODE_BRANCH>` | The only code branch that is pushed | `dev` |
 | `<DOTNET_PATH_EXPORT>` | The shell prefix every dotnet command needs, or empty if the SDK is on PATH | `export PATH="$HOME/.dotnet:$PATH"` |
 | `<DEV_OS>` | The OS the agent actually runs on | `macOS on Apple Silicon` |
 | `<REPORT_LANGUAGE>` | Language of the chat report to the owner | any language |
@@ -54,7 +56,7 @@ Write down, plainly, what your machine **cannot** prove:
 
 Do not invent these. Ask the owner:
 
-- Whether the code repo gets a git remote.
+- Pushing any branch other than `<CODE_BRANCH>`, opening a pull request, merging, or deploying.
 - Which Windows machine, with which GPU, is the test target.
 - Anything listed under `## Open questions` in a note, or as undecided in
   `secondBrain/Contents/customer_site/Architecture Decisions.md`.

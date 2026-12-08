@@ -45,7 +45,7 @@ proven.
 ## What the owner decides, not the agent
 
 - Moving a card out of `To do`.
-- A git remote for the code repo, and whether anything is pushed.
+- Pushing any branch other than `dev`, opening a pull request, merging, or deploying.
 - The Windows test machine and its GPU.
 - Any item sitting under `## Open questions` in a note, or marked undecided in
   `secondBrain/Contents/customer_site/Architecture Decisions.md`.
