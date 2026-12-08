@@ -8,6 +8,9 @@ It is **shared**. It contains no personal data, no credentials, no customer name
 paths belonging to any one developer. Every machine-specific or person-specific value is a
 placeholder in angle brackets, listed in `MACHINE.md`.
 
+A fresh clone already has `AGENTS.md` at the repo root. An agent that opens the checkout reads
+that file first. This folder is the full set it is told to open next.
+
 ## Set up an agent in four steps
 
 1. **Clone both repos.** This repo is the vault: the Kanban board, the notes and the run logs. The
