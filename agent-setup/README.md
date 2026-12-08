@@ -39,11 +39,14 @@ Give a fresh agent this, and nothing else:
 | `AGENT-PROFILE.md` | The role the agent plays, and the model policy for delegation | Always |
 | `MACHINE.md` | Template of the per-developer facts the instructions depend on | Before the first run |
 
-## Two rules that are not negotiable
+## Rules that are not negotiable
 
-- **Both repos are public, and the code repo is pushed on `<CODE_BRANCH>` only.** Never push
-  another branch, never merge onto `main`, and never put a person's name, a partner name, or a
-  secret into either repo.
-- **Credentials never land in a committed file.** Camera and broker logins come from environment
-  variables or `dotnet user-secrets`. No credential-shaped placeholder in a tracked file, and never
-  a real-looking invented one.
+- **No person's name and no partner company's name in either repo.** The vault and the code repo are
+  public, and so is this folder. Say `<OWNER>`, "the customer", "the partner's VMS". Camera makers
+  stay. Do not spell a forbidden name inside an example or a search command, and do not commit a
+  home-directory path that contains an account name. The full rule is `## Names, partners, and
+  secrets` in `AGENTS.md`.
+- **No secret in a committed file.** Camera and broker logins come from environment variables or
+  `dotnet user-secrets`. No credential-shaped placeholder, and never a real-looking invented one.
+- **The code repo is pushed on `<CODE_BRANCH>` only.** Never push another branch, never merge onto
+  `main`, and never force-push unless `<OWNER>` asked for that rewrite.

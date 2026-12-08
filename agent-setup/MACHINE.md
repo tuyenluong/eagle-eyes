@@ -17,7 +17,7 @@ write your filled version into your own agent workspace, not back over this one.
 | `<DEV_OS>` | The OS the agent actually runs on | `macOS on Apple Silicon` |
 | `<REPORT_LANGUAGE>` | Language of the chat report to the owner | any language |
 | `<TIMEZONE>` | IANA timezone for the routine schedules | `Region/City` |
-| `<OWNER>` | How the agent refers to the product owner in notes | `the product owner` |
+| `<OWNER>` | Role word for the product owner in notes. Never a person's name. | `the owner` |
 
 ## Toolchain the project expects
 
@@ -56,7 +56,8 @@ Write down, plainly, what your machine **cannot** prove:
 
 Do not invent these. Ask the owner:
 
-- Pushing any branch other than `<CODE_BRANCH>`, opening a pull request, merging, or deploying.
+- Pushing any branch other than `<CODE_BRANCH>`, a force-push, opening a pull request, merging, or
+  deploying.
 - Which Windows machine, with which GPU, is the test target.
 - Anything listed under `## Open questions` in a note, or as undecided in
   `secondBrain/Contents/customer_site/Architecture Decisions.md`.

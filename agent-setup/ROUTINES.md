@@ -52,9 +52,11 @@ cross midnight in a single day axis.
 >   tools. Remote is `<CODE_REMOTE>`. Work, commit and push on `<CODE_BRANCH>` only. Remote `main`
 >   does not share history with that branch, so never merge or rebase onto it and never push it.
 >
-> BOTH REPOS ARE PUBLIC. Never write a person's name or a partner company's name into a note, a card,
-> a log line, a comment or a commit message. Say "the owner", "the customer", "the partner's VMS".
-> Camera makers stay. Never commit a private key, a certificate, a password or a token.
+> BOTH REPOS ARE PUBLIC. Never write a person's name, a partner company's name, a customer name, or a
+> site address into a note, a card, a log line, a comment, a commit message, an example, or a search
+> command. Say `<OWNER>`, "the customer", "the partner's VMS". Camera makers stay. Write `~/` instead
+> of a home-directory path. Do not edit a vendored license header. Never commit a private key, a
+> certificate, a password, or a token.
 >
 > Each card names its repo under `## Where the work happens`. A build card works in the code repo and
 > records its results back into the card, which lives in the vault.
@@ -140,7 +142,8 @@ cross midnight in a single day axis.
 > finished step, never at the end of the session. Format:
 > `- HH:MM · task · STATUS · what happened · evidence`, where STATUS is DONE, CHECK, TESTING, BLOCKED
 > or STOPPED. Write every line for a reader with zero context. Append only; never rewrite or delete a
-> log line.
+> log line, except a line that itself publishes a forbidden name or a secret: edit that line to remove
+> it, and do not spell it in the replacement.
 >
 > **STEP 6 — Check the system of record before anything that leaves this machine.**
 > Before `git push`, before creating a PR or an issue, before publishing, deploying or sending
@@ -192,9 +195,11 @@ cross midnight in a single day axis.
 >   commit and push on `<CODE_BRANCH>` only. Remote `main` does not share history with that branch,
 >   so never merge or rebase onto it and never push it.
 >
-> BOTH REPOS ARE PUBLIC. Never write a person's name or a partner company's name into a note, a card,
-> a log line, a comment or a commit message. Say "the owner", "the customer", "the partner's VMS".
-> Camera makers stay. Never commit a private key, a certificate, a password or a token.
+> BOTH REPOS ARE PUBLIC. Never write a person's name, a partner company's name, a customer name, or a
+> site address into a note, a card, a log line, a comment, a commit message, an example, or a search
+> command. Say `<OWNER>`, "the customer", "the partner's VMS". Camera makers stay. Write `~/` instead
+> of a home-directory path. Do not edit a vendored license header. Never commit a private key, a
+> certificate, a password, or a token.
 >
 > Each card names its repo under `## Where the work happens`. A build card works in the code repo and
 > records its results back into the card, which lives in the vault.
@@ -289,7 +294,8 @@ cross midnight in a single day axis.
 > each finished step, never at the end of the session. Log format:
 > `- HH:MM · task · STATUS · what happened · evidence`, where STATUS is DONE, CHECK, TESTING, BLOCKED
 > or STOPPED. Write every line for a reader with zero context. Append only; never rewrite or delete a
-> line in a log file.
+> line in a log file, except a line that itself publishes a forbidden name or a secret: edit that line
+> to remove it, and do not spell it in the replacement.
 >
 > **STEP 7 — Check the system of record before anything that leaves this machine.**
 > Before `git push`, before creating a PR or an issue, before publishing, deploying or sending
