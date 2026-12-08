@@ -77,7 +77,7 @@ The POC is finished when all five of these are demonstrated, not when the featur
 ## Where the work happens
 
 - Repo: the code repo, not this vault
-- Related notes: [[VMS Service Stack]], [[VMS Client Stack]], [[VMS Database Model]], [[Integration Contract]], [[Hardware Sizing]], [[Architecture Decisions]]
+- Related notes: [[VMS Service Stack]], [[VMS Client Stack]], [[VMS database model]], [[Integration Contract]], [[Hardware Sizing]], [[Architecture Decisions]]
 - Anything outside this machine this touches: nothing, as long as the POC stays on the bench. The
   moment it records a real site, faces and plates are personal data under Decree 13/2023/NĐ-CP, see
   [[Security and Network]].
