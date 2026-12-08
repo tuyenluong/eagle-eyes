@@ -60,7 +60,7 @@ file with the wrong content.
 
 ## Where the work happens
 
-`src/EagleEyes.Service`, behind the recorder interface from `Core`
+`backend/EagleEyes.Service`, behind the recorder interface from `Core`
 
 ## Plan
 

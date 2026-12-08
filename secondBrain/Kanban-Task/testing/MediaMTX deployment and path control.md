@@ -30,7 +30,7 @@ camera path over its REST API, so one puller per camera is a fact rather than an
 Created: `deploy/mediamtx/mediamtx.yml` (REST API bound to `127.0.0.1:9997` only, RTSP over TCP on
 `:8554`, RTMP/HLS/WebRTC/SRT/MoQ all off, read for loopback, nobody may publish, and **no camera
 paths at all** because the backend owns them), `deploy/mediamtx/install-windows.ps1`, and
-`src/EagleEyes.Service/MediaServer/` with `MediaServerOptions`, `MediaMtxClient` (a typed
+`backend/EagleEyes.Service/MediaServer/` with `MediaServerOptions`, `MediaMtxClient` (a typed
 `HttpClient` implementing `IMediaServerControl`), `DesiredPaths` and `PathReconciler`.
 `Program.cs` gained a `/health/media` endpoint; the existing `/health` is unchanged.
 
@@ -119,7 +119,7 @@ health checks.
 
 ## Where the work happens
 
-`deploy/mediamtx`, and the `IMediaServerControl` implementation in `src/EagleEyes.Service`
+`deploy/mediamtx`, and the `IMediaServerControl` implementation in `backend/EagleEyes.Service`
 
 ## Plan
 

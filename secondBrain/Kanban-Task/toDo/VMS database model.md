@@ -28,7 +28,7 @@ Excalidraw collab board whose share link is kept in the note.
 ## A schema now exists, and this note does not
 
 Read this before writing the full model. [[POC database and migrations]] is Done, and the POC subset
-is implemented in `src/EagleEyes.Data/Entities.cs` and `EagleEyesDbContext.cs` with a migration and
+is implemented in `backend/EagleEyes.Data/Entities.cs` and `EagleEyesDbContext.cs` with a migration and
 18 tests behind it. The agent that built it looked for this note, did not find it, and took names
 from the Integration Contract, `vms.proto`, the VMS Service note, the Clip Store note, D2 and D16
 instead.
@@ -43,7 +43,7 @@ pointing at the provider's `event_id` rather than the surrogate key, and the abs
 
 ## The POC schema as it is in code, 2026-12-08
 
-Read from `src/EagleEyes.Data/Entities.cs` and `EagleEyesDbContext.cs`, not from memory. Tables are
+Read from `backend/EagleEyes.Data/Entities.cs` and `EagleEyesDbContext.cs`, not from memory. Tables are
 snake_case plural; only the keys and the columns that carry a decision are shown.
 
 ```mermaid

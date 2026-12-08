@@ -31,7 +31,7 @@ the thing a customer judges the product by.
 
 ## Where the work happens
 
-`src/EagleEyes.Client`
+`client/EagleEyes.Client`
 
 ## Plan
 

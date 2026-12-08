@@ -29,7 +29,7 @@ occupancy, and the index never points at a file that is gone.
 
 ## Where the work happens
 
-`src/EagleEyes.Service`
+`backend/EagleEyes.Service`
 
 ## Plan
 

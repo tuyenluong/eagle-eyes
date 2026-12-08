@@ -28,19 +28,19 @@ workflow, README naming the layout and how to run the POC.
 
 ## Where the work happens
 
-The code repo `~/Documents/projects/eagleEyes`, at its root. Proposed layout:
+The code repo `~/Documents/projects/eagleEyes`, at its root. Layout:
 
 ```
-src/EagleEyes.Contracts     proto files, the event schema, generated code
-src/EagleEyes.Core          domain types and the four seam interfaces
-src/EagleEyes.Data          EF Core model, migrations
-src/EagleEyes.Service       the monolith: host, recorder, MQTT, gRPC, HTTP
-src/EagleEyes.Client        WPF
-tools/FakeAiPublisher       MQTT event simulator
-tools/Bench                 spikes and measurement scripts
-deploy/mediamtx             mediamtx.yml and the path templates
-deploy/scripts              run the POC, install the service
-tests/                      unit and integration tests
+backend/EagleEyes.Contracts   proto files, the event schema, generated code
+backend/EagleEyes.Core        domain types and the four seam interfaces
+backend/EagleEyes.Data        EF Core model, migrations
+backend/EagleEyes.Service     the monolith: host, recorder, MQTT, gRPC, HTTP
+client/EagleEyes.Client       WPF. It references Core and Contracts. Those two stay in backend/ so there is one schema.
+tools/FakeAiPublisher         MQTT event simulator
+tools/Bench                   spikes and measurement scripts
+deploy/mediamtx               mediamtx.yml and the path templates
+deploy/scripts                run the POC, install the service
+tests/                        unit and integration tests
 ```
 
 ## Plan
@@ -62,6 +62,7 @@ Format: `- YYYY-MM-DD HH:MM · STATUS · what happened · evidence`
 - 2026-12-08 08:46 · DONE · Built the solution skeleton, central package management, editorconfig, NonWindows solution filter, CI workflow and README · `dotnet build EagleEyes.NonWindows.slnf` 0 warnings 0 errors; `dotnet test EagleEyes.NonWindows.slnf` 4 passed; `dotnet build EagleEyes.sln` fails on macOS with NETSDK1100 (expected, WPF); CI workflow not yet run on GitHub
 - 2026-12-08 08:48 · DONE · Set EnableWindowsTargeting on the WPF project so a bare `dotnet build` and `dotnet test` work on macOS; README and Results updated · clean `dotnet build` 0 warnings 0 errors incl. EagleEyes.Client, `dotnet test` 4 passed, slnf build still passes
 - 2026-12-08 13:40 · CHECK · The code remote exists and `dev` is already the default branch. `dev` is at `b0e6211`, the same commit as `origin/dev`. CI run 48003498184: the macos job succeeded; the windows job built the full solution, then `dotnet test` exited 1. The public annotation does not name the failing test, and the job log needs a signed-in admin to download. Card stays in Testing.
+- 2026-12-08 14:16 · DONE · The five projects moved out of `src/`. The WPF app is `client/EagleEyes.Client`. Service, Data, Core and Contracts are `backend/`. The client still references Core and Contracts, so there is one schema. On this Mac, `dotnet test EagleEyes.NonWindows.slnf` was 161 passed, 0 failed, and `dotnet build EagleEyes.sln` was 0 warnings, 0 errors, including the client. The Windows test job was not re-run. · client/, backend/
 
 ## Results
 

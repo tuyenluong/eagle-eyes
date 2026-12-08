@@ -30,7 +30,7 @@ settings.
 
 ## Where the work happens
 
-`src/EagleEyes.Client`
+`client/EagleEyes.Client`
 
 ## Plan
 

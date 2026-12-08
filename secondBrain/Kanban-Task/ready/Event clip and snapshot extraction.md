@@ -31,7 +31,7 @@ implementation.
 
 ## Where the work happens
 
-`src/EagleEyes.Service`, behind the object store interface from `Core`
+`backend/EagleEyes.Service`, behind the object store interface from `Core`
 
 ## Plan
 

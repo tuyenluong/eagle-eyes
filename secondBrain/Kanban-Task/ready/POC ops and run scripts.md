@@ -32,7 +32,7 @@ endpoint, a short runbook.
 
 ## Where the work happens
 
-`deploy/scripts`, plus host configuration in `src/EagleEyes.Service`
+`deploy/scripts`, plus host configuration in `backend/EagleEyes.Service`
 
 ## Plan
 

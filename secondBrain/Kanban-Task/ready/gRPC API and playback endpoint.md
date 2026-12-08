@@ -30,7 +30,7 @@ is nothing to push to yet.
 
 ## Where the work happens
 
-`src/EagleEyes.Service`
+`backend/EagleEyes.Service`
 
 ## Plan
 
@@ -47,6 +47,7 @@ Sonnet, with the catch-up decision on Opus.
 ## Session log
 
 - 12:20 · NOTE from [[WPF client shell]] · Part of this card's surface already exists. `src/EagleEyes.Contracts/Protos/camera.proto` defines `service CameraService { rpc ListCameras }` with a `Camera` message, and `src/EagleEyes.Service/Cameras/` implements and serves it, with 3 passing tests over a real gRPC client. It was built early because the client shell had nothing to connect to. What is STILL this card's work: the playback endpoint, events, alarms, the `ts_utc`/`pts` mapping, and whatever streaming the UI needs. Extend the existing proto package `eagleeyes.v1` rather than starting a new one. The POC serves plaintext HTTP/2 on port 5080 and health on 5081, because without TLS Kestrel will not mix HTTP/1.1 and HTTP/2 on one port.
+- 14:16 · NOTE · The files named in the 12:20 note now live under `backend/EagleEyes.Contracts` and `backend/EagleEyes.Service`. That note was left as written.
 
 ## Blocked by
 

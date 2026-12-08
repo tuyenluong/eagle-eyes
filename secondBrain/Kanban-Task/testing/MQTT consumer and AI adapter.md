@@ -33,7 +33,7 @@ config file.
 
 ## Where the work happens
 
-`src/EagleEyes.Service`, behind the AI adapter interface from `Core`
+`backend/EagleEyes.Service`, behind the AI adapter interface from `Core`
 
 ## Plan
 
@@ -49,7 +49,7 @@ Opus. Idempotency and reconnect are easy to get subtly wrong and hard to notice.
 
 ## As delivered
 
-Nine files under `src/EagleEyes.Service/Events/`: `EventBusOptions`, `AiEventPayloadCodec` (the wire
+Nine files under `backend/EagleEyes.Service/Events/`: `EventBusOptions`, `AiEventPayloadCodec` (the wire
 half of the adapter), `MqttAiEventSource` (`IAiEventSource` over MQTTnet, with the reconnect loop),
 `EventRowMapper`, `EventStore`, `EventIngestor`, `EventCounters`, `EventConsumerService`
 (`BackgroundService`) and `EventsRegistration`. `Program.cs` gained two lines and a
@@ -172,7 +172,7 @@ card stays in `Testing` until a live run stores a row.
    subscribes fresh on every connect, so events published while it is down are lost unless the topic
    is retained. Consistent with S10, but it is a choice, not a decision, and it needs recording.
 4. **A test was weakened on purpose, and it is a judgement call to review.** The test that proves
-   criterion 4 walks every `.cs` under `src/EagleEyes.Service`, skips comment lines, and fails if
+   criterion 4 walks every `.cs` under `backend/EagleEyes.Service`, skips comment lines, and fails if
    anything outside the three adapter files contains `module_id_version`, `ts_utc`, `clip_ref`,
    `zone_id`, `rule_id`, `schema_version`, `eagleeyes/events`, `MQTTnet`, `JsonParser` or
    `InvalidProtocolBuffer`. Its first version also listed `event_id` and `camera_id` and failed on our
