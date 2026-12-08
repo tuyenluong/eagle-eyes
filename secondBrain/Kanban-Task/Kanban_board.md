@@ -16,7 +16,6 @@ kanban-plugin: board
 
 - [ ] [[Recorder and segment index]]
 - [ ] [[Retention by age and size]]
-- [ ] [[MQTT consumer and AI adapter]]
 - [ ] [[Event clip and snapshot extraction]]
 - [ ] [[gRPC API and playback endpoint]]
 - [ ] [[Camera wall]]
@@ -28,6 +27,7 @@ kanban-plugin: board
 
 ## In progress
 
+- [ ] [[MQTT consumer and AI adapter]]
 
 
 

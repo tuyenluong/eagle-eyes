@@ -2,7 +2,7 @@
 Creation_date: 2026-12-08 08:35
 Modification_date: 2026-12-08
 Indexes:
-  - "[[ready]]"
+  - "[[inProgress]]"
   - "[[integration_contract]]"
 ---
 
@@ -53,7 +53,10 @@ Opus. Idempotency and reconnect are easy to get subtly wrong and hard to notice.
 
 ## Blocked by
 
-Depends on [[Fake AI publisher]] and [[POC database and migrations]].
+Nothing. [[POC database and migrations]] is Done, with `ux_events_event_id` already in the schema and
+the busy timeout already set on every connection. [[Fake AI publisher]] sits in Testing, and its
+three unproven items, the unmeasured `--rate`, the missing automated TLS test and "does not crash the
+consumer", none of which this card needs; in fact this card is what closes the third one.
 
 ## Links
 

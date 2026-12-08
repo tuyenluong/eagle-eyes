@@ -41,6 +41,100 @@ name or a nullability was a judgement call: `module_id_version`, the `pts` timeb
 pointing at the provider's `event_id` rather than the surrogate key, and the absence of any
 `analysis_fps` column even though D9 makes it per-camera config.
 
+## The POC schema as it is in code, 2026-12-08
+
+Read from `src/EagleEyes.Data/Entities.cs` and `EagleEyesDbContext.cs`, not from memory. Tables are
+snake_case plural; only the keys and the columns that carry a decision are shown.
+
+```mermaid
+erDiagram
+  SITES ||--o{ CAMERAS : has
+  SITES ||--o{ RETENTION_POLICIES : has
+  CAMERAS ||--o{ CAMERA_STREAMS : "main, sub, third"
+  CAMERAS ||--o{ RECORDING_SEGMENTS : records
+  CAMERAS ||--o{ EVENTS : "FK refuses an unknown camera"
+  EVENTS ||--o{ CLIPS : "by event_id, not by id"
+  EVENTS ||--o{ SNAPSHOTS : "by event_id, not by id"
+
+  SITES {
+    string site_id PK
+    string name
+    text created_at "UTC text, microseconds"
+  }
+  CAMERAS {
+    string camera_id PK
+    string site_id FK
+    string endpoint_uuid "unique, nullable"
+    string mac_address "nullable"
+    string serial_number "nullable"
+    bool enabled
+  }
+  CAMERA_STREAMS {
+    long camera_stream_id PK
+    string camera_id FK
+    string kind "main|sub|third, unique per camera"
+    string rtsp_url
+    int width
+    int height
+  }
+  RECORDING_SEGMENTS {
+    long recording_segment_id PK
+    string camera_id FK
+    string path
+    text started_at "indexed with camera_id"
+    text ended_at "nullable until the segment closes"
+    long size_bytes
+  }
+  EVENTS {
+    long id PK "surrogate"
+    string event_id UK "ux_events_event_id"
+    string camera_id FK
+    string rule_id "nullable"
+    string module_id_version "the @ lives in the value"
+    string event_class
+    string zone_id "nullable"
+    text ts_utc "indexed with camera_id"
+    long pts "nullable, whole microseconds, timebase still open"
+    double confidence
+    double bbox_left "0-1, CHECK constrained"
+    double bbox_top "0-1"
+    double bbox_right "0-1"
+    double bbox_bottom "0-1"
+    string clip_ref "nullable"
+    uint schema_version
+    text received_at "arrival, kept apart from frame time per D16"
+  }
+  CLIPS {
+    long clip_id PK
+    string event_id FK
+    string camera_id
+    string object_key UK
+    text started_at
+    text ended_at
+    long size_bytes
+  }
+  SNAPSHOTS {
+    long snapshot_id PK
+    string event_id FK
+    string object_key UK
+    text captured_at
+    long size_bytes
+  }
+  RETENTION_POLICIES {
+    long retention_policy_id PK
+    string site_id FK
+    string target "unique per site"
+    int max_age_days
+    long max_size_bytes "nullable"
+  }
+```
+
+Three things in that diagram are decisions rather than shapes, and they are the ones to argue with
+first: `events.camera_id` is a foreign key, so an event from an unregistered camera is **refused**
+rather than stored; clips and snapshots hang off the provider's `event_id` rather than the surrogate
+`id`; and every instant is fixed-width UTC **text** to microseconds, chosen so it sorts
+chronologically in SQLite and casts straight to `timestamptz` in PostgreSQL.
+
 ## Scope
 
 - In: the schema of the VMS database on the Windows VMS PC — the single source of truth for cameras,

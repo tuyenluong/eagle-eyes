@@ -30,11 +30,22 @@ Measure what the system does to itself, so faults show up on a dashboard before 
 
 ## Interfaces / tech choices
 
-- Prometheus on the AI edge server, scraping the three component groups
-- Grafana on the same server, shared with the model-side dashboards
-- GPU metrics from the NVIDIA exporter on the AI edge server
-- Disk metrics from the Windows exporter on the VMS PC and the node exporter on the AI edge server
-- Alerts routed through the same notification path as customer alerts, but to the operations team only
+Split into what is decided and what is still only proposed, 2026-12-08, because this section used to
+read as though all of it were settled.
+
+**Decided**, and recorded as D15 in [[Architecture Decisions]]:
+
+- Prometheus and Grafana collect from VMS Service, MediaMTX and the AI workers.
+- Monitoring is in v1 scope, not a later addition.
+
+**Proposed, not decided.** Each of these is a sensible default that nobody has chosen yet:
+
+- Prometheus and Grafana hosted ON the AI edge server. **See the open question below: D17 may have
+  made this impossible.**
+- Grafana shared with the model-side dashboards rather than a separate instance.
+- GPU metrics from the NVIDIA exporter.
+- Disk metrics from the Windows exporter on the VMS PC and the node exporter on the AI edge server.
+- Alerts routed through the customer notification path but addressed to the operations team only.
 
 ## Key design decisions
 
@@ -47,7 +58,15 @@ Measure what the system does to itself, so faults show up on a dashboard before 
 
 ## Open questions
 
-- Retention period for Prometheus and Grafana data on the AI edge server, and how long it must survive a reboot
+- **Where does our monitoring actually live, now that the AI server is bought and not built?** D17,
+  taken on 2026-12-08, says the AI edge server software comes from a provider and that we own the
+  boundary only. Hosting our Prometheus and Grafana inside someone else's product is a request we
+  have not made and may not get, and if that box is theirs we may not be allowed to install an
+  exporter on it either. Two consequences to settle before the pilot: the metrics we need from the
+  AI side become a PROCUREMENT requirement in the provider enquiry, not something we scrape; and the
+  obvious home for our own Prometheus becomes the Windows VMS PC, which the current proposal above
+  does not account for. This question outranks the four below, because the answer moves the host.
+- Retention period for Prometheus and Grafana data, and how long it must survive a reboot
 - Threshold values for fps, reconnect counts and disk free space. These need field data from the first pilot site
 - How operations staff are notified when the AI edge server or VMS PC is itself down, since the alerting host may be the failed host
 - Whether the dashboard must be reachable from the VMS PC or only from the AI edge server, given the no-inbound-ports rule in [[Security and Network]]
