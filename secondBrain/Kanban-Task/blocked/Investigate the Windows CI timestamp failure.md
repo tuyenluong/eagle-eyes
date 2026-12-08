@@ -2,7 +2,7 @@
 Creation_date: 2026-12-08
 Modification_date: 2026-12-08
 Indexes:
-  - "[[testing]]"
+  - "[[blocked]]"
 ---
 
 ----
@@ -59,12 +59,22 @@ Sonnet. The failing comparison is one assertion, and the log already names it.
 - 2026-12-08 19:52 · TESTING · Card moved In progress -> Testing, NOT Done. The fix is proven on macOS only, which is the platform where the bug never showed. The remaining criterion is the Windows CI job, and that needs the commit pushed, which is the owner's call. Nothing was pushed; `dev` is one commit ahead of `origin/dev`. · git log, `## Waiting to be tested`
 - 2026-12-08 21:58 · CHECK · Owner approved the push. Checked first: `git ls-remote origin dev` matched the local `origin/dev` at e0e6acc, `origin/dev` was an ancestor of `dev`, so a clean fast-forward of two commits; both Conventional Commits with no trailers; the diff is 7 files, 309 insertions, 4 deletions, all code and CI, nothing with a name or a secret; tree clean. Re-ran it before pushing: build 0 errors, suite 170 passed 0 failed 0 skipped. · git ls-remote, dotnet test
 - 2026-12-08 21:59 · TESTING · Pushed `dev` e0e6acc..bffff2b. CI run 11 queued on bffff2b. The fix is now in front of the Windows runner for the first time. Waiting on that job. · run 48087502043
+- 2026-12-08 22:08 · CHECK · Watched run 11 to its end. The Windows job FAILED again, so the last criterion is not met. Step order on that job: checkout, setup-dotnet, `dotnet build EagleEyes.sln` success in 43 s, the MediaMTX download success, then `dotnet test --solution EagleEyes.sln --no-build` failure after 20 s. The macOS job of the same run ran 11 minutes and ended cancelled, which is why the run as a whole reads "cancelled" rather than "failure"; the Windows job's own conclusion is failure. · run 48087502043, job 147551877788, GitHub REST `actions/runs/.../jobs`
+- 2026-12-08 22:11 · BLOCKED · The failing test name is unreadable from this machine, so the fix can be neither confirmed nor corrected. The job's public annotations carry only the eight compiler and xUnit warnings plus `Process completed with exit code 1`; no test name. `GET actions/jobs/147551877788/logs` answers 403 because log download needs a repo-scoped token, and there is no GitHub token on this machine (`gh` is not installed and the agent key store is empty). The web page for the job on this public repo shows "Sign in to view logs", so the browser is no way around it either. · HTTP 403 on the logs endpoint, check-run 147551877788 annotations, github.com job page
+- 2026-12-08 22:12 · CHECK · Timing says the suite really ran rather than failing on a bad argument: the Windows test step took 20 s on run 11 and 24 s on run 10, and the macOS step runs the same suite in 20 s. So `--solution` is accepted and some test inside the run fails. Which one is the unknown. · step timestamps on runs 48087502043 and 48021305868
 
 ## Waiting to be tested
 
-CI run 11 on bffff2b, the Windows job above all: it is the only place this bug ever appeared and the last criterion on this card. Run 10 on e0e6acc failed, so the comparison is clean.
+A Windows CI job whose failing test name can be read. Run 11 on bffff2b already proved the job is still red; what is missing is the ability to see why.
 
 ## Blocked by
+
+A human has to open one of these two doors, and either one is enough:
+
+1. **A GitHub token on this machine**, saved as an agent API key or by installing and authenticating `gh`, with read access to Actions logs on `tuyenluong/eagle-eyes-core`. With that, the existing run 11 log can be read straight away and no new CI run is needed.
+2. **Permission to push a CI change** that makes the failure legible without any token: let the test step write a TRX file and, on failure, echo each failed test name as a `::error::` workflow command. Workflow annotations are public on this repo, which is proved by the eight warnings already readable on this very job, so from that point on every red job names its own test. A proposal card for this sits in To do as `Make a failing CI job name its own test`.
+
+Until then the fix of commit 4895ff0 stays proven on macOS only, which is the platform where the bug never appeared.
 
 ## Links
 

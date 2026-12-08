@@ -12,6 +12,7 @@ kanban-plugin: board
 - [ ] [[Choose the AI provider]]
 - [ ] [[POC scope]]
 - [ ] [[Decide how the service meets its database schema]]
+- [ ] [[Make a failing CI job name its own test]]
 
 ## Ready
 
@@ -33,7 +34,6 @@ kanban-plugin: board
 
 ## Testing
 
-- [ ] [[Investigate the Windows CI timestamp failure]]
 - [ ] [[MQTT consumer and AI adapter]]
 - [ ] [[Fake AI publisher]]
 - [ ] [[MediaMTX deployment and path control]]
@@ -44,8 +44,7 @@ kanban-plugin: board
 
 ## Blocked
 
-
-
+- [ ] [[Investigate the Windows CI timestamp failure]]
 
 
 ## Done
