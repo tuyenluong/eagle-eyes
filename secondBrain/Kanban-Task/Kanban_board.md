@@ -11,10 +11,10 @@ kanban-plugin: board
 - [ ] [[VMS database model]]
 - [ ] [[Choose the AI provider]]
 - [ ] [[POC scope]]
-- [ ] [[POC repo layout and CI]]
+
+## Ready
+
 - [ ] [[Contracts and core seams]]
-- [ ] [[Spike camera wall decode]]
-- [ ] [[Spike clip cut accuracy]]
 - [ ] [[POC database and migrations]]
 - [ ] [[MediaMTX deployment and path control]]
 - [ ] [[Recorder and segment index]]
@@ -29,13 +29,15 @@ kanban-plugin: board
 - [ ] [[POC ops and run scripts]]
 - [ ] [[The 72 hour run]]
 
-## Ready
-
 
 
 ## In progress
 
 **Complete**
+
+- [ ] [[Spike clip cut accuracy]]
+- [ ] [[Spike camera wall decode]]
+- [ ] [[POC repo layout and CI]]
 
 
 ## Blocked

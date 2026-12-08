@@ -2,7 +2,7 @@
 Creation_date: 2026-12-08 08:35
 Modification_date: 2026-12-08
 Indexes:
-  - "[[toDo]]"
+  - "[[inProgress]]"
   - "[[vms_service_stack]]"
 ---
 
@@ -28,7 +28,7 @@ workflow, README naming the layout and how to run the POC.
 
 ## Where the work happens
 
-The code repo, at its root. Proposed layout:
+The code repo `~/Documents/projects/eagleEyes`, at its root. Proposed layout:
 
 ```
 src/EagleEyes.Contracts     proto files, the event schema, generated code
