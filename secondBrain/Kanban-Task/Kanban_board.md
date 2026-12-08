@@ -28,13 +28,13 @@ kanban-plugin: board
 
 ## In progress
 
-- [ ] [[Fake AI publisher]]
 
 
 
 
 ## Testing
 
+- [ ] [[Fake AI publisher]]
 - [ ] [[MediaMTX deployment and path control]]
 - [ ] [[WPF client shell]]
 - [ ] [[Spike camera wall decode]]

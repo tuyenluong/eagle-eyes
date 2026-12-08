@@ -25,6 +25,22 @@ Excalidraw collab board whose share link is kept in the note.
 - [ ] The diagram and the note agree; where they differ, the note wins and the diagram is fixed
 - [ ] Follows the vault note format and is written in English
 
+## A schema now exists, and this note does not
+
+Read this before writing the full model. [[POC database and migrations]] is Done, and the POC subset
+is implemented in `src/EagleEyes.Data/Entities.cs` and `EagleEyesDbContext.cs` with a migration and
+18 tests behind it. The agent that built it looked for this note, did not find it, and took names
+from the Integration Contract, `vms.proto`, the VMS Service note, the Clip Store note, D2 and D16
+instead.
+
+So the 8 POC tables are now the de facto model. When the full 16-entity model is written, **align
+this note to that schema rather than the other way round**, unless there is a reason to change it,
+because code and migrations already depend on it. The card's own open points list the places where a
+name or a nullability was a judgement call: `module_id_version`, the `pts` timebase, a nullable
+`clip_ref`, the foreign key that refuses an event from an unregistered camera, clips and snapshots
+pointing at the provider's `event_id` rather than the surrogate key, and the absence of any
+`analysis_fps` column even though D9 makes it per-camera config.
+
 ## Scope
 
 - In: the schema of the VMS database on the Windows VMS PC — the single source of truth for cameras,

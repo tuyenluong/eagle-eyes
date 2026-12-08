@@ -58,3 +58,16 @@ Carry rule-fired events on the local site network, so the VMS, notifications, an
 - Upstream: [[Rules Engine]]
 - Downstream: [[VMS Service]], [[Notification Service]], [[System Connectors]]
 - Later phase, out of v1 scope: [[Edge Agent]]
+
+## A working proposal for the open topic question, 2026-12-08
+
+Not a decision. [[Fake AI publisher]] had to pick something to publish, so it picked this, and it now
+works against a real Mosquitto 2.1.4 with TLS:
+
+- Topic `eagleeyes/events/{camera_id}`, QoS 1.
+- Payload: protobuf canonical JSON of `AiEvent`, with proto field names.
+- One account per service, and the publisher's ACL allows `write eagleeyes/events/#` only.
+
+Decide topic layout, QoS per topic, retention and the replay window on [[MQTT consumer and AI adapter]],
+and change the publisher at the same time. Until then, treat the above as what the code does rather
+than as what was chosen.
