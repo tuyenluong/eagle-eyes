@@ -14,7 +14,7 @@ delivery is at-least-once. This is the seam that keeps the provider replaceable.
 
 ## Acceptance criteria
 
-- [ ] Subscribes over TLS with its own account and reconnects after the broker restarts, without
+- [x] Subscribes over TLS with its own account and reconnects after the broker restarts, without
       losing a subscription
 - [x] The same `event_id` delivered five times produces one row, proven against the unique index
       rather than by a lookup-then-insert race
@@ -87,22 +87,75 @@ Overwriting would let a late, wrong copy silently replace a right one; storing b
 dedupe key every other consumer relies on. The distinction between a harmless replay and a conflict
 is only ever made *after* the index refuses the insert.
 
+## Live TLS run, 13:06, and the defect it found
+
+I added a second account to `deploy/mosquitto/run-local-tls.sh` — `vms-consumer` with
+`topic read eagleeyes/events/#`, generated at run time into the same temp dir, alongside the
+publisher's `topic write`. Each account has exactly one direction, so a test that passes cannot be
+passing by using the wrong one. Then I ran the real thing: mosquitto 2.1.4 on 8883, the service with
+`EventBus__Enabled=true`, the publisher sending 5 events on `cam-1`.
+
+**Criterion 1 is now demonstrated.** Evidence from the broker's own log, not from the service:
+
+| Broker log line | What it proves |
+| --- | --- |
+| `New client connected from 127.0.0.1:60534 as eagleeyes-vms-consumer (p5, c1, k15, u'vms-consumer')` | the consumer's own account, MQTT 5, clean session |
+| `Client eagleeyes-vms-consumer negotiated TLSv1.2 cipher ECDHE-RSA-AES256-GCM-SHA384` | a real TLS session, not a plaintext fallback |
+| service log: `Subscribed to 'eagleeyes/events/+' at QoS 1 on 127.0.0.1:8883 (TLS on). Subscription number 1 since start.` | the subscription, with the counter that the reconnect test asserts on |
+
+**`GET /health/events` is now demonstrated too** — it answers on the REST port, 5081, not 5080, which
+is HTTP/2 only:
+
+```
+{"enabled":true,"broker":"127.0.0.1:8883","tls":true,"topicFilter":"eagleeyes/events/+","qos":1,
+ "counters":{"received":5,"stored":0,"unparseable":0,"rejected_invalid":0,"duplicate_ignored":0,
+ "duplicate_conflict":0,"store_refused":0,"store_failed":5,"not_stored":5}}
+```
+
+**And that is the defect.** `received: 5` with `stored: 0`. The service log says why:
+
+```
+Could not store event 'fake-1-00000002' from camera 'cam-1': the write failed and may succeed on a
+retry: SqliteException: SQLite Error 1: 'no such table: events'. Not-stored total: 2.
+```
+
+**The consumer opens the database but never applies the migrations.** Point it at a database path
+that does not exist yet and it creates the file, subscribes happily, receives everything and loses
+every event, reporting each one as `store_failed`, which its own message describes as "may succeed on
+a retry". It will not succeed on a retry: there is no table to retry into.
+
+Nothing in the 161 tests catches this, because every test builds its own context and migrates it
+first. Only a live run against a fresh path shows it.
+
+Three ways to close it, and the choice is a real one rather than a detail:
+
+1. Migrate on startup in `AddAiEventConsumer`. Simplest, and the POC probably wants it, but
+   migrating automatically on startup is exactly the habit that bites a production deployment.
+2. Refuse to start the consumer when the schema is absent or behind, with a clear message. Safe, and
+   it makes the deployment step explicit.
+3. A separate `migrate` command in the service, run once by whoever deploys.
+
+My recommendation is **2 for the service and 3 as the deployment step**, with 1 allowed only behind an
+explicit `EventBus:MigrateOnStart` flag that the POC may set and a site never does. Not my decision
+to make alone, so it is written here rather than implemented.
+
+Also found, and trivial: `FakeAiPublisher --help` is not handled. It tries to connect and fails on
+certificate validation, which is a confusing first experience of the tool.
+
 ## Waiting to be tested
 
-1. **Criterion 1, the TLS half.** Reconnect IS proven:
-   `EventBusReconnectTests.The_subscription_comes_back_after_the_broker_restarts` runs a real
-   in-process MQTTnet broker, delivers an event, stops and restarts the broker on the same port, and
-   waits for `SubscribeCount >= 2` before asserting a second delivery, so it proves the subscription
-   came back and not merely the connection. The TLS half is **code-complete and never run**: no live
-   TLS session was opened at all. The blocker is not the machine, mosquitto 2.1.4 is installed; it is
-   that `deploy/mosquitto/run-local-tls.sh` issues only the publisher account, with
-   `topic write eagleeyes/events/#`. A consumer needs a second generated account with
-   `topic read eagleeyes/events/#`. That is a small change to a script, and it is the single missing
-   piece for the only criterion this card cannot claim.
-2. **`GET /health/events` has no test.** It is wired in `Program.cs` and was never hit. The counters
-   behind it ARE tested (`Every_outcome_is_counted_and_readable` asserts every snapshot key).
+Criterion 1 and `GET /health/events` were both unproven when the card arrived here; the live run
+above closed both. What remains unproven on this card:
 
-Both are runnable on this Mac. Neither needs Windows or a GPU.
+1. **A stored row from a live broker run.** The counters prove the event arrived over TLS and reached
+   the store; no event has ever been written to a table by the live path, because of the migration
+   defect above. The dedupe behaviour itself IS proven, in tests, against the real unique index
+   (`Same_event_id_five_times_produces_one_row`, and the 8-way concurrent version). What is missing
+   is one end-to-end run that ends in a row.
+2. **`--rate` on the publisher is still unmeasured**, carried over from [[Fake AI publisher]].
+
+Both are runnable on this Mac in under an hour, once the migration question above is answered. The
+card stays in `Testing` until a live run stores a row.
 
 ## Four things that contradict the card, the contract or the schema
 
@@ -140,6 +193,8 @@ window yet. That matches [[Fake AI publisher]] exactly and matches the proposal 
 - 12:48 · card pulled from Ready to In progress · DONE · Opus agent briefed with a 13:12 deadline, the contract path and the list of files it does not own · brief named `Directory.Packages.props` and the two solution files as off-limits
 - 13:02 · consumer and adapter built · TESTING · 9 service files, 16 tests, suite 145 to 161 passing, 0 failing; I re-ran the suite myself · `dotnet test EagleEyes.NonWindows.slnf` total 161 failed 0
 - 13:02 · card moved to Testing · TESTING · criteria 2, 3, 4, 5 demonstrated; criterion 1 TLS half never run and `/health/events` never hit, both runnable on this Mac · see `## Waiting to be tested`
+- 13:06 · live TLS round trip · DONE · added a `vms-consumer` read-only account to `run-local-tls.sh`, ran broker + service + publisher; broker log shows TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 as `vms-consumer`, service received 5 of 5 · criterion 1 and `/health/events` both demonstrated
+- 13:06 · migration defect found · TESTING · `stored: 0` with `received: 5`: the consumer opens the database but never applies migrations, so a fresh path loses every event as `store_failed` · `SQLite Error 1: 'no such table: events'` in the service log; no unit test catches it
 
 ## Blocked by
 
