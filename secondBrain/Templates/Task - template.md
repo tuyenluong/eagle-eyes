@@ -2,9 +2,13 @@
 Creation_date: <% tp.file.creation_date() %>
 Modification_date: <% tp.file.last_modified_date("dddd Do MMMM YYYY HH:mm:ss") %>
 Indexes:
+Priority:
 ---
 
 ----
+
+`Priority` is only for a card in Ready. It is a whole number, and 1 is first. Delete that
+property in every other column. Do not put the number in the card title.
 
 ## Goal
 
