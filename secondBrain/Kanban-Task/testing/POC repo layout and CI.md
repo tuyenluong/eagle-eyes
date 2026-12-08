@@ -67,6 +67,8 @@ Format: `- YYYY-MM-DD HH:MM · STATUS · what happened · evidence`
 
 - 2026-12-08 20:00 · DONE · Fixed a CI defect this card owns: `Prereq.MediaMtxBinary` looked for the `darwin_arm64` binary by name, so the seven MediaMTX tests skipped themselves on the Windows job, and a skip reads as green on the one platform the product ships on. The helper now derives the platform folder and the file name from the running OS, and both CI jobs download the pinned, checksum-verified release before the test step. Local suite after the change: 170 passed, 0 failed, 0 SKIPPED. One of the seven, the single-puller test, also needs ffmpeg and a sample file and will still skip on CI until those are provided. Not pushed, so CI has not run it. · commit bffff2b
 
+- 2026-12-08 21:59 · TESTING · Pushed with the owner's approval, `dev` e0e6acc..bffff2b. CI run 11 is the first run that both downloads MediaMTX on each runner and actually executes those tests. Waiting on the result. · run 48087502043
+
 ## Results
 
 Passing on macOS (Apple Silicon, SDK 11.0.100), from the repo root with no arguments:

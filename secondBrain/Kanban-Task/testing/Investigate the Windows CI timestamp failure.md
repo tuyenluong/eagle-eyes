@@ -57,10 +57,12 @@ Sonnet. The failing comparison is one assertion, and the log already names it.
 - 2026-12-08 19:42 · CHECK · The first agent stopped mid-edit and nothing was running on the machine. `ToStoredPrecision` and `NormaliseInstants` were written but never called: both `SaveChanges` overrides carried a `// off` placeholder, and `EventRowMapper` had only gained a `using`. Suite at that point: 170 tests, 165 passed, 5 failed, and all five failures were this card's own new tests. · `dotnet test EagleEyes.NonWindows.slnf`, git diff
 - 2026-12-08 19:49 · DONE · A second agent (Sonnet) finished the wiring: both `SaveChanges` overrides call `NormaliseInstants()` before the base call, and `EventRowMapper` maps both `TsUtc` and `ReceivedAt` through `EagleEyesDbContext.ToStoredPrecision`. `ReceivedAt` was not in the brief; the test asserted it and the test was right. No test file was edited to make a test pass. Verified by the session owner: `dotnet test EagleEyes.NonWindows.slnf` 170 passed, 0 failed; `dotnet build EagleEyes.sln` 0 warnings, 0 errors. · commit 4895ff0 `fix(data): store instants at the column's microsecond precision`
 - 2026-12-08 19:52 · TESTING · Card moved In progress -> Testing, NOT Done. The fix is proven on macOS only, which is the platform where the bug never showed. The remaining criterion is the Windows CI job, and that needs the commit pushed, which is the owner's call. Nothing was pushed; `dev` is one commit ahead of `origin/dev`. · git log, `## Waiting to be tested`
+- 2026-12-08 21:58 · CHECK · Owner approved the push. Checked first: `git ls-remote origin dev` matched the local `origin/dev` at e0e6acc, `origin/dev` was an ancestor of `dev`, so a clean fast-forward of two commits; both Conventional Commits with no trailers; the diff is 7 files, 309 insertions, 4 deletions, all code and CI, nothing with a name or a secret; tree clean. Re-ran it before pushing: build 0 errors, suite 170 passed 0 failed 0 skipped. · git ls-remote, dotnet test
+- 2026-12-08 21:59 · TESTING · Pushed `dev` e0e6acc..bffff2b. CI run 11 queued on bffff2b. The fix is now in front of the Windows runner for the first time. Waiting on that job. · run 48087502043
 
 ## Waiting to be tested
 
-The Windows CI job on a pushed `dev`. `dev` holds 4895ff0 locally and `origin/dev` is still at e0e6acc, so the job that failed has not seen the fix. Pushing is the owner's decision.
+CI run 11 on bffff2b, the Windows job above all: it is the only place this bug ever appeared and the last criterion on this card. Run 10 on e0e6acc failed, so the comparison is clean.
 
 ## Blocked by
 
