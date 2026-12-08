@@ -62,6 +62,7 @@ Format: `- YYYY-MM-DD HH:MM · STATUS · what happened · evidence`
 - 2026-12-08 08:46 · DONE · Built the solution skeleton, central package management, editorconfig, NonWindows solution filter, CI workflow and README · `dotnet build EagleEyes.NonWindows.slnf` 0 warnings 0 errors; `dotnet test EagleEyes.NonWindows.slnf` 4 passed; `dotnet build EagleEyes.sln` fails on macOS with NETSDK1100 (expected, WPF); CI workflow not yet run on GitHub
 - 2026-12-08 08:48 · DONE · Set EnableWindowsTargeting on the WPF project so a bare `dotnet build` and `dotnet test` work on macOS; README and Results updated · clean `dotnet build` 0 warnings 0 errors incl. EagleEyes.Client, `dotnet test` 4 passed, slnf build still passes
 - 2026-12-08 13:40 · CHECK · The code remote exists and `dev` is already the default branch. `dev` is at `b0e6211`, the same commit as `origin/dev`. CI run 48003498184: the macos job succeeded; the windows job built the full solution, then `dotnet test` exited 1. The public annotation does not name the failing test, and the job log needs a signed-in admin to download. Card stays in Testing.
+- 2026-12-08 14:41 · CHECK · Windows CI on `a89b2fe` failed in `dotnet test`. Build succeeded. macOS succeeded. The one failure is `EventConsumerTests.A_valid_payload_from_the_publisher_stores_with_every_field_mapped`: stored `TsUtc` `2026-12-08T07:38:29.6023550+00:00`, expected `...6023557+00:00`. Seven MediaMTX tests skipped because the runner looked for the Mac binary. · run 48012235953, job 147292688033
 - 2026-12-08 14:16 · DONE · The five projects moved out of `src/`. The WPF app is `client/EagleEyes.Client`. Service, Data, Core and Contracts are `backend/`. The client still references Core and Contracts, so there is one schema. On this Mac, `dotnet test EagleEyes.NonWindows.slnf` was 161 passed, 0 failed, and `dotnet build EagleEyes.sln` was 0 warnings, 0 errors, including the client. The Windows test job was not re-run. · client/, backend/
 
 ## Results
@@ -93,12 +94,14 @@ The Windows CI job has now run. The full solution built. `dotnet test` on that j
 
 ## Waiting to be tested
 
-**Unproven criterion:** the windows CI job is the real gate, and its `dotnet test` exited 1. The
-build of the full solution on windows succeeded, and the macos job succeeded.
-**Test that would prove it:** read the windows job log, fix the failing test, push `dev`, and see
-both jobs green.
-**What that test needs:** the windows job log. The public API only reports exit code 1, and
-downloading the log answered that admin rights are required.
+**Unproven criterion:** the windows CI job is still red. On commit `a89b2fe` the windows job built
+the solution, then `dotnet test` failed one test. The macos job succeeded.
+**Test that would prove it:** fix `EventConsumerTests.A_valid_payload_from_the_publisher_stores_with_every_field_mapped`,
+push `dev`, and see both jobs green. The stored timestamp came back one digit shorter than the
+value the test compared (`...6023557` expected, `...6023550` actual).
+**What that test needs:** a comparison that accepts the precision the database stores. The job log
+for this run was readable. Seven MediaMTX tests were skipped because the runner looked for the
+Mac binary. Those skips are not the failure.
 
 The remote decision is made: `dev` is the default branch and it has been pushed. This card stays in
 Testing until the windows test job is green. Calling it Done would hide a red Windows gate. The WPF
