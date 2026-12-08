@@ -1,6 +1,6 @@
 # Machine facts — fill this in, keep your copy private
 
-`AGENTS.md` and `ROUTINES.md` reference the placeholders below. Replace every one of them before an
+`AGENTS.md`, `RULES.md`, and `ROUTINES.md` reference the placeholders below. Replace every one of them before an
 agent's first run. These values differ per developer, so **this file in the repo stays a template**:
 write your filled version into your own agent workspace, not back over this one.
 
@@ -17,23 +17,16 @@ write your filled version into your own agent workspace, not back over this one.
 | `<DEV_OS>` | The OS the agent actually runs on | `macOS on Apple Silicon` |
 | `<REPORT_LANGUAGE>` | Language of the chat report to the owner | any language |
 | `<TIMEZONE>` | IANA timezone for the routine schedules | `Region/City` |
-| `<OWNER>` | Role word for the product owner in notes. Never a person's name. | `the owner` |
+| `<OWNER>` | Role word for the product owner in notes. The law is in `RULES.md`. | `the owner` |
 
 ## Toolchain the project expects
 
-Fill in what you actually have. An agent must never claim a version it did not read from the tool.
+Fill in what you actually have. The laws for the SDK path, package versions, solution files, and
+unread versions are in `RULES.md`.
 
-- **.NET SDK** — the POC is on `net11.0`. Record whether the SDK is on PATH; if it is not, every
-  shell command that calls `dotnet` must be prefixed with `<DOTNET_PATH_EXPORT>`, and a
-  "command not found" means a missing prefix, not a missing SDK.
-- **Central package management is ON.** `<PackageReference Include="X" />` carries no `Version`
-  attribute; versions live in `Directory.Packages.props` at the code-repo root. An agent that adds a
-  version attribute breaks the build.
-- **Solution files are owned by the session, not by subagents.** `EagleEyes.sln` and
-  `EagleEyes.NonWindows.slnf` are edited by whoever runs the session. A subagent that creates a test
-  project reports it; the session adds it.
-- **ffmpeg** — needed for the recorder and the clip work. Record the version. Not every build has
-  every filter; check before relying on one (`ffmpeg -filters`).
+- **.NET SDK** — the POC is on `net11.0`. Record whether the SDK is on PATH. The prefix you record
+  is `<DOTNET_PATH_EXPORT>`.
+- **ffmpeg** — needed for the recorder and the clip work. Record the version you just read.
 - **mosquitto** — needed for the event-bus cards. `deploy/mosquitto/run-local-tls.sh` in the code
   repo starts a TLS broker with a generated account in a temp dir.
 - **MediaMTX** — the media server the camera cards drive.
@@ -56,8 +49,7 @@ Write down, plainly, what your machine **cannot** prove:
 
 Do not invent these. Ask the owner:
 
-- Pushing any branch other than `<CODE_BRANCH>`, a force-push, opening a pull request, merging, or
-  deploying.
+- A push, a force-push, a pull request, a merge, or a deploy. The law is in `RULES.md`.
 - Which Windows machine, with which GPU, is the test target.
 - Anything listed under `## Open questions` in a note, or as undecided in
   `secondBrain/Contents/customer_site/Architecture Decisions.md`.

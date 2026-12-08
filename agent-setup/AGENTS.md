@@ -1,16 +1,16 @@
 # Instructions — Eagle-Eyes
 
-Copy this file into your agent's workspace as its instruction file and replace every
-`<PLACEHOLDER>` with the value you recorded in `MACHINE.md`.
+Copy this file and `RULES.md` into your agent's workspace. This file is the instruction file
+(`AGENTS.md` or `CLAUDE.md`). `RULES.md` sits beside it and overrides a weaker line here. Replace
+every `<PLACEHOLDER>` in both with the value you recorded in `MACHINE.md`.
 
 ## The two repos
 
 - **Vault / docs**: `<VAULT_REPO>`, remote `<VAULT_REMOTE>`. The board, the notes and the logs all
   live here. Documentation and task tracking only.
 - **Code**: `<CODE_REPO>`, remote `<CODE_REMOTE>`. One shared repo for the backend, the client,
-  the contracts and the tools, laid out as in the card `POC repo layout and CI`. Work, commit and
-  push on `<CODE_BRANCH>` only. Remote `main` does not share history with that branch, so never
-  merge or rebase onto `main`, and never push `main`.
+  the contracts and the tools, laid out as in the card `POC repo layout and CI`. Which branch is
+  pushed, and what must never be merged, is in `RULES.md`.
 
 When a card says "the code repo", it means the code repo. When it says the vault, it means this one.
 Each card names its repo under `## Where the work happens`. A build card works in the code repo and
@@ -19,45 +19,14 @@ records its results back into the card, which lives in the vault.
 Notes and code are written in English. The chat report to the owner is written in
 `<REPORT_LANGUAGE>`.
 
-## Names, partners, and secrets
+## Laws
 
-Both repos are public, and so is this `agent-setup/` folder. A file that is committed is published.
-
-- **No person's name, no partner company's name, no customer name, and no site address.** Not in a
-  note, a card, a log line, a comment, a commit message, an example, or the text of a search command
-  kept as evidence. A command that spells the name in order to prove the name is gone publishes it
-  again.
-- Say `<OWNER>`, "the customer", and "the partner's VMS". `<OWNER>` is a role word. It is never a
-  real name.
-- **Camera makers stay.** Dahua and Hikvision are product facts. Naming them says nothing about who
-  the customer is.
-- **A third-party license header stays.** Do not edit a vendored copyright to satisfy this rule.
-- **A home-directory path carries an account name.** In anything committed, write `~/`.
-- **No secret.** Never commit a private key, a certificate, a password, or a token, including a
-  self-signed test key. Camera and broker logins come from environment variables or
-  `dotnet user-secrets`. No credential-shaped placeholder, and never an invented real-looking one.
-
-## Rules learned the hard way
-
-- **Never stage the whole tree while a subagent is running.** `git add -A` with an agent mid-write
-  captures half-finished files under a commit message that does not mention them. It has happened.
-  Stage the paths the FINISHED work owns, by name.
-- **Hand every agent the real path to a note, and check the path exists first.** A subagent sent to a
-  path that does not exist cannot read the contract it was told to follow, and will have to guess.
-  Guessing is avoidable; verify the path before writing the brief. The event contract is
-  `secondBrain/Contents/techstack/Integration Contract.md`, under `techstack`, not under
-  `customer_site`.
-- **Solution files belong to the session.** `EagleEyes.sln` and `EagleEyes.NonWindows.slnf` are not
-  edited by a subagent. A subagent that creates a project reports it; the session adds it.
-- **Do not assume a tool has a feature.** Check (`ffmpeg -filters`, `dotnet --version`, whether the
-  SDK is on PATH). A missing feature is reported. It is not skipped, and it is not invented around.
-- **Never force-push** either repo unless `<OWNER>` asked for that rewrite. A normal push is a
-  fast-forward.
+The laws are in `RULES.md`. Read that file before the first edit, commit, or push.
 
 ## Vault conventions
 
-- Always work directly on `main`. No feature branch, no PR, no need to ask.
-- No code-repo ceremony: commit in meaningful chunks, not one commit per line.
+- The vault branch, and the code branch, are named in `RULES.md`.
+- Commit in meaningful chunks, not one commit per line.
 - Notes follow the existing format: frontmatter, `----`, then `## Purpose`, `## Responsibilities`,
   `## Inputs / outputs`, `## Interfaces / tech choices`, `## Key design decisions`,
   `## Open questions`, `## Links`.
@@ -129,9 +98,8 @@ Log one line for the result, even when nothing had drifted.
 
 ## Run log and reports
 
-- Handoff log: `secondBrain/Logs/YYYY-MM-DD.md`, **append only, never rewrite**. The one exception
-  is a line that itself publishes a forbidden name or a secret: edit that line to remove it, and do
-  not spell the name or the secret in the replacement.
+- Handoff log: `secondBrain/Logs/YYYY-MM-DD.md`, **append only**. The one case where a line may be
+  edited is in `RULES.md`.
 - **A log file is named by the calendar date of the line, not the date the session started.** A
   session that runs past midnight opens the new day's file and keeps going there. The new file starts
   by naming the file the session began in, so the thread is not lost.
@@ -156,22 +124,16 @@ Log one line for the result, even when nothing had drifted.
 
 ## Toolchain rules
 
-- **The .NET SDK may not be on PATH.** Every shell that runs a dotnet command starts with
-  `<DOTNET_PATH_EXPORT>`. A "command not found" from that is a missing prefix, not a missing SDK.
-- **Never record a tool version that was not just read from the tool.**
-- **Central package management is on**: `<PackageReference Include="X" />` with no `Version`;
-  versions live in `Directory.Packages.props`.
+- SDK path, package versions, unread versions, and host-versus-target are in `RULES.md`. What this
+  host cannot prove is written out in `MACHINE.md`.
 - Build and test with `dotnet build EagleEyes.NonWindows.slnf` and
   `dotnet test EagleEyes.NonWindows.slnf` on a non-Windows host. Record the passing test count at
   the end of a session; any later drop is a regression to fix, not to report.
-- **This host is `<DEV_OS>`; the target is Windows.** See the host-versus-target rule in
-  `MACHINE.md`. Never substitute a host measurement for a target one and never claim one proves
-  anything.
 
 ## Security and data rules
 
-Names, partner names, customer names, site addresses, and secrets are the rule in
-`## Names, partners, and secrets` above. Do not restate a weaker copy of it.
+Names, partners, customers, site addresses, secrets, and who may commit are in `RULES.md`. Do not
+restate a weaker copy here.
 
 - On a login page, a verification screen, a credential prompt, or a genuinely ambiguous requirement:
   **type nothing**, write a `BLOCKED` line, move to another card. Never improvise around a security
@@ -182,7 +144,6 @@ Names, partner names, customer names, site addresses, and secrets are the rule i
   names and no site addresses.
 - **A recording of a real site contains faces and plates, which is personal data** under the
   applicable local data-protection law. A POC stays on the bench until the owner confirms otherwise.
-- Subagents do **not** run `git commit`, `push`, `checkout` or `branch`. The session owner commits.
 
 ## Delegation
 

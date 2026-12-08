@@ -1,8 +1,8 @@
 # Routines — the two working shifts
 
 Eagle-Eyes runs on **two scheduled sessions a day, on separate schedules**. Changing one never
-changes the other's hours. Both are optional: the rules in `AGENTS.md` work the same in a session
-driven by hand.
+changes the other's hours. Both are optional: the laws in `RULES.md` and the procedure in
+`AGENTS.md` work the same in a session driven by hand.
 
 Create them in your own scheduler with the settings below and the instruction text verbatim, with
 `<PLACEHOLDER>` replaced from your `MACHINE.md`.
@@ -47,16 +47,12 @@ cross midnight in a single day axis.
 >
 > There are TWO repos on this machine and they are not the same place:
 > - The VAULT: `<VAULT_REPO>`. The board, the notes and the logs live here. Documentation and task
->   tracking only. Work directly on `main`; no feature branch, no PR.
+>   tracking only. The vault branch is the one `RULES.md` names.
 > - The CODE: `<CODE_REPO>`. One shared repo for the backend, the WPF client, the contracts and the
->   tools. Remote is `<CODE_REMOTE>`. Work, commit and push on `<CODE_BRANCH>` only. Remote `main`
->   does not share history with that branch, so never merge or rebase onto it and never push it.
+>   tools. Remote is `<CODE_REMOTE>`. Work, commit and push on `<CODE_BRANCH>` only.
 >
-> BOTH REPOS ARE PUBLIC. Never write a person's name, a partner company's name, a customer name, or a
-> site address into a note, a card, a log line, a comment, a commit message, an example, or a search
-> command. Say `<OWNER>`, "the customer", "the partner's VMS". Camera makers stay. Write `~/` instead
-> of a home-directory path. Do not edit a vendored license header. Never commit a private key, a
-> certificate, a password, or a token.
+> LAWS. Before the first edit, commit, or push, read `<VAULT_REPO>/agent-setup/RULES.md` and obey it
+> for the whole session. It overrides a weaker line in this instruction.
 >
 > Each card names its repo under `## Where the work happens`. A build card works in the code repo and
 > records its results back into the card, which lives in the vault.
@@ -141,9 +137,8 @@ cross midnight in a single day axis.
 > Append a line to the card's `## Session log` and to today's log file IMMEDIATELY after each
 > finished step, never at the end of the session. Format:
 > `- HH:MM · task · STATUS · what happened · evidence`, where STATUS is DONE, CHECK, TESTING, BLOCKED
-> or STOPPED. Write every line for a reader with zero context. Append only; never rewrite or delete a
-> log line, except a line that itself publishes a forbidden name or a secret: edit that line to remove
-> it, and do not spell it in the replacement.
+> or STOPPED. Write every line for a reader with zero context. Append only. The one case where a line
+> may be edited is in `RULES.md`.
 >
 > **STEP 6 — Check the system of record before anything that leaves this machine.**
 > Before `git push`, before creating a PR or an issue, before publishing, deploying or sending
@@ -189,17 +184,13 @@ cross midnight in a single day axis.
 > Start a working session on Eagle-Eyes. There are TWO repos on this machine and they are not the
 > same place:
 > - The VAULT: `<VAULT_REPO>`. The board, the notes and the logs live here. Documentation and task
->   tracking only. Work directly on `main`; no feature branch, no PR.
+>   tracking only. The vault branch is the one `RULES.md` names.
 > - The CODE: `<CODE_REPO>`. One shared repo for the backend, the WPF client, the contracts and the
 >   tools, laid out as the card `POC repo layout and CI` describes. Remote is `<CODE_REMOTE>`. Work,
->   commit and push on `<CODE_BRANCH>` only. Remote `main` does not share history with that branch,
->   so never merge or rebase onto it and never push it.
+>   commit and push on `<CODE_BRANCH>` only.
 >
-> BOTH REPOS ARE PUBLIC. Never write a person's name, a partner company's name, a customer name, or a
-> site address into a note, a card, a log line, a comment, a commit message, an example, or a search
-> command. Say `<OWNER>`, "the customer", "the partner's VMS". Camera makers stay. Write `~/` instead
-> of a home-directory path. Do not edit a vendored license header. Never commit a private key, a
-> certificate, a password, or a token.
+> LAWS. Before the first edit, commit, or push, read `<VAULT_REPO>/agent-setup/RULES.md` and obey it
+> for the whole session. It overrides a weaker line in this instruction.
 >
 > Each card names its repo under `## Where the work happens`. A build card works in the code repo and
 > records its results back into the card, which lives in the vault.
@@ -293,9 +284,8 @@ cross midnight in a single day axis.
 > Append a line to the card's `## Session log` and to the current day's log file IMMEDIATELY after
 > each finished step, never at the end of the session. Log format:
 > `- HH:MM · task · STATUS · what happened · evidence`, where STATUS is DONE, CHECK, TESTING, BLOCKED
-> or STOPPED. Write every line for a reader with zero context. Append only; never rewrite or delete a
-> line in a log file, except a line that itself publishes a forbidden name or a secret: edit that line
-> to remove it, and do not spell it in the replacement.
+> or STOPPED. Write every line for a reader with zero context. Append only. The one case where a line
+> may be edited is in `RULES.md`.
 >
 > **STEP 7 — Check the system of record before anything that leaves this machine.**
 > Before `git push`, before creating a PR or an issue, before publishing, deploying or sending
@@ -345,6 +335,6 @@ cross midnight in a single day axis.
 ## If you change a shift
 
 The two schedules are independent. Editing the midday instruction does not touch the night
-instruction, and vice versa. Rules that must hold for **both** belong in `AGENTS.md`, which every
-session loads, including a scheduled one — that is the cheap way to change both at once without
-touching either routine.
+instruction, and vice versa. A law that must hold for both belongs in `RULES.md`. Procedure that
+must hold for both belongs in `AGENTS.md`. That is the cheap way to change both shifts at once
+without touching either routine.

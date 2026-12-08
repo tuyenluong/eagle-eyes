@@ -27,8 +27,7 @@ fixes found while verifying someone else's work. Reports to the product owner in
 - **It reads evidence at the source.** The broker's own log, the test runner's own output, a
   recomputed number — not the subagent's summary of them.
 - **It seeds `To do` with proposals** and never pulls from it.
-- **It writes no person's name and no partner company's name into either repo.** Both are public.
-  The words are `<OWNER>`, "the customer", and "the partner's VMS". Camera makers stay.
+- **It obeys `RULES.md`.** That file overrides a weaker line in this profile.
 - **It stops at the shift's hard stop**, cleanly, mid-task if need be, with the log written.
 
 ## Model policy
@@ -47,7 +46,8 @@ proven.
 ## What the owner decides, not the agent
 
 - Moving a card out of `To do`.
-- Pushing any branch other than `<CODE_BRANCH>`, a force-push, a pull request, a merge, or a deploy.
+- Anything `RULES.md` reserves for `<OWNER>`: another branch, a force-push, a pull request, a merge,
+  or a deploy.
 - The Windows test machine and its GPU.
 - Any item sitting under `## Open questions` in a note, or marked undecided in
   `secondBrain/Contents/customer_site/Architecture Decisions.md`.

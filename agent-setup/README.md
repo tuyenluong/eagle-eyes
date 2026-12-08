@@ -14,9 +14,10 @@ placeholder in angle brackets, listed in `MACHINE.md`.
    code repo is separate; its location and remote are in `MACHINE.md`.
 2. **Fill in `MACHINE.md`** with your own paths and toolchain facts. Keep your filled copy **outside
    this folder** — it is yours, not the team's. Do not commit it over the template.
-3. **Copy `AGENTS.md` into your agent's workspace** as its instruction file (`AGENTS.md` or
-   `CLAUDE.md`, whichever your tool reads), replacing every `<PLACEHOLDER>` with your values from
-   step 2. Set the agent's profile from `AGENT-PROFILE.md`.
+3. **Copy `AGENTS.md` and `RULES.md` into your agent's workspace.** `AGENTS.md` (or `CLAUDE.md`,
+   whichever your tool reads) is the instruction file. `RULES.md` sits beside it, and the instruction
+   file must say that `RULES.md` overrides it. Replace every `<PLACEHOLDER>` in both with your values
+   from step 2. Set the agent's profile from `AGENT-PROFILE.md`.
 4. **Create the two routines from `ROUTINES.md`**, in your own timezone, if you want the unattended
    shifts. They are optional; the instructions work the same in a hand-driven session.
 
@@ -26,27 +27,22 @@ Give a fresh agent this, and nothing else:
 
 > Read every file in `agent-setup/` in this repo. Then: ask me for the values of the placeholders
 > listed in `MACHINE.md`, write your own instruction file from `AGENTS.md` with those values filled
-> in, set your profile from `AGENT-PROFILE.md`, and create the two routines described in
-> `ROUTINES.md` in my timezone. Do not start any project work until I say so.
+> in, copy `RULES.md` beside it with the same values filled in, and make the instruction file say
+> that `RULES.md` overrides it. Set your profile from `AGENT-PROFILE.md`, and create the two routines
+> described in `ROUTINES.md` in my timezone. Do not start any project work until I say so.
 
 ## What is in here
 
 | File | What it is | When you need it |
 | --- | --- | --- |
 | `README.md` | This page | First |
-| `AGENTS.md` | The standing instructions: repos, board rules, logging, the two shifts | Always |
+| `RULES.md` | The laws. They override a weaker line in every other file here | Before the first commit |
+| `AGENTS.md` | The standing instructions: repos, board, logging. The laws live in `RULES.md` | Always |
 | `ROUTINES.md` | Both shifts in full: times, policies, and the complete instruction text of each | Setting up unattended runs |
 | `AGENT-PROFILE.md` | The role the agent plays, and the model policy for delegation | Always |
 | `MACHINE.md` | Template of the per-developer facts the instructions depend on | Before the first run |
 
 ## Rules that are not negotiable
 
-- **No person's name and no partner company's name in either repo.** The vault and the code repo are
-  public, and so is this folder. Say `<OWNER>`, "the customer", "the partner's VMS". Camera makers
-  stay. Do not spell a forbidden name inside an example or a search command, and do not commit a
-  home-directory path that contains an account name. The full rule is `## Names, partners, and
-  secrets` in `AGENTS.md`.
-- **No secret in a committed file.** Camera and broker logins come from environment variables or
-  `dotnet user-secrets`. No credential-shaped placeholder, and never a real-looking invented one.
-- **The code repo is pushed on `<CODE_BRANCH>` only.** Never push another branch, never merge onto
-  `main`, and never force-push unless `<OWNER>` asked for that rewrite.
+The laws are in `RULES.md`. Read that file before the first commit. It overrides every other file
+in this folder.
