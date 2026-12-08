@@ -58,6 +58,18 @@ Both repos are public. A file that is committed is published.
 - **A measurement on `<DEV_OS>` does not prove the Windows target.** What this host cannot prove is
   in `MACHINE.md`. The card goes to `Testing` with the missing machine named.
 
+## Comments
+
+- **Keep a comment that states a constraint.** The repo is small, and that comment is how the next
+  agent learns why the code is shaped that way. Two that stay: gRPC and health do not share one
+  plaintext port, and the WPF project compiles on the development host but does not run there.
+- **Do not ban comments.** A near-total ban fits a large codebase where agents used comments to
+  justify a workaround and the next agent copied both the workaround and the excuse. It does not
+  fit this repo.
+- **Remove a comment that excuses a workaround.** A note that the real fix is larger, so the
+  shortcut stays, gets copied. Delete the shortcut, or replace the excuse with a test that fails
+  if the shortcut comes back.
+
 ## The log
 
 - **Append only.** The one exception is a line that itself publishes a forbidden name or a secret:
