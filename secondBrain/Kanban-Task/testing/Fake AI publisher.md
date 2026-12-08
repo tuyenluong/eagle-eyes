@@ -75,12 +75,56 @@ delivered intact through a real broker.
 
 **Not proven, and honestly so:**
 
-- **`--rate` pacing is implemented but never measured.** No test times it. Cheap to fix, just not done.
+- ~~**`--rate` pacing is implemented but never measured.** No test times it. Cheap to fix, just not
+  done.~~ Measured and fixed at 22:33, see **The rate measurement** below. It was not just unmeasured;
+  it was wrong.
 - **"Does not crash the consumer" cannot be proven yet, because no consumer exists.** That half of
   criterion 4 belongs to [[MQTT consumer and AI adapter]], which is the next card to pull. The
   publisher's side of it is done and tested.
 - **Criterion 5 has no automated test.** The TLS round trip is verified by hand, repeatably, with the
   script in the repo, but nothing in CI starts Mosquitto. The tests use an in-process MQTTnet broker.
+
+## The rate measurement, 22:33, and the defect it found
+
+`--rate` was the one unproven item on this card that this machine can settle, so the night tick
+settled it. Measuring it first was the right order: the pacing was not merely untimed, it was wrong,
+and no amount of reading the line would have said so.
+
+**What it did.** Published message `i` at the fixed interval `1/rate` *after* the previous publish.
+That adds the publish time and the timer's own overshoot to every single interval, so the error is
+not a one-off, it accumulates over the run. The faster the rate or the heavier the publish, the
+further the real rate falls below the one that was asked for.
+
+**What it does now.** Message `i` is due at `start + i/rate`, an absolute deadline from the start of
+the loop, and the loop waits only for the remainder. A slow publish is absorbed instead of pushing
+every later message back, and nothing is owed back afterwards. The trailing sleep after the last
+message is gone too, so a run of `n` messages takes `(n-1)/rate` and not `n/rate`.
+
+**The numbers,** same loop, same machine, the development Mac, work per message simulated by spinning
+so the measurement is not two timers deep:
+
+| Requested | Messages | Work per message | Deadline pacing | Sleep-after-publish |
+|---|---|---|---|---|
+| 5/s | 20 | none | **5.00/s** | 4.98/s |
+| 20/s | 40 | none | **20.00/s** | 19.64/s |
+| 20/s | 40 | 20 ms | **19.80/s** | 14.10/s |
+| 100/s | 100 | none | **99.96/s** | 90.90/s |
+
+So at a leisurely 5/s nobody would ever have noticed. At 100/s the old shape delivered 91% of the
+stated rate, and with 20 ms of work per message it delivered 70%. A load test that reports "40
+messages at 20/s" while actually sending at 14/s does not just measure the wrong number, it hides
+whatever the consumer would have done at the real rate.
+
+**Proof:** `tests/.../PacingTests.cs`, 7 tests. Five are arithmetic on the deadline, including the
+one that matters, that a late loop carries no debt forward. Two run a real loop against a real clock,
+and the second one's upper bound sits below what the old shape costs, so the drift cannot come back
+unnoticed. Suite after the change: **177 passed, 0 failed, 0 skipped**, up from 170; `dotnet build
+EagleEyes.sln` 0 errors. Commit `19f46e8` on `dev`, not pushed.
+
+**One caveat, and it is the reason this card does not move.** A timing assertion is the most likely
+test on the board to be flaky on a shared CI runner, whose timer is coarser than this host's and
+whose CPU is shared. The tolerances are deliberately wide, and the Windows job has never run them.
+Until it has, this measurement is proven on one platform only.
 
 ## Open decision for the owner, raised by this card
 
@@ -124,6 +168,7 @@ Haiku for the tool, Sonnet for the nasty-case scenarios.
 - 12:38 · STARTED · Sonnet, with a 13:08 deadline, owning `tools/FakeAiPublisher`, a new test project, `deploy/mosquitto` and add-only access to `Directory.Packages.props`. Given the five criteria in priority order with real Mosquitto LAST, because it is the item most likely to eat the clock. Told that the schema and validator already exist and are Done, so it must use `AiEventValidator` rather than invent a schema.
 - 12:43 · DONE · Reported 25 minutes inside its deadline: 17 tests, 8 scenario files, `brew install mosquitto` 2.1.4, and the TLS round trip done by hand. It did not round up: it said plainly that `--rate` is unmeasured, that "does not crash the consumer" needs a consumer that does not exist, and that criterion 5 has no automated test.
 - 12:44 · TESTING · VERIFIED by the session owner, and the verification found three real defects, all now fixed and re-run: `mosquitto_passwd` polluting the script's export line, the tool stack-tracing on a wrong password, and MQTTnet returning a refused login as a RESULT CODE rather than throwing, which made a bad password report as a publish failure. The TLS evidence was then read from the broker's own log rather than the publisher's output: `negotiated TLSv1.2 cipher ECDHE-RSA-AES256-GCM-SHA384` and the account name, with no session logged at all for the wrong-password attempt. Full suite re-run after the fixes: **total 145, failed 0, skipped 0**. Card goes to Testing, not Done, for the three gaps listed above.
+- 22:33 · `--rate` measured · TESTING · The night tick took the one unproven item this machine can settle, and the measurement found a real defect rather than a missing test: sleeping `1/rate` after each publish accumulates the publish time and the timer overshoot, so a requested 100/s delivered 90.9/s and a requested 20/s with 20 ms of work per message delivered 14.1/s. Pacing is now by absolute deadline: 99.96/s and 19.8/s on the same loop. 7 new tests, suite 170 to 177 passing, 0 failed, 0 skipped, build 0 errors. Card stays in Testing: criterion 4 still needs a live consumer run, criterion 5 still has no automated test, and these timing tolerances have never run on the Windows runner · commit `19f46e8`, `dotnet test EagleEyes.NonWindows.slnf` total 177 failed 0
 - 12:44 · CHECK · My own error, recorded because it cost the card a criterion: I gave the agent the wrong path for the Integration Contract. It lives at `secondBrain/Contents/techstack/Integration Contract.md`, and I sent it to `Contents/customer_site/`. The agent said plainly that it could not read the contract and that the payload encoding was therefore its own guess, which is the right thing to have done. Reading the real contract afterwards showed the guess collides with nothing, because the topic layout and QoS are listed there as still open, but that was luck and not design.
 
 ## Waiting to be tested

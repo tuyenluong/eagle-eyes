@@ -152,9 +152,12 @@ above closed both. What remains unproven on this card:
    defect above. The dedupe behaviour itself IS proven, in tests, against the real unique index
    (`Same_event_id_five_times_produces_one_row`, and the 8-way concurrent version). What is missing
    is one end-to-end run that ends in a row.
-2. **`--rate` on the publisher is still unmeasured**, carried over from [[Fake AI publisher]].
+2. ~~**`--rate` on the publisher is still unmeasured**, carried over from [[Fake AI publisher]].~~
+   Closed at 22:33 on that card, and it was a defect and not just a gap: the old pacing delivered
+   90.9/s for a requested 100/s and 14.1/s for 20/s under load, so any load figure measured against
+   this consumer before commit `19f46e8` was taken at a lower rate than it claimed.
 
-Both are runnable on this Mac in under an hour, once the migration question above is answered. The
+Item 1 is runnable on this Mac in under an hour, once the migration question above is answered. The
 card stays in `Testing` until a live run stores a row.
 
 ## Four things that contradict the card, the contract or the schema
