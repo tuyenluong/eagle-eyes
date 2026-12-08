@@ -14,9 +14,6 @@ kanban-plugin: board
 
 ## Ready
 
-- [ ] [[Contracts and core seams]]
-- [ ] [[POC database and migrations]]
-- [ ] [[MediaMTX deployment and path control]]
 - [ ] [[Recorder and segment index]]
 - [ ] [[Retention by age and size]]
 - [ ] [[Fake AI publisher]]
@@ -35,6 +32,8 @@ kanban-plugin: board
 **Complete**
 
 - [ ] [[Spike clip cut accuracy]]
+- [ ] [[MediaMTX deployment and path control]]
+- [ ] [[POC database and migrations]]
 
 
 
@@ -54,6 +53,8 @@ kanban-plugin: board
 ## Done
 
 **Complete**
+
+- [x] [[Contracts and core seams]]
 
 
 ## Production
