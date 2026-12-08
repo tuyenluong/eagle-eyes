@@ -73,8 +73,8 @@ Both repos are public. A file that is committed is published.
 ## Priority
 
 - **Ready is a numbered queue.** Each card in `Ready` has `Priority:` in its frontmatter, a whole
-  number. 1 is first. The Ready column lists the cards in that order, and the number is written on
-  the line.
+  number. 1 is first. The Ready column lists the cards in that order. The board line is only the
+  card link. The number is not part of the title.
 - **The next card pulled from Ready is the smallest number.** In progress still holds at most 3.
 - **A CI investigation card enters Ready at 1.** Every other Ready card's number goes up by one,
   and the board list is rewritten to match. If a Ready card for the same failing test already
