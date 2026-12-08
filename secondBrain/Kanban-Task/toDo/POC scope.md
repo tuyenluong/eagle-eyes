@@ -64,6 +64,15 @@ The POC is finished when all five of these are demonstrated, not when the featur
 - Prometheus and Grafana. A health endpoint and structured logs are enough at this size.
 - PostgreSQL, multi-site, the edge agent.
 - Scene templates and rule editing in the UI. The POC's rules come from a config file.
+- **Hosting the backend inside the WPF client process.** Asked and rejected, see D19. The gain is one
+  less process to start during development; the cost is that recording dies with the window, with a
+  Windows log-off, with an unhandled UI exception, and during every client update. It also makes a
+  second client impossible, including the common case of demoing from a laptop. The POC runs about 11
+  processes either way (1 MediaMTX, 8 FFmpeg, 1 backend, 1 client), so merging removes one of eleven
+  and takes the product's one hard requirement with it.
+  The real want behind the question — one thing to start — is answered instead by building the
+  backend as a `Microsoft.Extensions.Hosting` worker that runs as a console in development and as a
+  Windows service in production, with the client connecting over gRPC on localhost either way.
 
 ## Where the work happens
 

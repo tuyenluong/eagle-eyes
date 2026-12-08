@@ -39,6 +39,7 @@ note wins for the current product, and the reference note stays as it is.
 | D16 | NTP across cameras, VMS PC and AI server; the overlay draws by frame timestamp / PTS | Without common time the overlay drifts and playback lands on the wrong moment | [[VMS Client]] |
 | D17 | The AI server software is bought from a provider, not built. We build the VMS and own the boundary only | Detection and tracking are a commodity; the VMS, the recording and the operator experience are the product | [[Integration Contract]] |
 | D18 | A thin adapter sits at the AI boundary and translates the provider's output into our event schema | Without it the provider's field names reach the database, the gRPC contract and the client, and the provider stops being replaceable | [[Integration Contract]] |
+| D19 | The backend never runs inside the VMS Client process, not even for the POC. It is a Windows service that can also be started as a console for development | Recording has to survive a closed window, a logged-off user, a crashed UI and a client update. A desktop application only lives inside an interactive Windows session | [[VMS Service]], [[VMS Client]] |
 
 ## Superseded
 
