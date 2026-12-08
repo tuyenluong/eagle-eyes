@@ -54,7 +54,7 @@ already on a branch stay as written. This does not ask for a history rewrite.
 - **`subject`** is imperative, lowercase, with no trailing period.
 - A body is a blank line later, and it says why. Skip it when the subject is the whole story.
 - The name, secret, and path laws above apply to the subject and the body.
-- **Do not add a Co-authored-by line for OpenBot.** No bot credit in the commit message.
+- **Do not add a Co-authored-by line for any coding agent.** No bot credit in the commit message.
   Commits that already have the line stay as written.
 
 ```
