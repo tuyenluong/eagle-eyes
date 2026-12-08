@@ -2,8 +2,7 @@
 Creation_date: 2026-12-08
 Modification_date: 2026-12-08
 Indexes:
-  - "[[ready]]"
-Priority: 1
+  - "[[inProgress]]"
 ---
 
 ----

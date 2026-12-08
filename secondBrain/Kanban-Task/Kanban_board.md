@@ -11,10 +11,10 @@ kanban-plugin: board
 - [ ] [[VMS database model]]
 - [ ] [[Choose the AI provider]]
 - [ ] [[POC scope]]
+- [ ] [[Decide how the service meets its database schema]]
 
 ## Ready
 
-- [ ] [[Investigate the Windows CI timestamp failure]]
 - [ ] [[Recorder and segment index]]
 - [ ] [[Retention by age and size]]
 - [ ] [[Event clip and snapshot extraction]]
@@ -28,7 +28,7 @@ kanban-plugin: board
 
 ## In progress
 
-
+- [ ] [[Investigate the Windows CI timestamp failure]]
 
 
 
