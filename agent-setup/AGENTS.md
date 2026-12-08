@@ -53,6 +53,7 @@ In progress, Testing, Blocked, Done, Production, Archive**.
 - **Never take work from `To do`.** That column is the owner's. He defines the tasks there and moves
   a card to `Ready` when it is the agent's. Work is pulled from `Ready` only. Do not even read the
   contents of `To do`.
+- **Ready pull order is a number.** The rule is in `RULES.md`.
 - **Writing a card into `To do` is allowed; pulling work out of it is not.** When the owner describes
   work in chat, or the agent has a suggestion worth keeping, the card goes into `To do` as a proposal
   with its note filled in. He decides and moves it to `Ready`. Seeding `To do` is what gives the

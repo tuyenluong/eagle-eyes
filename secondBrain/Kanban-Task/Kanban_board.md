@@ -14,14 +14,15 @@ kanban-plugin: board
 
 ## Ready
 
-- [ ] [[Recorder and segment index]]
-- [ ] [[Retention by age and size]]
-- [ ] [[Event clip and snapshot extraction]]
-- [ ] [[gRPC API and playback endpoint]]
-- [ ] [[Camera wall]]
-- [ ] [[Playback, overlay and alarm list]]
-- [ ] [[POC ops and run scripts]]
-- [ ] [[The 72 hour run]]
+- [ ] 1 · [[Investigate the Windows CI timestamp failure]]
+- [ ] 2 · [[Recorder and segment index]]
+- [ ] 3 · [[Retention by age and size]]
+- [ ] 4 · [[Event clip and snapshot extraction]]
+- [ ] 5 · [[gRPC API and playback endpoint]]
+- [ ] 6 · [[Camera wall]]
+- [ ] 7 · [[Playback, overlay and alarm list]]
+- [ ] 8 · [[POC ops and run scripts]]
+- [ ] 9 · [[The 72 hour run]]
 
 
 

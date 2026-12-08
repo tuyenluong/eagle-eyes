@@ -70,6 +70,19 @@ Both repos are public. A file that is committed is published.
   shortcut stays, gets copied. Delete the shortcut, or replace the excuse with a test that fails
   if the shortcut comes back.
 
+## Priority
+
+- **Ready is a numbered queue.** Each card in `Ready` has `Priority:` in its frontmatter, a whole
+  number. 1 is first. The Ready column lists the cards in that order, and the number is written on
+  the line.
+- **The next card pulled from Ready is the smallest number.** In progress still holds at most 3.
+- **A CI investigation card enters Ready at 1.** Every other Ready card's number goes up by one,
+  and the board list is rewritten to match. If a Ready card for the same failing test already
+  exists, do not add another.
+- **The number lives only in Ready.** Taking a card out of Ready removes `Priority:`. To do,
+  In progress, Testing, Blocked, Done, Production, and Archive are not numbered.
+- **To do stays the owner's list.** This number does not pull a card out of To do.
+
 ## The log
 
 - **Append only.** The one exception is a line that itself publishes a forbidden name or a secret:
