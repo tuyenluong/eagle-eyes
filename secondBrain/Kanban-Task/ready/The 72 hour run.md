@@ -51,7 +51,7 @@ Opus for the plan and the verdict, Haiku for the sampling scripts.
 
 ## Blocked by
 
-the owner, for three things: 8 real cameras, a machine that can run 72 hours, and confirmation that the
+The owner, for three things: 8 real cameras, a machine that can run 72 hours, and confirmation that the
 POC stays on the bench rather than at a customer site, because recording a real site means faces and
 plates, which are personal data under Decree 13/2023/ND-CP.
 

@@ -109,7 +109,7 @@ Format: `- YYYY-MM-DD HH:MM · STATUS · what happened · evidence`
 
 ## Blocked by
 
-the owner, for two things: access to real cameras and a machine to run 72 hours on, and confirmation
+The owner, for two things: access to real cameras and a machine to run 72 hours on, and confirmation
 that the POC stays on the bench rather than at a customer site.
 
 ## Links

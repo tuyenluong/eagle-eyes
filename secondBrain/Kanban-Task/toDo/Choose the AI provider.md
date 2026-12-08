@@ -58,7 +58,7 @@ Format: `- YYYY-MM-DD HH:MM · STATUS · what happened · evidence`
 
 ## Blocked by
 
-the owner. The shortlist of providers is his to set, and no vendor is contacted without his approval of
+The owner. The shortlist of providers is his to set, and no vendor is contacted without his approval of
 the message.
 
 ## Links

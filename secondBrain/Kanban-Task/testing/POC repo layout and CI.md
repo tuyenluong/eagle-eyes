@@ -96,7 +96,7 @@ The Windows CI job has not run on GitHub yet, so the Windows build is unverified
 **What that test needs:** a GitHub remote for this repo, which is the owner's decision to make. Nothing
 on this Mac can substitute for it.
 
-the owner, for one decision: whether this code repo gets a GitHub remote.
+The owner, for one decision: whether this code repo gets a GitHub remote.
 
 Everything else in this card is finished and verified on this Mac. The acceptance criterion "CI builds
 and tests on push and reports red or green" cannot be met without a remote, because the workflow has

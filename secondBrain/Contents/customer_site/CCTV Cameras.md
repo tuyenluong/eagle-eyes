@@ -36,7 +36,7 @@ Provide live video to the VMS PC and the AI Edge Server. Cameras are sources onl
 | sub | D1 / 720p, 10–15 fps | Camera Wall grid (many tiles) |
 | third | 640–1280 px | AI inference |
 
-- Dahua HTTP API V3.68 for the customer (2024-10-28): Digest auth only; endpoints under `/cgi-bin/`
+- Dahua HTTP API V3.68, customer-supplied copy (2024-10-28): Digest auth only; endpoints under `/cgi-bin/`
   - Stream: `rtsp://<host>:554/cam/realmonitor?channel=1&subtype=0|1` (`0` = main, `1` = sub)
   - Snapshot: `snapshot.cgi`
   - Encode / FPS: `configManager.cgi` with `name=Encode`
