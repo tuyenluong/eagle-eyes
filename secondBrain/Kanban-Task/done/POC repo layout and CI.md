@@ -2,7 +2,7 @@
 Creation_date: 2026-12-08 08:35
 Modification_date: 2026-12-08
 Indexes:
-  - "[[testing]]"
+  - "[[done]]"
   - "[[vms_service_stack]]"
 ---
 
@@ -14,10 +14,10 @@ that runs on every push, so nobody spends the POC arguing about where a file goe
 
 ## Acceptance criteria
 
-- [ ] `dotnet build` and `dotnet test` succeed from a clean clone with no manual step
-- [ ] Every package version is declared in one place, not per project
-- [ ] CI builds and tests on push and reports red or green
-- [ ] A new contributor can find the backend, the client, the contracts and the tools without asking
+- [x] `dotnet build` and `dotnet test` succeed from a clean clone with no manual step
+- [x] Every package version is declared in one place, not per project
+- [x] CI builds and tests on push and reports red or green
+- [x] A new contributor can find the backend, the client, the contracts and the tools without asking
 
 ## Scope
 
@@ -68,6 +68,10 @@ Format: `- YYYY-MM-DD HH:MM · STATUS · what happened · evidence`
 - 2026-12-08 20:00 · DONE · Fixed a CI defect this card owns: `Prereq.MediaMtxBinary` looked for the `darwin_arm64` binary by name, so the seven MediaMTX tests skipped themselves on the Windows job, and a skip reads as green on the one platform the product ships on. The helper now derives the platform folder and the file name from the running OS, and both CI jobs download the pinned, checksum-verified release before the test step. Local suite after the change: 170 passed, 0 failed, 0 SKIPPED. One of the seven, the single-puller test, also needs ffmpeg and a sample file and will still skip on CI until those are provided. Not pushed, so CI has not run it. · commit bffff2b
 
 - 2026-12-08 21:59 · TESTING · Pushed with the owner's approval, `dev` e0e6acc..bffff2b. CI run 11 is the first run that both downloads MediaMTX on each runner and actually executes those tests. Waiting on the result. · run 48087502043
+- 2026-12-08 22:14 · CHECK · The MediaMTX half of run 11 worked: the download step succeeded on Windows and those tests ran instead of skipping, 170 total with 1 skip, which is the ffmpeg single-puller as predicted. Running them found a real Windows-only harness defect straight away: `MediaMtxProcess.Log` read `mtx.log` with `File.ReadAllText` while the harness still held a write handle, and Windows refuses a read that does not share write access. Fixed with `FileShare.ReadWrite | FileShare.Delete`. That is the value of not skipping. · job 147551877788 log, commit e537741
+- 2026-12-08 22:30 · DONE · Run 12 is GREEN, so the criterion this card has carried all day is met and it moves to Done. Job 147562789079: every step success, `dotnet test --solution EagleEyes.sln --no-build` 170 total, 0 failed, 169 passed, 1 skipped, 25 s. The one skip is the ffmpeg single-puller and the log prints the missing sample path, so it is a stated gap rather than a silent pass. Two caveats recorded rather than hidden: that test still does not run anywhere in CI, and CI no longer watches macOS at all. · run 48090575119
+
+- 2026-12-08 22:22 · DONE · CI is one job now, Windows only, on the owner's instruction: macOS minutes on GitHub-hosted runners are the scarce resource and the Windows job already builds and tests the whole solution on the platform the product ships on. The trade-off is written into `## Waiting to be tested` so nobody has to rediscover it: a Mac-only regression is now a person's job, via `dotnet test EagleEyes.NonWindows.slnf`. Pushed with approval, `dev` bffff2b..0367037, run 12 started. · commit 0367037, run 48090575119
 
 ## Results
 
@@ -98,17 +102,22 @@ The Windows CI job has now run. The full solution built. `dotnet test` on that j
 
 ## Waiting to be tested
 
-**Unproven criterion:** the windows CI job is still red. On commit `a89b2fe` the windows job built
-the solution, then `dotnet test` failed one test. The macos job succeeded.
-**Test that would prove it:** fix `EventConsumerTests.A_valid_payload_from_the_publisher_stores_with_every_field_mapped`,
-push `dev`, and see both jobs green. The stored timestamp came back one digit shorter than the
-value the test compared (`...6023557` expected, `...6023550` actual).
-**What that test needs:** a comparison that accepts the precision the database stores. The job log
-for this run was readable. Seven MediaMTX tests were skipped because the runner looked for the
-Mac binary. Those skips are not the failure.
+Nothing. Run 12 on `0367037` is green: 170 tests, 0 failed, 169 passed, 1 skipped, and that skip
+names its own reason (`Sample media .tools\media\cam01.mp4 missing; run tools/Bench/stream-rig/make-sample.sh`).
+Kept below for the record, because it is the history of a gate that was red for four runs.
+
+**Was unproven until run 12:** the Windows CI job had never been green. Runs 9, 10 and 11 were all red in
+`dotnet test`; the build has passed throughout.
+**Test that would prove it:** CI run 12 on `0367037`, the first run with both harness fixes and the
+first with the MediaMTX tests actually executing on Windows.
+**Shape of CI as of 22:22:** one job, `windows`, building and testing the whole `EagleEyes.sln`.
+The macOS job was removed on the owner's instruction because macOS minutes on GitHub-hosted
+runners are scarce, and the Windows job already covers the platform the product ships on. The
+consequence, stated plainly: a defect only a Mac would show is now caught by a person running
+`dotnet test EagleEyes.NonWindows.slnf` locally, not by CI.
 
 The remote decision is made: `dev` is the default branch and it has been pushed. This card stays in
-Testing until the windows test job is green. Calling it Done would hide a red Windows gate. The WPF
+Testing until the Windows test job is green. Calling it Done would hide a red Windows gate. The WPF
 client compiles on macOS but has never been launched anywhere.
 
 ## Links

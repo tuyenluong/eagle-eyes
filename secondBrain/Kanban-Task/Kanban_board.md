@@ -39,17 +39,18 @@ kanban-plugin: board
 - [ ] [[MediaMTX deployment and path control]]
 - [ ] [[WPF client shell]]
 - [ ] [[Spike camera wall decode]]
-- [ ] [[POC repo layout and CI]]
 
 
 ## Blocked
-
-- [ ] [[Investigate the Windows CI timestamp failure]]
 
 
 ## Done
 
 **Complete**
+
+- [x] [[Investigate the Windows CI timestamp failure]]
+
+- [x] [[POC repo layout and CI]]
 
 - [x] [[POC database and migrations]]
 
