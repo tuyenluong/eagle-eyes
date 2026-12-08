@@ -10,6 +10,7 @@ kanban-plugin: board
 - [ ] [[VMS Client stack decision]]
 - [ ] [[VMS database model]]
 - [ ] [[Choose the AI provider]]
+- [ ] [[POC scope]]
 
 ## Ready
 
