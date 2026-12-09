@@ -26,7 +26,6 @@ kanban-plugin: board
 
 - [ ] [[Recorder and segment index]]
 - [ ] [[gRPC API and playback endpoint]]
-- [ ] [[Camera wall]]
 
 
 
@@ -42,6 +41,7 @@ kanban-plugin: board
 ## Blocked
 
 - [ ] [[MQTT consumer and AI adapter]]
+- [ ] [[Camera wall]]
 
 
 ## Done
