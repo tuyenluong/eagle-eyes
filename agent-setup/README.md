@@ -8,8 +8,8 @@ It is **shared**. It contains no personal data, no credentials, no customer name
 paths belonging to any one developer. Every machine-specific or person-specific value is a
 placeholder in angle brackets, listed in `MACHINE.md`.
 
-A fresh clone already has `AGENTS.md` at the repo root. An agent that opens the checkout reads
-that file first. This folder is the full set it is told to open next.
+A fresh clone has `CLAUDE.md` at the repo root, and it points at `AGENTS.md` in this folder. An
+agent that opens the checkout reads that file first. This folder is the full set.
 
 ## Set up an agent in four steps
 
@@ -45,7 +45,8 @@ Give a fresh agent this, and nothing else:
 | `AGENT-PROFILE.md` | The role the agent plays, and the model policy for delegation | Always |
 | `MACHINE.md` | Template of the per-developer facts the instructions depend on | Before the first run |
 
-The code repo has its own short `AGENTS.md`. It points at `RULES.md` in this folder.
+The code repo has its own short `agent-setup/AGENTS.md`, and its root `CLAUDE.md` points there.
+It points at `RULES.md` in this folder.
 Where the two disagree, `RULES.md` wins. Do not copy this folder into the code repo.
 
 ## Rules that are not negotiable

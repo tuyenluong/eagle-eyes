@@ -1,8 +1,15 @@
 # Instructions — Eagle-Eyes
 
-Copy this file and `RULES.md` into your agent's workspace. This file is the instruction file
-(`AGENTS.md` or `CLAUDE.md`). `RULES.md` sits beside it and overrides a weaker line here. Replace
-every `<PLACEHOLDER>` in both with the value you recorded in `MACHINE.md`.
+This is the project instruction file of the vault. `CLAUDE.md` at the repo root points here, so an
+agent that just cloned the vault reads this file before anything else. Read it before the first
+edit. There is no other `AGENTS.md` in this repo.
+
+The laws are in `RULES.md`, beside this file. Read it before the first edit, commit, or push. Where
+this file and `RULES.md` disagree, `RULES.md` wins. Commit messages follow the Conventional Commits
+section of `RULES.md`; after a clone, run `git config core.hooksPath .githooks`.
+
+To set up an agent's own workspace, copy this file and `RULES.md` into it. Replace every
+`<PLACEHOLDER>` in both with the value you recorded in `MACHINE.md`.
 
 ## The two repos
 

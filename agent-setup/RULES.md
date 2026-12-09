@@ -43,9 +43,9 @@ Both repos are public. A file that is committed is published.
 
 ## Commit messages
 
-Both repos use [Conventional Commits](https://www.conventionalcommits.org/). Each repo's root
-`AGENTS.md` carries this same text, so an agent that opens only one repo still has it. Commits
-already on a branch stay as written. This does not ask for a history rewrite.
+Both repos use [Conventional Commits](https://www.conventionalcommits.org/). The code repo's
+`agent-setup/AGENTS.md` carries this same text, so an agent that opens only that repo still has
+it. Commits already on a branch stay as written. This does not ask for a history rewrite.
 
 - **Subject:** `type(scope): subject`
 - **`type`** is one of `feat`, `fix`, `docs`, `test`, `refactor`, `build`, `ci`, `chore`.
