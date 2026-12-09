@@ -16,7 +16,6 @@ kanban-plugin: board
 
 ## Ready
 
-- [ ] [[Camera wall]]
 - [ ] [[Playback, overlay and alarm list]]
 - [ ] [[POC ops and run scripts]]
 - [ ] [[The 72 hour run]]
@@ -27,6 +26,7 @@ kanban-plugin: board
 
 - [ ] [[Recorder and segment index]]
 - [ ] [[gRPC API and playback endpoint]]
+- [ ] [[Camera wall]]
 
 
 
