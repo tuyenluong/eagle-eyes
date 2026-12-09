@@ -42,12 +42,13 @@ kanban-plugin: board
 ## Blocked
 
 - [ ] [[MQTT consumer and AI adapter]]
-- [ ] [[Fake AI publisher]]
 
 
 ## Done
 
 **Complete**
+
+- [x] [[Fake AI publisher]]
 
 - [x] [[Investigate the Windows CI timestamp failure]]
 

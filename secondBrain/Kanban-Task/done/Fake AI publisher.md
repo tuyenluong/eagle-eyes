@@ -1,8 +1,8 @@
 ---
 Creation_date: 2026-12-08 08:35
-Modification_date: 2026-12-08
+Modification_date: 2026-12-09
 Indexes:
-  - "[[blocked]]"
+  - "[[done]]"
   - "[[integration_contract]]"
 ---
 
@@ -174,6 +174,7 @@ Haiku for the tool, Sonnet for the nasty-case scenarios.
 - 12:44 · TESTING · VERIFIED by the session owner, and the verification found three real defects, all now fixed and re-run: `mosquitto_passwd` polluting the script's export line, the tool stack-tracing on a wrong password, and MQTTnet returning a refused login as a RESULT CODE rather than throwing, which made a bad password report as a publish failure. The TLS evidence was then read from the broker's own log rather than the publisher's output: `negotiated TLSv1.2 cipher ECDHE-RSA-AES256-GCM-SHA384` and the account name, with no session logged at all for the wrong-password attempt. Full suite re-run after the fixes: **total 145, failed 0, skipped 0**. Card goes to Testing, not Done, for the three gaps listed above.
 - 22:33 · `--rate` measured · TESTING · The night tick took the one unproven item this machine can settle, and the measurement found a real defect rather than a missing test: sleeping `1/rate` after each publish accumulates the publish time and the timer overshoot, so a requested 100/s delivered 90.9/s and a requested 20/s with 20 ms of work per message delivered 14.1/s. Pacing is now by absolute deadline: 99.96/s and 19.8/s on the same loop. 7 new tests, suite 170 to 177 passing, 0 failed, 0 skipped, build 0 errors. Card stays in Testing: criterion 4 still needs a live consumer run, criterion 5 still has no automated test, and these timing tolerances have never run on the Windows runner · commit `19f46e8`, `dotnet test EagleEyes.NonWindows.slnf` total 177 failed 0
 - 23:03 · Blocked · The 22:33 timing tests were run 60 times as a class, 30 idle and 30 with 24 busy processes on 12 cores: 420 test executions, 0 failed. Every criterion is now demonstrated and the only thing left is the Windows CI run of those tests, which needs `<OWNER>` to approve the push of `19f46e8`, so the card moves Testing to Blocked rather than sitting in Testing waiting for a human · test executable `-class ...PacingTests`, uptime load 24.85
+- 08:43 · DONE · `19f46e8` pushed alone on `<OWNER>`'s word and Windows CI run 13 on it is green: 177 total, 176 passed, 0 failed, 1 skipped. The pacing tests pass on Windows, which was the last item, so the card moves Blocked to Done, all three parts · GitHub run 48206885529, job 147972909108
 - 12:44 · CHECK · My own error, recorded because it cost the card a criterion: I gave the agent the wrong path for the Integration Contract. It lives at `secondBrain/Contents/techstack/Integration Contract.md`, and I sent it to `Contents/customer_site/`. The agent said plainly that it could not read the contract and that the payload encoding was therefore its own guess, which is the right thing to have done. Reading the real contract afterwards showed the guess collides with nothing, because the topic layout and QoS are listed there as still open, but that was luck and not design.
 
 ## Criteria 4 and 5, demonstrated live
@@ -223,15 +224,21 @@ about 15.6 ms, and with absolute deadlines an overshoot is paid once on the last
 up, against a slack of about 237 ms under the tighter test's ceiling. The only proof that counts is
 the Windows CI job running them, and that needs `19f46e8` pushed.
 
+## Windows CI, 2026-12-09 08:43
+
+`<OWNER>` approved the push in chat. `19f46e8` was pushed alone first, so this card's proof could not
+be mixed up with the recorder commits, and Windows CI run 13 on it is **green**: every step success,
+177 total, 176 passed, 0 failed, 1 skipped (the ffmpeg single-puller, which has no sample file on
+the runner). The two real-clock pacing tests pass on the Windows timer too. That was the last item;
+the card moves Blocked to Done.
+
+Recorded, not blocking: criterion 5 is demonstrated by hand rather than guarded by a test, because
+CI does not start Mosquitto. Guarding it would be its own card. The `--seed` trap above is still not
+in the tool's usage text.
+
 ## Blocked by
 
-One action, `<OWNER>`'s: **approve the push of `dev` to `origin`**. `dev` is one commit ahead of
-`origin/dev` (`19f46e8`, the deadline pacing and its 7 tests). The push starts the Windows CI job,
-and its result decides this card: green moves it to `Done`, a red timing test sends it back to
-`Ready` with the log. Nothing else on the card waits for a machine or for code.
-
-Criterion 5 stays demonstrated by hand rather than guarded by a test, because CI does not start
-Mosquitto. That is recorded, not blocking; guarding it would be its own card.
+Nothing. Cleared on 2026-12-09 by the push of `19f46e8` and green Windows CI run 13.
 
 ## Links
 
