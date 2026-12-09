@@ -11,7 +11,6 @@ kanban-plugin: board
 
 ## Ready
 
-- [ ] [[Playback, overlay and alarm list]]
 - [ ] [[VMS database model]]
 - [ ] [[VMS Client stack decision]]
 - [ ] [[VMS Service stack decision]]
@@ -29,6 +28,7 @@ kanban-plugin: board
 
 ## In progress
 
+- [ ] [[Playback, overlay and alarm list]]
 - [ ] [[Recorder and segment index]]
 - [ ] [[gRPC API and playback endpoint]]
 

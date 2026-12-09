@@ -2,9 +2,8 @@
 Creation_date: 2026-12-08 08:35
 Modification_date: 2026-12-10
 Indexes:
-  - "[[ready]]"
+  - "[[inProgress]]"
   - "[[vms_client_stack]]"
-Priority: 6
 ---
 
 ----
@@ -37,7 +36,7 @@ the thing a customer judges the product by.
 ## Plan
 
 - [ ] Overlay by frame timestamp, per D16. Anything else drifts
-- [ ] Put the coordinate conversion in one tested place; it is wrong in two directions and nobody
+- [x] Put the coordinate conversion in one tested place; it is wrong in two directions and nobody
       notices until a demo
 - [ ] Prove the frame match by recording a camera pointed at a clock
 
@@ -47,7 +46,23 @@ Opus for the time and coordinate alignment, Sonnet for the list and the chrome.
 
 ## Session log
 
--
+- 2026-12-10 00:44, night tick 00:30: first slice, platform-neutral only, because the WPF shell,
+  the gRPC playback endpoint and clip extraction are not finished. Added to
+  `client/EagleEyes.Client.Core/Playback/`: `OverlayGeometry` (normalised 0 to 1 box to control
+  rect and back, Uniform letterbox and pillarbox, Fill, DPI scale, clamping, a point in the bars
+  returns null, degenerate sizes return null), `FrameMatcher` (exact pts, else nearest within half
+  a frame interval, else no draw; median frame gap when no interval is given), `SeekMapper`
+  (ts_utc to seek position from a recording anchor, never the local clock) and `TimelineCoverage`
+  (merge unsorted or overlapping segments, gaps inside a window with a jitter tolerance). 82 new
+  test cases; NonWindows suite 587 to 669 passed, 0 failed, 0 skipped; build 0 errors, 3 warnings
+  all in Data.Tests ConcurrencyTests, none from this slice. Commit `e81b02e` on dev, not pushed.
+  Notes: the contract pts is a protobuf Duration from stream start, so it cannot wrap; the decoder
+  must hand over unwrapped PTS. Client.Core does not reference Contracts (would pull in gRPC), so
+  `NormalizedBox` mirrors `BoundingBox`. No acceptance criterion ticked: nothing is wired into WPF
+  and nothing ran against real video.
+  Next on the Mac: the alarm list model (newest first, filter by camera and class), picking the
+  segment and anchor for a ts_utc across several segments, the "clip is gone" state, and
+  UniformToFill. The clock-camera proof and the second-monitor scale need Windows.
 
 ## Blocked by
 
