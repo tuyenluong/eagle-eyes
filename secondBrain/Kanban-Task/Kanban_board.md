@@ -28,7 +28,6 @@ kanban-plugin: board
 
 - [ ] [[Recorder and segment index]]
 - [ ] [[Retention by age and size]]
-- [ ] [[Event clip and snapshot extraction]]
 
 
 
@@ -37,6 +36,7 @@ kanban-plugin: board
 - [ ] [[MediaMTX deployment and path control]]
 - [ ] [[WPF client shell]]
 - [ ] [[Spike camera wall decode]]
+- [ ] [[Event clip and snapshot extraction]]
 
 
 ## Blocked
