@@ -64,6 +64,24 @@ Opus for the time and coordinate alignment, Sonnet for the list and the chrome.
   segment and anchor for a ts_utc across several segments, the "clip is gone" state, and
   UniformToFill. The clock-camera proof and the second-monitor scale need Windows.
 
+- 2026-12-10 01:16, night tick 01:10: second slice, platform-neutral, in
+  `client/EagleEyes.Client.Core/Playback/`. `AlarmList` and `AlarmEntry`: newest first by `ts_utc`
+  compared as instants, ties broken by the server cursor descending (a `ulong`, compared as a number,
+  not as text; the subagent's first version used text and put 9 above 10, fixed by the session with a
+  test), a cursor already held is ignored so a reconnect replay does not double an entry, optional cap
+  drops the oldest, filter by camera set and class set where empty means all. `SegmentPicker.Pick`
+  over `RecordedSegment` (id, range, anchor): a segment covers Start <= ts < End, so the end instant
+  belongs to the next one as on the server; overlapping segments, the latest start wins (our choice,
+  not confirmed against the server); a gap or no segment returns NoFootage, never throws.
+  `ClipOpenResult`: Available(segment, seek offset), ClipGone, NoFootage, UnknownCamera, and a map from
+  the playback endpoint's 404 reasons `file-missing`, `no-footage`, `unknown-camera`. 20 new test
+  cases; NonWindows suite 694 passed, 0 failed, 0 skipped with the gRPC slice of the same tick; build
+  0 errors, 3 warnings all in Data.Tests ConcurrencyTests. Commit `48f2371` on dev, not pushed. No
+  acceptance criterion ticked: nothing is wired into WPF or fed by the real event stream. Not done:
+  UniformToFill. `AlarmList` is not thread-safe; the UI must call it on one thread.
+  Next on the Mac: UniformToFill only. The rest waits for [[WPF client shell]] on Windows, the
+  clock-camera proof and the second-monitor scale.
+
 ## Blocked by
 
 Depends on [[WPF client shell]], [[gRPC API and playback endpoint]] and
