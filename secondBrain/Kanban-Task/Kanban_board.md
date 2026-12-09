@@ -26,7 +26,6 @@ kanban-plugin: board
 ## In progress
 
 - [ ] [[Recorder and segment index]]
-- [ ] [[Retention by age and size]]
 - [ ] [[gRPC API and playback endpoint]]
 
 
@@ -37,6 +36,7 @@ kanban-plugin: board
 - [ ] [[WPF client shell]]
 - [ ] [[Spike camera wall decode]]
 - [ ] [[Event clip and snapshot extraction]]
+- [ ] [[Retention by age and size]]
 
 
 ## Blocked
