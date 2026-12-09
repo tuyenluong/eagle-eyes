@@ -1,8 +1,9 @@
 ---
 Creation_date: 2026-12-08
-Modification_date: 2026-12-08
+Modification_date: 2026-12-10
 Indexes:
-  - "[[toDo]]"
+  - "[[ready]]"
+Priority: 14
 ---
 
 ----

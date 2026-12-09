@@ -6,27 +6,31 @@ kanban-plugin: board
 
 ## To do
 
-- [ ] [[VMS Service stack decision]]
-- [ ] [[VMS Client stack decision]]
-- [ ] [[VMS database model]]
 - [ ] [[Choose the AI provider]]
-- [ ] [[POC scope]]
-- [ ] [[Decide how the service meets its database schema]]
-- [ ] [[Make a failing CI job name its own test]]
+
 
 ## Ready
 
 - [ ] [[Playback, overlay and alarm list]]
+- [ ] [[VMS database model]]
+- [ ] [[VMS Client stack decision]]
+- [ ] [[VMS Service stack decision]]
 - [ ] [[POC ops and run scripts]]
 - [ ] [[The 72 hour run]]
-
+- [ ] [[Make a failing CI job name its own test]]
+- [ ] [[POC scope]]
+- [ ] [[Decide how the service meets its database schema]]
+- [ ] [[Recording Mode per site and camera]]
+- [ ] [[NVR adapter over ONVIF]]
+- [ ] [[Playback router for NVR and Hybrid]]
+- [ ] [[Hybrid clip ring]]
+- [ ] [[HTTPS webhook event ingest]]
 
 
 ## In progress
 
 - [ ] [[Recorder and segment index]]
 - [ ] [[gRPC API and playback endpoint]]
-
 
 
 ## Testing
@@ -47,17 +51,11 @@ kanban-plugin: board
 ## Done
 
 **Complete**
-
 - [x] [[Fake AI publisher]]
-
 - [x] [[Investigate the Windows CI timestamp failure]]
-
 - [x] [[POC repo layout and CI]]
-
 - [x] [[POC database and migrations]]
-
 - [x] [[Spike clip cut accuracy]]
-
 - [x] [[Contracts and core seams]]
 
 

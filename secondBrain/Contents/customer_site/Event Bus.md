@@ -47,6 +47,7 @@ Carry rule-fired events on the local site network, so the VMS, notifications, an
 - At-least-once delivery plus idempotent consumers keyed on `event_id`, not exactly-once
 - Consumers subscribe by topic; the rules engine does not call consumers directly
 - Cameras do not speak MQTT. Only the rule engine, VMS Service, notification service and connectors use the bus
+- **Webhook fallback (D6, amended 2026-12-10).** An AI server that cannot publish to MQTT may POST events over HTTPS to VMS Service, in our schema. VMS Service validates and stores them through the same ingest as MQTT, idempotent on `event_id`, then republishes each one onto the bus, so the notification service and the connectors keep listening to one place
 
 ## Open questions
 

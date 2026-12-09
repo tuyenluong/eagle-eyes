@@ -48,6 +48,7 @@ a boundary that becomes their design by default.
 | S8 | **AI server → [[VMS Service]]** | AI server posts a heartbeat | liveness, the `config_version` it is actually running, model/module versions, per-camera health | same `config_version` | VMS Service marks the AI node stale after a timeout and says so in the UI |
 | S9 | **AI server → [[Event Bus]]** | AI publishes to our Mosquitto broker | the fixed event schema below | `module_id@version` in the event | Broker queues; consumers dedupe on `event_id` (D6) |
 | S10 | [[Event Bus]] → consumers | Each consumer subscribes | the same event | topic layout | A consumer that is down misses events unless the topic is retained; this is an open question |
+| S9w | **AI server → [[VMS Service]]**, fallback for S9 (D6, amended 2026-12-10) | AI POSTs JSON over HTTPS | the same event schema, optionally with a snapshot | `module_id@version` in the event | Non-2xx means the AI retries; VMS Service stores idempotently on `event_id` and republishes onto [[Event Bus]] |
 | S11 | [[Media Server]] → AI server | AI pulls RTSP from MediaMTX, **never from the camera** (D3) | the third stream, or the sub stream as fallback | none | AI reports the camera as no-signal; MediaMTX is the single puller |
 | S12 | [[VMS Client]] → [[VMS Service]] | Client calls gRPC, server streaming (D11) | config edits, commands, event stream | `.proto` package version | Client reconnects the stream with backoff and shows a disconnected state |
 | S13 | [[VMS Client]] → [[VMS Service]] | Client requests playback over HTTP range (D12) | byte ranges of segments | none | Playback error; the client never falls back to the disk |
@@ -76,7 +77,9 @@ discussion.
 1. It pulls video by RTSP from our MediaMTX, not from the cameras directly (D3). If it insists on
    opening the camera itself, cheap cameras drop streams and the whole fan-out design is void.
 2. It publishes events to **our** MQTT broker, with TLS and the account we issue (D6, D14). Not its
-   own broker, not webhook-only, not a polling API we have to drain.
+   own broker, not a polling API we have to drain. **Amended 2026-12-10:** if it cannot publish to
+   MQTT, an HTTPS webhook into VMS Service is acceptable as the fallback (S9w), in our event schema,
+   over TLS with a credential we issue per AI server.
 3. Every event carries a stable `event_id` that survives a retry, so at-least-once delivery is safe.
 4. It accepts configuration pushed from us and reports back the `config_version` it is running (D7).
    It is never the source of truth for cameras, zones or rules.

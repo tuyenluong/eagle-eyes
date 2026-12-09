@@ -42,6 +42,7 @@ Store the video that the product keeps. There are two separate storage targets a
 - The product records continuously itself. It is a VMS that records, not an AI box attached to someone else's NVR.
 - The recording volume and the object store are separate targets. Retention and disk caps apply to each one separately.
 - There is no separate pre-event rolling buffer. Pre-event and post-event footage is cut out of the existing 24/7 segments when an event arrives.
+- Per Recording Mode (D4, revised 2026-12-10): **VMS** cuts from our 24/7 segments; **Hybrid** cuts from the short ring of segments the Recorder keeps for that camera (D5h), or fetches the window from the NVR by time when the NVR's stream limit leaves no room for the ring; **NVR** fetches the window from the NVR through the [[NVR Adapter]]. In every mode the result lands in the object store under the same key, so the alarm list does not know where a clip came from.
 - Event snapshots and event clips live in the object store. The 24/7 segments stay on the recording volume.
 - Every event carries a `clip_ref` back to the object store.
 - Recording keeps running when the VMS Client is closed.

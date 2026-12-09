@@ -1,9 +1,10 @@
 ---
 Creation_date: 2026-12-08 01:15
-Modification_date: 2026-12-08
+Modification_date: 2026-12-10
 Indexes:
-  - "[[toDo]]"
+  - "[[ready]]"
   - "[[vms_client_stack]]"
+Priority: 8
 ---
 
 ----

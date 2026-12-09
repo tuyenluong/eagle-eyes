@@ -1,6 +1,6 @@
 ---
 Creation_date: 2026-12-07 00:00
-Modification_date: 2026-12-07
+Modification_date: 2026-12-10
 Indexes:
   - "[[recorder]]"
 ---
@@ -9,7 +9,7 @@ Indexes:
 
 ## Purpose
 
-Record every camera's main stream 24/7 to a dedicated disk. The product is a VMS that records itself, not an AI layer on top of someone else's NVR (D4).
+Record the main stream to a dedicated disk for every camera whose Recording Mode asks for it (D4, revised 2026-12-10): 24/7 in **VMS** mode, the default; not at all in **NVR** mode, where the site's NVR records; and in **Hybrid**, 24/7 only for cameras marked important and a short ring of minutes for the rest, which exists only so event clips can be cut (D5h).
 
 ## Responsibilities
 
@@ -40,7 +40,8 @@ Record every camera's main stream 24/7 to a dedicated disk. The product is a VMS
 - Stream copy only. Re-encoding 24/7 video for many cameras would load the VMS PC for no benefit.
 - The recording volume is separate from the OS disk, so a full or failing recording disk does not stop the OS.
 - Segment length is a trade-off. Short segments (for example 1 minute) make clip cuts precise and give small loss on a crash. Long segments reduce file count and index size, but a pre-event clip may start earlier than needed.
-- The same segments serve both continuous playback and event clips. There is no separate pre-event buffer (D5).
+- The same segments serve both continuous playback and event clips. There is no separate pre-event buffer (D5). In Hybrid the short ring is the same segments with a retention age of minutes, not a second mechanism (D5h).
+- The Recorder supervisor starts FFmpeg only for cameras whose effective mode needs it. A camera switched to NVR mode has its process stopped and its existing segments left to the normal retention pass.
 - Recording continues when the VMS Client is closed.
 
 ## Open questions
