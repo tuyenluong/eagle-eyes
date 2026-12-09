@@ -16,7 +16,6 @@ kanban-plugin: board
 
 ## Ready
 
-- [ ] [[Event clip and snapshot extraction]]
 - [ ] [[gRPC API and playback endpoint]]
 - [ ] [[Camera wall]]
 - [ ] [[Playback, overlay and alarm list]]
@@ -29,6 +28,7 @@ kanban-plugin: board
 
 - [ ] [[Recorder and segment index]]
 - [ ] [[Retention by age and size]]
+- [ ] [[Event clip and snapshot extraction]]
 
 
 
