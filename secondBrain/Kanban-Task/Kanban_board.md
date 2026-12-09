@@ -16,7 +16,6 @@ kanban-plugin: board
 
 ## Ready
 
-- [ ] [[gRPC API and playback endpoint]]
 - [ ] [[Camera wall]]
 - [ ] [[Playback, overlay and alarm list]]
 - [ ] [[POC ops and run scripts]]
@@ -28,6 +27,7 @@ kanban-plugin: board
 
 - [ ] [[Recorder and segment index]]
 - [ ] [[Retention by age and size]]
+- [ ] [[gRPC API and playback endpoint]]
 
 
 
